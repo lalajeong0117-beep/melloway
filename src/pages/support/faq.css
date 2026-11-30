@@ -4,9 +4,10 @@
    ========================================== */
 .support-faq-header {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 24px;
+    text-align: center;
+    gap: 40px;
     margin-bottom: 40px;
 }
 
@@ -18,7 +19,7 @@
     color: #22252A;
     line-height: 1.3;
     letter-spacing: 0;
-    text-align: left;
+    text-align: center;
     word-break: keep-all;
 }
 
@@ -80,15 +81,19 @@
 }
 
 .support-faq-tab {
-    padding: 15px 30px;
+    height: 41px;
+    padding: 0 30px;
     border: none;
     border-radius: 50px;
-    background-color: #F7F7F7;
+    background-color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-family: 'Pretendard', sans-serif;
     font-size: 16px;
     font-weight: 400;
     color: #22252A;
-    line-height: 1.3;
+    line-height: 1;
     letter-spacing: 0;
     white-space: nowrap;
     cursor: pointer;
@@ -97,7 +102,7 @@
 }
 
 .support-faq-tab:hover:not(.is-active) {
-    background-color: #EAEFF5;
+    background-color: #EEF5FC;
 }
 
 .support-faq-tab.is-active {
@@ -105,12 +110,13 @@
 }
 
 /* ==========================================
-   자주 묻는 질문 아코디언 목록 박스
+   자주 묻는 질문 아코디언 목록 박스 (가로선 952px, 양옆 패딩 0)
    ========================================== */
 .support-faq-list-box {
     width: 100%;
-    margin-top: 40px;
-    padding: 30px;
+    max-width: 952px;
+    margin: 40px auto 0;
+    padding: 30px 0;
     background-color: #F7F7F7;
     border-radius: 30px;
     box-sizing: border-box;
@@ -120,19 +126,17 @@
     margin: 0;
     padding: 0;
     list-style: none;
+    border-top: 1px solid #3E434C;
 }
 
 .support-faq-item {
     border-bottom: 1px solid #3E434C;
 }
 
-.support-faq-item:last-child {
-    border-bottom: none;
-}
-
 .support-faq-item-btn {
     width: 100%;
-    padding: 20px 8px;
+    min-height: 70px;
+    padding: 0;
     border: none;
     background: transparent;
     display: flex;
@@ -144,12 +148,8 @@
     box-sizing: border-box;
 }
 
-.support-faq-item:first-child .support-faq-item-btn {
-    padding-top: 10px;
-}
-
-.support-faq-item:last-child .support-faq-item-btn {
-    padding-bottom: 10px;
+.support-faq-item.is-open .support-faq-item-btn {
+    padding: 20px 0;
 }
 
 .support-faq-item-texts {
@@ -213,6 +213,8 @@
 .support-faq-empty {
     margin: 0;
     padding: 24px 0;
+    border-top: 1px solid #3E434C;
+    border-bottom: 1px solid #3E434C;
     font-family: 'Pretendard', sans-serif;
     font-size: 16px;
     font-weight: 400;
@@ -277,6 +279,7 @@
 
 @media (max-width: 1024px) {
     .support-faq-header {
+        gap: 32px;
         margin-bottom: 32px;
     }
 
@@ -284,21 +287,18 @@
         font-size: 32px;
     }
 
-    .support-faq-search {
-        gap: 64px;
-    }
-
     .support-faq-tabs {
         gap: 14px;
     }
 
     .support-faq-tab {
-        padding: 12px 24px;
+        height: 38px;
+        padding: 0 24px;
     }
 
     .support-faq-list-box {
         margin-top: 32px;
-        padding: 26px;
+        padding: 26px 0;
         border-radius: 24px;
     }
 
@@ -310,8 +310,6 @@
 
 @media (max-width: 768px) {
     .support-faq-header {
-        flex-direction: column;
-        align-items: stretch;
         gap: 24px;
         margin-bottom: 28px;
     }
@@ -336,19 +334,24 @@
     }
 
     .support-faq-tab {
-        padding: 11px 20px;
+        height: 36px;
+        padding: 0 20px;
         font-size: 15px;
     }
 
     .support-faq-list-box {
         margin-top: 28px;
-        padding: 24px 20px;
+        padding: 24px 0;
         border-radius: 20px;
     }
 
     .support-faq-item-btn {
-        padding: 18px 4px;
+        min-height: 62px;
         gap: 16px;
+    }
+
+    .support-faq-item.is-open .support-faq-item-btn {
+        padding: 18px 0;
     }
 
     .support-faq-question,
@@ -387,19 +390,24 @@
     }
 
     .support-faq-tab {
-        padding: 10px 16px;
+        height: 34px;
+        padding: 0 16px;
         font-size: 14px;
     }
 
     .support-faq-list-box {
         margin-top: 24px;
-        padding: 20px 16px;
+        padding: 20px 0;
         border-radius: 16px;
     }
 
     .support-faq-item-btn {
-        padding: 16px 0;
+        min-height: 56px;
         gap: 12px;
+    }
+
+    .support-faq-item.is-open .support-faq-item-btn {
+        padding: 16px 0;
     }
 
     .support-faq-question,

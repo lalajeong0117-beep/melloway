@@ -52,7 +52,7 @@
     padding: 120px 240px 155px 24px;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
     gap: 25px;
     box-sizing: border-box;
@@ -61,9 +61,9 @@
 .support-banner-texts {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-end;
     gap: 10px;
-    text-align: center;
+    text-align: right;
 }
 
 .support-banner-eyebrow {
@@ -99,7 +99,7 @@
 .support-banner-actions {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
     gap: 20px;
     flex-wrap: wrap;
 }
@@ -196,6 +196,16 @@
     .support-banner-inner {
         width: 100%;
         padding: 0;
+        align-items: center;
+    }
+
+    .support-banner-texts {
+        align-items: center;
+        text-align: center;
+    }
+
+    .support-banner-actions {
+        justify-content: center;
     }
 
     .support-banner-title {
