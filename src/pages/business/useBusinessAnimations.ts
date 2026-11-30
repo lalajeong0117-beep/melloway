@@ -376,12 +376,13 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
 
       if (plansSection) {
         gsap.fromTo(
-          '.business-plans-header',
+          ['.business-plans-header', '.business-plans-tabs'],
           { y: 35, opacity: 0 },
           {
             y: 0,
             opacity: 1,
             duration: 0.85,
+            stagger: 0.1,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: plansSection,
