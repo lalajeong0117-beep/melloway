@@ -817,7 +817,7 @@
 .inquiry-collab-logo-img {
     display: block;
     max-width: 100%;
-    max-height: 85px;
+    max-height: 54px;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -1628,8 +1628,8 @@
     }
 
     .business-why-card-desc {
-        font-size: 12px;
-        line-height: 1.4;
+        font-size: 14px;
+        line-height: 1.45;
         word-break: keep-all;
     }
 
@@ -1720,7 +1720,7 @@
     }
 
     .business-plans-section {
-        margin-top: 72px;
+        margin-top: 140px;
         padding: 0 20px 64px;
     }
 
@@ -1803,14 +1803,33 @@
         padding: 36px 24px 36px;
     }
 
+    .h3-title.inquiry-collab-title {
+        font-size: 20px;
+    }
+
     .inquiry-collab-logos {
-        flex-wrap: wrap;
-        gap: 28px 36px;
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 24px;
+    }
+
+    .inquiry-collab-logo-img {
+        max-height: 36px;
+        max-width: 130px;
     }
 
     .inquiry-how-section {
         padding: 72px 24px 64px;
         min-height: auto;
+    }
+
+    .h1-title.inquiry-how-main-title {
+        font-size: 32px;
+    }
+
+    .h2-title.inquiry-how-sub-title {
+        font-size: 28px;
     }
 
     .inquiry-how-grid {
@@ -1825,6 +1844,10 @@
 
     .inquiry-form-section {
         padding: 40px 24px 80px;
+    }
+
+    .h1-title.inquiry-form-title {
+        font-size: 32px;
     }
 
     .inquiry-form-grid {
@@ -1878,7 +1901,8 @@
     }
 
     .business-why-card-desc {
-        font-size: 11px;
+        font-size: 13px;
+        line-height: 1.45;
     }
 
     .business-numbers-grid {
