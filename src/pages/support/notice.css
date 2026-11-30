@@ -71,13 +71,15 @@
    공지 사항 목록 섹션
    ========================================== */
 .support-notice-body {
-    margin-top: 80px;
+    width: 100%;
+    max-width: 952px;
+    margin: 80px auto 0;
 }
 
 .support-notice-count {
     margin: 0 0 40px;
     font-family: 'Pretendard', sans-serif;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 600;
     color: #3E434C;
     line-height: 1.3;
@@ -108,7 +110,7 @@
     min-width: 24px;
     margin-right: 78px;
     font-family: 'Pretendard', sans-serif;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 400;
     color: #3E434C;
     line-height: 1.3;
@@ -231,7 +233,7 @@
     }
 
     .support-notice-body {
-        margin-top: 64px;
+        margin: 64px auto 0;
     }
 
     .support-notice-count {
@@ -278,7 +280,7 @@
     }
 
     .support-notice-body {
-        margin-top: 48px;
+        margin: 48px auto 0;
     }
 
     .support-notice-count {
@@ -287,32 +289,28 @@
     }
 
     .support-notice-item {
-        flex-wrap: wrap;
-        gap: 10px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
         padding: 20px 0;
     }
 
     .support-notice-num {
-        min-width: auto;
-        margin-right: 0;
-        font-size: 16px;
-        order: 1;
-    }
-
-    .support-notice-date {
-        margin-left: auto;
-        font-size: 14px;
-        order: 2;
+        display: none;
     }
 
     .support-notice-title {
-        flex: 0 0 100%;
+        width: 100%;
         padding-right: 0;
-        order: 3;
     }
 
     .support-notice-title-btn {
         font-size: 16px;
+    }
+
+    .support-notice-date {
+        margin-left: 0;
+        font-size: 14px;
     }
 
     .support-notice-pagination {
@@ -340,7 +338,7 @@
     }
 
     .support-notice-body {
-        margin-top: 40px;
+        margin: 40px auto 0;
     }
 
     .support-notice-count {
