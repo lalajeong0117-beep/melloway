@@ -184,7 +184,11 @@ export const CamperListPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="camper-lineup-card-image-wrap">
+              <Link
+                to={`${ROUTES.CAMPERS_MELLOWAY}?car=${item.id}`}
+                className="camper-lineup-card-image-wrap"
+                aria-label={`${item.name} 상세 정보 보기`}
+              >
                 <img
                   src={item.image}
                   alt={item.name}
@@ -192,7 +196,7 @@ export const CamperListPage: React.FC = () => {
                   width={item.imageWidth}
                   height={item.imageHeight}
                 />
-              </div>
+              </Link>
             </article>
           ))}
         </div>

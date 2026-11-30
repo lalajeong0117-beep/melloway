@@ -167,6 +167,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
     will-change: transform, opacity;
 }
 
@@ -229,7 +231,9 @@
 }
 
 .camper-lineup-card:has(.camper-lineup-action-btn:hover) .camper-lineup-card-image,
-.camper-lineup-card:has(.camper-lineup-action-btn:focus-visible) .camper-lineup-card-image {
+.camper-lineup-card:has(.camper-lineup-action-btn:focus-visible) .camper-lineup-card-image,
+.camper-lineup-card-image-wrap:hover .camper-lineup-card-image,
+.camper-lineup-card-image-wrap:focus-visible .camper-lineup-card-image {
     transform: translateY(-8px);
 }
 
