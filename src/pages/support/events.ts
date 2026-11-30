@@ -1,6 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import AOS from 'aos';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import leftArrowIcon from '../../../assets/images/icon/Left AB.svg';
 import rightArrowIcon from '../../../assets/images/icon/Right AB.svg';
+
+gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Events & Benefits (이벤트 · 혜택) 페이지 전용 데이터 및 스크립트
@@ -32,7 +37,7 @@ export interface EventCardItem {
 export const EVENT_TABS: EventTabItem[] = [
   { key: 'all', label: '전체' },
   { key: 'ongoing', label: '진행중' },
-  { key: 'closed', label: '마감됨' },
+  { key: 'closed', label: '마감' },
 ];
 
 export const EVENT_ITEMS: EventCardItem[] = [
@@ -129,6 +134,8 @@ export const useEventTabs = (initialTab: EventTabKey = 'all') => {
   const [activeTab, setActiveTab] = useState<EventTabKey>(initialTab);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [selectedEvent, setSelectedEvent] = useState<EventCardItem | null>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const shouldScrollToContentRef = useRef<boolean>(false);
 
   const filteredEvents = useMemo(() => {
     if (activeTab === 'ongoing') {
@@ -155,13 +162,46 @@ export const useEventTabs = (initialTab: EventTabKey = 'all') => {
     setCurrentPage(1);
   }, []);
 
+  const handlePageChange = useCallback((page: number) => {
+    shouldScrollToContentRef.current = true;
+    setCurrentPage(page);
+  }, []);
+
   const goToPrevPage = useCallback(() => {
-    setCurrentPage((prev) => Math.max(1, prev - 1));
+    setCurrentPage((prev) => {
+      const next = Math.max(1, prev - 1);
+      if (next !== prev) shouldScrollToContentRef.current = true;
+      return next;
+    });
   }, []);
 
   const goToNextPage = useCallback(() => {
-    setCurrentPage((prev) => Math.min(totalPages, prev + 1));
+    setCurrentPage((prev) => {
+      const next = Math.min(totalPages, prev + 1);
+      if (next !== prev) shouldScrollToContentRef.current = true;
+      return next;
+    });
   }, [totalPages]);
+
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(() => {
+      if (shouldScrollToContentRef.current) {
+        shouldScrollToContentRef.current = false;
+        const targetEl = contentRef.current;
+        if (targetEl) {
+          const top = Math.max(
+            0,
+            targetEl.getBoundingClientRect().top + window.scrollY - 40
+          );
+          window.scrollTo({ top, behavior: 'auto' });
+        }
+      }
+      ScrollTrigger.refresh();
+      AOS.refresh();
+    });
+
+    return () => window.cancelAnimationFrame(rafId);
+  }, [activeTab, currentPage]);
 
   useEffect(() => {
     if (!selectedEvent) return;
@@ -183,12 +223,13 @@ export const useEventTabs = (initialTab: EventTabKey = 'all') => {
   }, [selectedEvent]);
 
   return {
+    contentRef,
     activeTab,
     setActiveTab: handleTabChange,
     visibleEvents,
     currentPage,
     totalPages,
-    setCurrentPage,
+    setCurrentPage: handlePageChange,
     goToPrevPage,
     goToNextPage,
     selectedEvent,
