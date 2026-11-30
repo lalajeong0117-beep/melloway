@@ -24,6 +24,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 20px;
 }
 
@@ -33,11 +34,13 @@
     border: 1px solid #85C9F9;
     background-color: #F7F7F7;
     font-family: 'Pretendard', sans-serif;
-    font-size: 20px;
+    font-size: 16px;
     font-weight: 600;
     color: var(--main-font-color, #22252A);
     line-height: 1.2;
     letter-spacing: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
     cursor: pointer;
     box-sizing: border-box;
     transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
@@ -248,6 +251,15 @@
         padding: 0 20px;
     }
 
+    .events-tabs {
+        gap: 12px;
+    }
+
+    .events-tab-btn {
+        padding: 12px 22px;
+        font-size: 15px;
+    }
+
     .events-grid {
         margin-top: 48px;
         grid-template-columns: 1fr;
@@ -257,6 +269,21 @@
     .events-card-img-wrap,
     .events-upcoming-box {
         height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .events-page .support-content.events-content {
+        padding: 0 16px;
+    }
+
+    .events-tabs {
+        gap: 8px;
+    }
+
+    .events-tab-btn {
+        padding: 10px 18px;
+        font-size: 14px;
     }
 }
 

@@ -20,6 +20,7 @@ import './events.css';
  */
 export const EventsPage: React.FC = () => {
   const {
+    contentRef,
     activeTab,
     setActiveTab,
     visibleEvents,
@@ -46,7 +47,7 @@ export const EventsPage: React.FC = () => {
         ariaLabel="이벤트 · 혜택 메인 비주얼"
       />
 
-      <div className="support-content events-content">
+      <div ref={contentRef} className="support-content events-content">
         <div className="events-tabs" role="tablist" aria-label="이벤트 상태 필터">
           {EVENT_TABS.map((tab) => (
             <button
