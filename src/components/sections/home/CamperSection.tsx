@@ -207,7 +207,7 @@ export const CamperSection: React.FC = () => {
             variant="slide-nav"
             className="prev-btn"
             ariaLabel="이전 캠핑카"
-            onClick={() => goToSlide(currentIndexRef.current + 1)}
+            onClick={() => goToSlide(currentIndexRef.current - 1)}
           >
             <img
               src="/assets/images/left-icon.svg"
@@ -242,7 +242,7 @@ export const CamperSection: React.FC = () => {
             variant="slide-nav"
             className="next-btn"
             ariaLabel="다음 캠핑카"
-            onClick={() => goToSlide(currentIndexRef.current - 1)}
+            onClick={() => goToSlide(currentIndexRef.current + 1)}
           >
             <img
               src="/assets/images/right-icon.svg"

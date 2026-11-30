@@ -53,10 +53,10 @@ export const BenefitSection: React.FC = () => {
           ease: 'back.out(2)',
           onComplete: () => {
             gsap.to('.event-card-character', {
-              y: -14,
-              rotation: 6,
-              scale: 1.06,
-              duration: 1.1,
+              y: -4,
+              rotation: 2,
+              scale: 1.02,
+              duration: 1.5,
               ease: 'sine.inOut',
               yoyo: true,
               repeat: -1,

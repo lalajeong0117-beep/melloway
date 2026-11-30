@@ -161,7 +161,7 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
         );
       }
 
-      // 2) WHY CHOOSE US 섹션: ScrollTrigger Pin + 카드 1개씩 순차 슬라이드
+      // 2) WHY CHOOSE US 섹션: PC/태블릿(>=769px) Pin 슬라이드, 모바일(<=768px) 2열 그리드 순차 등장
       const whySection = pageRef.current?.querySelector(
         '.business-why-section'
       ) as HTMLElement | null;
@@ -173,45 +173,69 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
       ) as HTMLElement | null;
       const cards = pageRef.current?.querySelectorAll('.business-why-card');
 
-      if (!whySection || !viewport || !track || !cards || cards.length === 0) return;
+      if (whySection && viewport && track && cards && cards.length > 0) {
+        const whyMm = gsap.matchMedia();
 
-      const firstCard = cards[0] as HTMLElement;
-      const lastCard = cards[cards.length - 1] as HTMLElement;
+        whyMm.add('(min-width: 769px)', () => {
+          const firstCard = cards[0] as HTMLElement;
+          const lastCard = cards[cards.length - 1] as HTMLElement;
 
-      const getStartX = () =>
-        viewport.offsetWidth / 2 - (firstCard.offsetLeft + firstCard.offsetWidth / 2);
+          const getStartX = () =>
+            viewport.offsetWidth / 2 - (firstCard.offsetLeft + firstCard.offsetWidth / 2);
 
-      const getEndX = () =>
-        viewport.offsetWidth / 2 - (lastCard.offsetLeft + lastCard.offsetWidth / 2);
+          const getEndX = () =>
+            viewport.offsetWidth / 2 - (lastCard.offsetLeft + lastCard.offsetWidth / 2);
 
-      const scrollTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: whySection,
-          start: 'top 110px',
-          end: () => `+=${Math.max(1800, (cards.length - 1) * 480)}`,
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.5,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          snap: {
-            snapTo: 1 / (cards.length - 1),
-            duration: { min: 0.2, max: 0.45 },
-            delay: 0.05,
-            ease: 'power2.out',
-          },
-        },
-      });
+          const scrollTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: whySection,
+              start: 'top 110px',
+              end: () => `+=${Math.max(1800, (cards.length - 1) * 480)}`,
+              pin: true,
+              pinSpacing: true,
+              scrub: 0.5,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+              snap: {
+                snapTo: 1 / (cards.length - 1),
+                duration: { min: 0.2, max: 0.45 },
+                delay: 0.05,
+                ease: 'power2.out',
+              },
+            },
+          });
 
-      scrollTl.fromTo(
-        track,
-        { x: () => getStartX() },
-        {
-          x: () => getEndX(),
-          ease: 'none',
-          duration: 1,
-        }
-      );
+          scrollTl.fromTo(
+            track,
+            { x: () => getStartX() },
+            {
+              x: () => getEndX(),
+              ease: 'none',
+              duration: 1,
+            }
+          );
+        });
+
+        whyMm.add('(max-width: 768px)', () => {
+          gsap.set(track, { x: 0 });
+          gsap.fromTo(
+            cards,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              stagger: 0.08,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: whySection,
+                start: 'top 82%',
+                once: true,
+              },
+            }
+          );
+        });
+      }
 
       // 3) 숫자로 보는 MELLOWAY 섹션: 6개 지표 아이템 순차 등장
       const numbersSection = pageRef.current?.querySelector(

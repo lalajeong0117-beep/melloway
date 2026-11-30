@@ -43,40 +43,69 @@ export const WhyMellowaySection: React.FC = () => {
         }
       );
 
-      // 2) 섹션 고정(Pin) + 스크롤 연동(Scrub) 3단 텍스트 순차 상승
-      const textTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: '+=1400',
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.6,
-          anticipatePin: 1,
-          onRefresh: () => {
-            AOS.refresh();
+      // 2) 반응형 분기: 태블릿 이상은 섹션 고정(Pin) + 3단 순차 스냅, 모바일은 스택별 순차 등장
+      const mm = gsap.matchMedia();
+      const textSelectors = [
+        '.text-content-left',
+        '.text-content-mid',
+        '.text-content-right',
+      ];
+
+      mm.add('(min-width: 769px)', () => {
+        const textTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: '+=2400',
+            pin: true,
+            pinSpacing: true,
+            scrub: 1.2,
+            anticipatePin: 1,
+            snap: {
+              snapTo: 'labelsDirectional',
+              duration: { min: 0.7, max: 1.1 },
+              delay: 0.08,
+              ease: 'power2.out',
+            },
+            onRefresh: () => {
+              AOS.refresh();
+            },
           },
-        },
+        });
+
+        textTl.addLabel('step0');
+        textSelectors.forEach((selector, index) => {
+          textTl
+            .fromTo(
+              selector,
+              { y: 80, opacity: 0 },
+              { y: 0, opacity: 1, duration: 1, ease: 'power2.out' }
+            )
+            .addLabel(`step${index + 1}`);
+        });
+
+        textTl.to({}, { duration: 1 }).addLabel('end');
       });
 
-      textTl
-        .fromTo(
-          '.text-content-left',
-          { y: 80, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1, ease: 'power2.out' }
-        )
-        .fromTo(
-          '.text-content-mid',
-          { y: 80, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1, ease: 'power2.out' }
-        )
-        .fromTo(
-          '.text-content-right',
-          { y: 80, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1, ease: 'power2.out' }
-        )
-        // 마지막 텍스트가 올라온 후 잠깐 여유를 두고 핀 해제
-        .to({}, { duration: 0.3 });
+      mm.add('(max-width: 768px)', () => {
+        textSelectors.forEach((selector) => {
+          gsap.fromTo(
+            selector,
+            { y: 40, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: selector,
+                start: 'top 86%',
+                toggleActions: 'play none none reverse',
+              },
+            }
+          );
+        });
+      });
 
       // 핀 스페이서 반영을 위해 하위 트리거 좌표 재계산
       ScrollTrigger.refresh();

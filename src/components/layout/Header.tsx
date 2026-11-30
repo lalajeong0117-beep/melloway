@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
 import { GNB_MENU } from '@/data/navigation';
@@ -11,6 +11,7 @@ import { Button, Logo, Menu } from '@/components/common';
  */
 export const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const naviRef = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -26,15 +27,28 @@ export const Header: React.FC = () => {
       }
     };
 
+    const handleClickOutside = (e: MouseEvent) => {
+      if (naviRef.current && !naviRef.current.contains(e.target as Node)) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
   }, [isMobileMenuOpen]);
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   return (
     <header className="site-header">
-      <div className={`navi d-flex${isMobileMenuOpen ? ' is-mobile-open' : ''}`}>
+      <div
+        ref={naviRef}
+        className={`navi d-flex${isMobileMenuOpen ? ' is-mobile-open' : ''}`}
+      >
         <Logo variant="header" />
         <Menu />
         <div className="btn d-flex">

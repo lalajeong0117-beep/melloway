@@ -104,7 +104,7 @@ export const AboutBrandPage: React.FC = () => {
       if (heritageSection && carEl && flagEl) {
         const getCarTargetX = () => {
           const carEndEdge = carEl.offsetLeft + carEl.offsetWidth;
-          const flagPoleX = flagEl.offsetLeft + 14;
+          const flagPoleX = flagEl.offsetLeft + Math.round(flagEl.offsetWidth * 0.15);
           return Math.max(0, flagPoleX - carEndEdge - 8);
         };
 
@@ -149,6 +149,9 @@ export const AboutBrandPage: React.FC = () => {
         // 자동차가 각 텍스트 위치를 지날 때 위에서 아래로 페이드 다운
         heritageItems.forEach((item, idx) => {
           const triggerAt = () => {
+            if (window.innerWidth <= 1024) {
+              return Math.min(0.72, 0.08 + idx * 0.22);
+            }
             const targetX = getCarTargetX() || 1;
             const itemCenter = item.offsetLeft + item.offsetWidth / 2;
             const carFrontStart = carEl.offsetLeft + carEl.offsetWidth;
@@ -214,65 +217,93 @@ export const AboutBrandPage: React.FC = () => {
         chatPage1Bubbles.length > 0 &&
         chatPage2Bubbles.length > 0
       ) {
-        const askTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: askSection,
-            start: 'top 60px',
-            end: '+=4200',
-            pin: true,
-            pinSpacing: true,
-            scrub: 0.85,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
+        const mm = gsap.matchMedia();
 
-        // 1) 첫 번째 대화 묶음 (Q1 -> A1 -> Q2 -> A2) 순차 등장
-        chatPage1Bubbles.forEach((bubble, idx) => {
-          askTl.fromTo(
-            bubble,
-            { y: 20, scale: 0.96, opacity: 0 },
-            {
-              y: 0,
-              scale: 1,
-              opacity: 1,
-              duration: 0.14,
-              ease: 'power2.out',
+        mm.add('(min-width: 1025px)', () => {
+          const askTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: askSection,
+              start: 'top 60px',
+              end: '+=4200',
+              pin: true,
+              pinSpacing: true,
+              scrub: 0.85,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
             },
-            idx * 0.16
-          );
-        });
+          });
 
-        // 2) 첫 번째 대화 묶음 위로 사라지고 두 번째 대화 묶음 시작
-        askTl.to(
-          chatPage1,
-          {
-            y: -28,
-            opacity: 0,
-            duration: 0.12,
-            ease: 'power2.in',
-          },
-          0.72
-        );
+          // 1) 첫 번째 대화 묶음 (Q1 -> A1 -> Q2 -> A2) 순차 등장
+          chatPage1Bubbles.forEach((bubble, idx) => {
+            askTl.fromTo(
+              bubble,
+              { y: 20, scale: 0.96, opacity: 0 },
+              {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.14,
+                ease: 'power2.out',
+              },
+              idx * 0.16
+            );
+          });
 
-        // 3) 두 번째 대화 묶음 (Q3 -> A3 -> Q4 -> A4) 순차 등장
-        chatPage2Bubbles.forEach((bubble, idx) => {
-          askTl.fromTo(
-            bubble,
-            { y: 20, scale: 0.96, opacity: 0 },
+          // 2) 첫 번째 대화 묶음 위로 사라지고 곧바로 두 번째 대화 묶음 시작
+          askTl.to(
+            chatPage1,
             {
-              y: 0,
-              scale: 1,
-              opacity: 1,
-              duration: 0.14,
-              ease: 'power2.out',
+              y: -28,
+              opacity: 0,
+              duration: 0.12,
+              ease: 'power2.in',
             },
-            0.84 + idx * 0.16
+            0.72
           );
+
+          // 3) 두 번째 대화 묶음 (Q3 -> A3 -> Q4 -> A4) 순차 등장
+          chatPage2Bubbles.forEach((bubble, idx) => {
+            askTl.fromTo(
+              bubble,
+              { y: 20, scale: 0.96, opacity: 0 },
+              {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.14,
+                ease: 'power2.out',
+              },
+              0.78 + idx * 0.16
+            );
+          });
+
+          // 마지막 답변 확인을 위한 여유 구간 후 핀 해제
+          askTl.to({}, { duration: 0.14 }, 1.42);
         });
 
-        // 마지막 답변 확인을 위한 여유 구간 후 핀 해제
-        askTl.to({}, { duration: 0.14 }, 1.46);
+        mm.add('(max-width: 1024px)', () => {
+          gsap.set(chatPage1, { y: 0, opacity: 1 });
+          const allBubbles = [...chatPage1Bubbles, ...chatPage2Bubbles];
+
+          allBubbles.forEach((bubble) => {
+            gsap.fromTo(
+              bubble,
+              { y: 20, scale: 0.96, opacity: 0 },
+              {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.55,
+                ease: 'power2.out',
+                scrollTrigger: {
+                  trigger: bubble,
+                  start: 'top 92%',
+                  once: true,
+                },
+              }
+            );
+          });
+        });
       }
 
       ScrollTrigger.refresh();
@@ -478,6 +509,7 @@ export const AboutBrandPage: React.FC = () => {
             width="531"
             height="375"
             viewBox="0 0 531 375"
+            preserveAspectRatio="none"
             fill="none"
             aria-hidden="true"
           >

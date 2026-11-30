@@ -1446,60 +1446,324 @@
 
 @media (max-width: 1024px) {
     .business-kv-section {
-        height: 680px;
+        height: 620px;
     }
 
     .h1-title.business-kv-main-title {
-        font-size: 38px;
+        font-size: 36px;
+        word-break: keep-all;
     }
 
     .h2-title.business-kv-sub-title {
-        font-size: 28px;
+        font-size: 24px;
+        word-break: keep-all;
     }
 
     .business-why-section {
         height: auto;
         margin-top: 90px;
-        padding: 40px 60px;
+        padding: 40px 40px;
+    }
+
+    .h1-title.business-why-title,
+    .h1-title.business-numbers-title,
+    .h1-title.business-begins-main-title,
+    .h1-title.business-plans-main-title {
+        font-size: 36px;
+        word-break: keep-all;
     }
 
     .h1-title.business-why-title {
-        font-size: 38px;
-        margin-bottom: 60px;
+        margin-bottom: 52px;
+    }
+
+    .business-numbers-section {
+        margin-top: 90px;
+        min-height: auto;
+    }
+
+    .h1-title.business-numbers-title {
+        margin-bottom: 52px;
+    }
+
+    .business-numbers-grid {
+        max-width: 780px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 36px 20px;
+    }
+
+    .business-number-item {
+        width: 100%;
+    }
+
+    .business-begins-section {
+        margin-top: 90px;
+        padding: 0 40px;
+    }
+
+    .business-begins-sub-title {
+        font-size: 20px;
+        word-break: keep-all;
+    }
+
+    .business-plans-section {
+        margin-top: 90px;
+        min-height: auto;
+        padding: 0 40px 80px;
+    }
+
+    .h3-title.business-plans-sub-title {
+        font-size: 18px;
     }
 }
 
 @media (max-width: 768px) {
     .business-kv-section {
-        height: 540px;
+        height: 500px;
+    }
+
+    .business-kv-content {
+        gap: 14px;
     }
 
     .h1-title.business-kv-main-title {
-        font-size: 30px;
+        font-size: 28px;
     }
 
     .h2-title.business-kv-sub-title {
-        font-size: 20px;
+        font-size: 18px;
     }
 
     .business-why-section {
         height: auto;
-        margin-top: 72px;
-        padding: 32px 24px;
+        margin-top: 64px;
+        padding: 24px 20px;
+        overflow: visible;
+    }
+
+    .h1-title.business-why-title,
+    .h1-title.business-numbers-title,
+    .h1-title.business-begins-main-title,
+    .h1-title.business-plans-main-title {
+        font-size: 28px;
     }
 
     .h1-title.business-why-title {
-        font-size: 30px;
-        margin-bottom: 48px;
+        margin-bottom: 32px;
+    }
+
+    .business-why-marquee-viewport {
+        overflow: visible;
+    }
+
+    .business-why-marquee-track {
+        width: 100%;
+    }
+
+    .business-why-marquee-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .business-why-card {
+        width: 100%;
+        height: auto;
+        border-radius: 16px;
+    }
+
+    .business-why-card-img-wrap {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 342 / 222;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .business-why-card-body {
+        padding: 18px 12px 20px;
+        gap: 14px;
+    }
+
+    .business-why-card-texts {
+        gap: 10px;
+    }
+
+    .business-why-card-title {
+        font-size: 16px;
+        word-break: keep-all;
+    }
+
+    .business-why-card-desc {
+        font-size: 12px;
+        line-height: 1.4;
+        word-break: keep-all;
+    }
+
+    .business-why-card-icon {
+        width: 34px;
+        height: 17px;
+    }
+
+    .business-numbers-section {
+        margin-top: 64px;
+        padding: 0 20px;
+    }
+
+    .h1-title.business-numbers-title {
+        margin-bottom: 36px;
+    }
+
+    .business-numbers-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px 12px;
+    }
+
+    .business-number-item {
+        gap: 12px;
+    }
+
+    .business-number-circle {
+        width: 100px;
+        height: 100px;
+        padding: 12px 22px;
+    }
+
+    .business-number-texts {
+        gap: 8px;
+    }
+
+    .h2-title.business-number-value {
+        font-size: 24px;
+    }
+
+    .business-number-label {
+        font-size: 13px;
+        word-break: keep-all;
     }
 
     .business-begins-section {
-        padding: 0 24px 80px;
+        margin-top: 72px;
+        padding: 0 20px;
+        gap: 36px;
+    }
+
+    .business-begins-title-wrap {
+        gap: 16px;
+    }
+
+    .business-begins-sub-title {
+        font-size: 16px;
     }
 
     .business-begins-steps-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        row-gap: 40px;
+        column-gap: 16px;
+        row-gap: 32px;
+    }
+
+    .business-begins-step {
+        gap: 16px;
+    }
+
+    .business-begins-step-num {
+        font-size: 44px;
+    }
+
+    .business-begins-step-texts {
+        gap: 10px;
+    }
+
+    .business-begins-step-title {
+        font-size: 18px;
+    }
+
+    .business-begins-step-desc {
+        font-size: 13px;
+    }
+
+    .business-begins-step-desc br {
+        display: none;
+    }
+
+    .business-plans-section {
+        margin-top: 72px;
+        padding: 0 20px 64px;
+    }
+
+    .business-plans-header {
+        gap: 16px;
+    }
+
+    .h3-title.business-plans-sub-title {
+        font-size: 15px;
+    }
+
+    .business-plans-tabs {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 28px;
+    }
+
+    .business-plan-tab-btn {
+        font-size: 14px;
+        padding: 8px 14px;
+    }
+
+    .business-plan-card {
+        padding: 24px 14px 14px;
+        gap: 20px;
+        border-radius: 16px;
+    }
+
+    .h2-title.business-plan-card-title {
+        font-size: 24px;
+    }
+
+    .h3-title.business-plan-card-subtitle {
+        font-size: 15px;
+    }
+
+    .business-plan-rows-box {
+        height: auto;
+        border-radius: 14px;
+    }
+
+    .business-plan-row {
+        height: auto;
+        padding: 14px 12px;
+        gap: 6px;
+    }
+
+    .business-plan-row-amount {
+        font-size: 17px;
+    }
+
+    .business-plan-row-note {
+        font-size: 13px;
+    }
+
+    .business-plan-total-pill {
+        height: 54px;
+        font-size: 18px;
+        border-radius: 12px;
+    }
+
+    .business-plan-total-label {
+        font-size: 16px;
+    }
+
+    .business-plans-cta-wrap {
+        margin-top: 40px;
+    }
+
+    .business-plans-cta-btn {
+        font-size: 18px;
+        padding: 14px 28px;
+        gap: 12px;
     }
 
     .inquiry-collab-section {
@@ -1546,5 +1810,68 @@
 
     .inquiry-form-control--full {
         grid-column: 1 / 2;
+    }
+}
+
+@media (max-width: 480px) {
+    .business-kv-section {
+        height: 440px;
+    }
+
+    .h1-title.business-kv-main-title {
+        font-size: 24px;
+    }
+
+    .h2-title.business-kv-sub-title {
+        font-size: 15px;
+    }
+
+    .h1-title.business-why-title,
+    .h1-title.business-numbers-title,
+    .h1-title.business-begins-main-title,
+    .h1-title.business-plans-main-title {
+        font-size: 24px;
+    }
+
+    .business-why-marquee-group {
+        gap: 10px;
+    }
+
+    .business-why-card-body {
+        padding: 14px 10px 16px;
+    }
+
+    .business-why-card-title {
+        font-size: 15px;
+    }
+
+    .business-why-card-desc {
+        font-size: 11px;
+    }
+
+    .business-numbers-grid {
+        gap: 24px 8px;
+    }
+
+    .business-number-circle {
+        width: 84px;
+        height: 84px;
+        padding: 10px 18px;
+    }
+
+    .h2-title.business-number-value {
+        font-size: 20px;
+    }
+
+    .business-number-label {
+        font-size: 12px;
+    }
+
+    .business-begins-step-num {
+        font-size: 38px;
+    }
+
+    .business-begins-step-title {
+        font-size: 17px;
     }
 }
