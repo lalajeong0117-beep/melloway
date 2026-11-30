@@ -27,19 +27,19 @@ export const useCamperListAnimations = (
         .fromTo(
           '.camper-list-kv-img',
           { scale: 1.06 },
-          { scale: 1, duration: 1.4, ease: 'power2.out' }
+          { scale: 1, duration: 1.1, ease: 'power2.out' }
         )
         .fromTo(
           '.camper-list-kv-title',
           { y: 36, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.9 },
-          '-=1.0'
+          { y: 0, opacity: 1, duration: 0.72 },
+          '-=0.8'
         )
         .fromTo(
           '.camper-list-kv-subtitle',
           { y: 28, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.9 },
-          '-=0.65'
+          { y: 0, opacity: 1, duration: 0.72 },
+          '-=0.52'
         );
 
       // 2. 차량 라인업 섹션 타이틀 등장
@@ -49,11 +49,11 @@ export const useCamperListAnimations = (
         {
           y: 0,
           opacity: 1,
-          duration: 1.0,
+          duration: 0.78,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: '.camper-lineup-section',
-            start: 'top 82%',
+            start: 'top 85%',
             toggleActions: 'play none none reverse',
           },
         }
@@ -67,13 +67,13 @@ export const useCamperListAnimations = (
         const head = card.querySelector('.camper-lineup-card-head');
         const imageWrap = card.querySelector('.camper-lineup-card-image-wrap');
         const actions = card.querySelector('.camper-lineup-card-actions');
-        const colDelay = isSingleColumn ? 0 : (idx % 2) * 0.22;
+        const colDelay = isSingleColumn ? 0 : (idx % 2) * 0.14;
 
         const cardTl = gsap.timeline({
           delay: colDelay,
           scrollTrigger: {
             trigger: card,
-            start: 'top 86%',
+            start: 'top 88%',
             toggleActions: 'play none none reverse',
           },
         });
@@ -81,15 +81,15 @@ export const useCamperListAnimations = (
         cardTl.fromTo(
           card,
           { y: 44, scale: 0.97, opacity: 0 },
-          { y: 0, scale: 1, opacity: 1, duration: 0.95, ease: 'power3.out' }
+          { y: 0, scale: 1, opacity: 1, duration: 0.72, ease: 'power3.out' }
         );
 
         if (head) {
           cardTl.fromTo(
             head,
             { y: 18, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.7, ease: 'power2.out' },
-            '-=0.65'
+            { y: 0, opacity: 1, duration: 0.55, ease: 'power2.out' },
+            '-=0.52'
           );
         }
 
@@ -97,8 +97,8 @@ export const useCamperListAnimations = (
           cardTl.fromTo(
             imageWrap,
             { x: -32, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.9, ease: 'power2.out' },
-            '-=0.55'
+            { x: 0, opacity: 1, duration: 0.68, ease: 'power2.out' },
+            '-=0.44'
           );
         }
 
@@ -109,11 +109,11 @@ export const useCamperListAnimations = (
             {
               y: 0,
               opacity: 1,
-              duration: 0.65,
+              duration: 0.5,
               ease: 'power2.out',
               clearProps: 'transform',
             },
-            '-=0.45'
+            '-=0.38'
           );
         }
       });
@@ -122,7 +122,7 @@ export const useCamperListAnimations = (
       const priceTl = gsap.timeline({
         scrollTrigger: {
           trigger: '.camper-price-table',
-          start: 'top 84%',
+          start: 'top 86%',
           toggleActions: 'play none none reverse',
         },
       });
@@ -136,8 +136,8 @@ export const useCamperListAnimations = (
               x: 0,
               scale: 1,
               opacity: 1,
-              duration: 0.75,
-              stagger: 0.16,
+              duration: 0.58,
+              stagger: 0.11,
               ease: 'power3.out',
             }
           )
@@ -147,10 +147,10 @@ export const useCamperListAnimations = (
             {
               clipPath: 'inset(0 0% 0 0)',
               opacity: 1,
-              duration: 0.95,
+              duration: 0.72,
               ease: 'power2.inOut',
             },
-            '-=0.55'
+            '-=0.42'
           );
       }
 
@@ -160,11 +160,11 @@ export const useCamperListAnimations = (
         {
           y: 0,
           opacity: 1,
-          duration: 0.8,
-          stagger: 0.14,
+          duration: 0.62,
+          stagger: 0.1,
           ease: 'power3.out',
         },
-        isSingleColumn ? 0 : '-=0.65'
+        isSingleColumn ? 0 : '-=0.52'
       );
 
       ScrollTrigger.refresh();

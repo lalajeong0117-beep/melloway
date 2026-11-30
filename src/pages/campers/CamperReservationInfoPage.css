@@ -136,7 +136,7 @@
     background-color: var(--main-font-color, #22252A);
 }
 
-/* 개인정보 수집 및 활용 동의 체크박스 목록 */
+/* 개인정보 수집 및 활용 동의 라디오 버튼 목록 */
 .camper-info-consents {
     margin-top: 40px;
     width: 100%;
@@ -146,6 +146,14 @@
     gap: 20px;
 }
 
+.camper-info-consent-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
 .camper-info-consent-btn {
     padding: 0;
     border: none;
@@ -153,30 +161,62 @@
     display: inline-flex;
     align-items: center;
     gap: 20px;
+    min-width: 0;
     cursor: pointer;
     text-align: left;
 }
 
-.camper-info-checkbox {
-    width: 20px;
-    height: 20px;
-    border: 1.5px solid var(--main-font-color, #22252A);
-    border-radius: 4px;
-    background-color: #FFFFFF;
-    box-sizing: border-box;
+.camper-info-consent-detail-btn {
+    padding: 0 0 3px;
+    margin-bottom: -4px;
+    border: none;
+    border-bottom: 1px solid var(--sub-font-color, #3E434C);
+    background: transparent;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--sub-font-color, #3E434C);
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.camper-info-consent-detail-btn:hover,
+.camper-info-consent-detail-btn:focus-visible {
+    color: var(--main-font-color, #22252A);
+    border-bottom-color: var(--main-font-color, #22252A);
+}
+
+.camper-info-radio-box {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.camper-info-checkbox.is-checked {
+.camper-info-radio-icon {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
+.camper-info-radio-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
     background-color: var(--main-font-color, #22252A);
 }
 
-.camper-info-checkbox.is-error {
-    border-color: #FF6969;
+.camper-info-radio-box.is-error {
+    box-shadow: 0 0 0 1.5px #FF6969;
 }
 
 .camper-info-consent-text {
@@ -297,6 +337,142 @@
     background-color: #6BBDF7;
 }
 
+/* 약관 전문 자세히 보기 팝업 (전체 100vh, #22252A 80%) */
+.camper-consent-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 24px;
+    background-color: rgba(34, 37, 42, 0.8);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1999;
+}
+
+.camper-consent-modal-wrap {
+    position: relative;
+    width: 464px;
+    max-width: 100%;
+}
+
+.camper-consent-modal-close-btn {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 48px;
+    height: 48px;
+    padding: 14px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--main-font-color, #22252A);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.camper-consent-modal-close-btn:hover,
+.camper-consent-modal-close-btn:focus-visible {
+    transform: scale(1.06);
+}
+
+.camper-consent-modal-close-icon {
+    width: 20px;
+    height: 20px;
+    display: block;
+    flex-shrink: 0;
+}
+
+.camper-consent-modal-card {
+    width: 100%;
+    height: 650px;
+    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+    padding: 40px 0 40px 40px;
+    border-radius: 30px;
+    background-color: var(--bg-color, #F7F8FC);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    text-align: left;
+}
+
+.camper-consent-modal-content {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    padding-right: 34px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #85C9F9 transparent;
+}
+
+.camper-consent-modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.camper-consent-modal-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.camper-consent-modal-content::-webkit-scrollbar-thumb {
+    background-color: #85C9F9;
+    border-radius: 999px;
+}
+
+.camper-consent-modal-textbox {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.camper-consent-modal-title {
+    margin: 0;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: var(--main-font-color, #22252A);
+    word-break: keep-all;
+}
+
+.camper-consent-modal-body-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.camper-consent-modal-subtitle,
+.camper-consent-modal-body {
+    margin: 0;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0;
+    color: var(--main-font-color, #22252A);
+    word-break: keep-all;
+}
+
 @media (max-width: 520px) {
     .camper-confirm-modal-card {
         height: auto;
@@ -353,7 +529,89 @@
     }
 
     .camper-info-name-group,
-    .camper-info-input--full {
+    .camper-info-input--full,
+    .camper-info-field-row > .camper-info-input--half {
+        flex: none;
         width: 100%;
+    }
+
+    .camper-info-consent-btn {
+        gap: 12px;
+    }
+
+    .camper-info-consent-text,
+    .camper-info-consent-detail-btn {
+        font-size: 15px;
+    }
+
+    .camper-consent-modal-backdrop {
+        padding: 20px;
+    }
+
+    .camper-consent-modal-close-btn {
+        top: -12px;
+        right: -8px;
+        width: 44px;
+        height: 44px;
+        padding: 12px;
+    }
+
+    .camper-consent-modal-card {
+        height: min(650px, calc(100vh - 56px));
+        height: min(650px, calc(100dvh - 56px));
+        padding: 28px 0 28px 24px;
+        border-radius: 24px;
+    }
+
+    .camper-consent-modal-content {
+        padding-right: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .camper-info-consent-row {
+        gap: 12px;
+    }
+
+    .camper-info-consent-text,
+    .camper-info-consent-detail-btn {
+        font-size: 14px;
+    }
+
+    .camper-consent-modal-backdrop {
+        padding: 24px 16px;
+    }
+
+    .camper-consent-modal-close-btn {
+        top: -10px;
+        right: -4px;
+        width: 40px;
+        height: 40px;
+        padding: 10px;
+    }
+
+    .camper-consent-modal-close-icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .camper-consent-modal-card {
+        padding: 24px 0 24px 20px;
+        border-radius: 20px;
+    }
+
+    .camper-consent-modal-content {
+        padding-right: 14px;
+        gap: 24px;
+    }
+
+    .camper-consent-modal-title {
+        font-size: 16px;
+    }
+
+    .camper-consent-modal-subtitle,
+    .camper-consent-modal-body {
+        font-size: 13px;
+        line-height: 1.55;
     }
 }

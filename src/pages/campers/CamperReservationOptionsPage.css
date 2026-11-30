@@ -716,6 +716,28 @@
         padding: 15px 24px;
     }
 
+    .camper-receipt-top {
+        padding: 18px 24px;
+    }
+
+    .camper-receipt-date-text {
+        font-size: 17px;
+    }
+
+    .camper-receipt-body {
+        padding: 28px 24px;
+    }
+
+    .camper-receipt-meta {
+        gap: 12px 24px;
+    }
+
+    .camper-receipt-base-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
     .camper-package-modal-close-btn {
         top: 24px;
         right: 24px;

@@ -168,9 +168,20 @@ export const CamperListPage: React.FC = () => {
               key={item.id}
               className={`camper-lineup-card camper-lineup-card--${item.id}`}
             >
-              <div className="camper-lineup-card-head">
-                <h3 className="camper-lineup-card-name">{item.name}</h3>
-                <p className="camper-lineup-card-spec">{item.spec}</p>
+              <div className="camper-lineup-card-top">
+                <div className="camper-lineup-card-head">
+                  <h3 className="camper-lineup-card-name">{item.name}</h3>
+                  <p className="camper-lineup-card-spec">{item.spec}</p>
+                </div>
+
+                <div className="camper-lineup-card-actions">
+                  <Link
+                    to={`${ROUTES.CAMPERS_MELLOWAY}?car=${item.id}`}
+                    className="camper-lineup-action-btn camper-lineup-detail-btn"
+                  >
+                    자세히 보기 →
+                  </Link>
+                </div>
               </div>
 
               <div className="camper-lineup-card-image-wrap">
@@ -181,21 +192,6 @@ export const CamperListPage: React.FC = () => {
                   width={item.imageWidth}
                   height={item.imageHeight}
                 />
-              </div>
-
-              <div className="camper-lineup-card-actions">
-                <Link
-                  to={`${ROUTES.CAMPERS_RESERVATION}?car=${item.id}`}
-                  className="camper-lineup-action-btn camper-lineup-reserve-btn"
-                >
-                  예약하기 →
-                </Link>
-                <Link
-                  to={`${ROUTES.CAMPERS_MELLOWAY}?car=${item.id}`}
-                  className="camper-lineup-action-btn camper-lineup-detail-btn"
-                >
-                  자세히 보기 →
-                </Link>
               </div>
             </article>
           ))}

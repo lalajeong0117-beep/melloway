@@ -155,6 +155,7 @@
     border-radius: 50px;
     background-color: var(--main-font-color, #22252A);
     color: var(--bg-color, #F7F8FC);
+    text-decoration: none;
     font-family: 'Pretendard', sans-serif;
     font-size: 20px;
     font-weight: 700;

@@ -256,7 +256,7 @@ export const CamperReservationOptionsPage: React.FC = () => {
   const carId = searchParams.get('car') ?? 'urban-escape';
   const selectedCar = CAR_INFO_MAP[carId] ?? CAR_INFO_MAP['urban-escape'];
   const selectedPassengers = searchParams.get('passengers') ?? '2';
-  const selectedBranch = searchParams.get('branch') ?? '강남점';
+  const selectedBranch = searchParams.get('branch') ?? '파주점';
 
   const [optionCounts, setOptionCounts] = useState<Record<string, number>>(() =>
     Object.fromEntries(ALL_OPTIONS.map((item) => [item.id, item.min]))

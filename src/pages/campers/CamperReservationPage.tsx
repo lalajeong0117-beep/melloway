@@ -5,7 +5,7 @@ import { ReservationHeader } from './ReservationHeader';
 import './CamperReservationPage.css';
 
 const BRANCH_OPTIONS: readonly string[] = [
-  '강남점',
+  '파주점',
   '수원점',
   '춘천점',
   '강릉점',
@@ -184,6 +184,20 @@ const formatFullDate = (date: Date): string =>
  */
 export const CamperReservationPage: React.FC = () => {
   const today = normalizeDate(new Date());
+  const lastDayOfCurrentMonth = new Date(
+    today.getFullYear(),
+    today.getMonth() + 1,
+    0
+  ).getDate();
+  const previewStartDate =
+    today.getDate() <= lastDayOfCurrentMonth - 2
+      ? today
+      : new Date(today.getFullYear(), today.getMonth() + 1, 1);
+  const previewEndDate = new Date(
+    previewStartDate.getFullYear(),
+    previewStartDate.getMonth(),
+    previewStartDate.getDate() + 2
+  );
 
   const [openPopover, setOpenPopover] = useState<ReservationPopover>(null);
   const [selectedBranch, setSelectedBranch] = useState<string>(BRANCH_OPTIONS[0]);
@@ -198,7 +212,7 @@ export const CamperReservationPage: React.FC = () => {
   const passengersWrapRef = useRef<HTMLDivElement>(null);
 
   const [viewMonth, setViewMonth] = useState<Date>(
-    () => new Date(today.getFullYear(), today.getMonth(), 1)
+    () => new Date(previewStartDate.getFullYear(), previewStartDate.getMonth(), 1)
   );
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
@@ -253,7 +267,6 @@ export const CamperReservationPage: React.FC = () => {
     }
 
     setEndDate(clicked);
-    setOpenPopover(null);
   };
 
   const isDateOpen = openPopover === 'date';
@@ -366,10 +379,20 @@ export const CamperReservationPage: React.FC = () => {
                       const dayNum = idx + 1;
                       const cellDate = new Date(viewYear, viewMonthIndex, dayNum);
                       const isPast = cellDate < today;
-                      const isStart = isSameDay(cellDate, startDate);
-                      const isEnd = isSameDay(cellDate, endDate);
+                      const displayStart = startDate ?? previewStartDate;
+                      const displayEnd = startDate ? endDate : previewEndDate;
+                      const hasRange = Boolean(
+                        displayStart &&
+                        displayEnd &&
+                        !isSameDay(displayStart, displayEnd)
+                      );
+                      const isStart = isSameDay(cellDate, displayStart);
+                      const isEnd = isSameDay(cellDate, displayEnd);
                       const isInRange = Boolean(
-                        startDate && endDate && cellDate > startDate && cellDate < endDate
+                        displayStart &&
+                        displayEnd &&
+                        cellDate > displayStart &&
+                        cellDate < displayEnd
                       );
                       const isToday = isSameDay(cellDate, today);
 
@@ -383,12 +406,13 @@ export const CamperReservationPage: React.FC = () => {
                             isToday ? 'is-today' : '',
                             isStart ? 'is-start' : '',
                             isEnd ? 'is-end' : '',
+                            hasRange && (isStart || isEnd) ? 'has-range' : '',
                             isInRange ? 'is-in-range' : '',
                           ]
                             .filter(Boolean)
                             .join(' ')}
                           aria-label={formatFullDate(cellDate)}
-                          aria-pressed={isStart || isEnd}
+                          aria-pressed={Boolean(startDate && (isStart || isEnd))}
                           onClick={() => handleSelectDate(cellDate)}
                         >
                           {dayNum}

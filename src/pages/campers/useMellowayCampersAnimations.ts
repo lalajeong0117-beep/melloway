@@ -1,9 +1,6 @@
 import { RefObject } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const prefersReducedMotion = (): boolean =>
   typeof window !== 'undefined' &&
@@ -123,28 +120,6 @@ export const useMellowayCampersAnimations = (
           },
           '-=0.3'
         );
-
-      // 하단 #22252A 8개 상세 옵션: 초기 숨김 후 스크롤 다운 시 8개가 함께 위로 떠오르는 모션
-      gsap.fromTo(
-        '.camper-detail-feature-item',
-        { y: 52, scale: 0.95, opacity: 0 },
-        {
-          y: 0,
-          scale: 1,
-          opacity: 1,
-          duration: 0.78,
-          ease: 'back.out(1.55)',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: '.camper-detail-showcase',
-            start: () => `top ${Math.min(window.innerHeight * 0.65, 620)}px`,
-            toggleActions: 'play none none reverse',
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-
-      ScrollTrigger.refresh();
     },
     { scope: scopeRef, dependencies: [selectedCamperId], revertOnUpdate: true }
   );

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { ROUTES } from '@/constants/routes';
 import { useMellowayCampersAnimations } from './useMellowayCampersAnimations';
 import './MellowayCampersPage.css';
 
@@ -322,9 +323,12 @@ export const MellowayCampersPage: React.FC = () => {
                 ))}
               </div>
 
-              <button type="button" className="camper-detail-reserve-btn">
+              <Link
+                to={ROUTES.CAMPERS_RESERVATION}
+                className="camper-detail-reserve-btn"
+              >
                 예약하기 →
-              </button>
+              </Link>
             </div>
           </div>
         </div>

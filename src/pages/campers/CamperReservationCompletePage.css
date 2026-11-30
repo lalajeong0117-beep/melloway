@@ -39,14 +39,14 @@
     word-break: keep-all;
 }
 
-/* 메인으로 버튼 (163*69, padding 20px 40px, #C2E4FC, radius 10) */
+/* 메인으로 버튼 (163*69, padding 20px 40px, #C2E4FC, radius 50) */
 .camper-complete-home-btn {
     margin: 40px 0 120px;
     width: 163px;
     height: 69px;
     padding: 20px 40px;
     border: none;
-    border-radius: 10px;
+    border-radius: 50px;
     background-color: #C2E4FC;
     font-family: 'Pretendard', sans-serif;
     font-size: 24px;

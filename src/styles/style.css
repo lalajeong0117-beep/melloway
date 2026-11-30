@@ -3481,10 +3481,6 @@ html.scroll-up .road-badge.badge-right {
 
     .brand-value-card--freedom,
     .brand-value-card--together,
-    .brand-values-grid.is-hovered-freedom .brand-value-card--freedom,
-    .brand-values-grid.is-hovered-together .brand-value-card--freedom,
-    .brand-values-grid.is-hovered-freedom .brand-value-card--together,
-    .brand-values-grid.is-hovered-together .brand-value-card--together,
     .brand-value-card--possibility {
         min-height: 220px;
         padding: 24px;
