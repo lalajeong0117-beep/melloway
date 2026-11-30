@@ -81,15 +81,15 @@ export const JourneyCtaSection: React.FC = () => {
 
       <div className="journey-cta-wrap">
         <CtaCard
-          to={ROUTES.ABOUT_BRANCHES}
+          to={ROUTES.CAMPERS_RESERVATION}
           variant="store"
           iconSrc="/assets/images/melloway-store-icon.png"
-          iconAlt="Find a store"
+          iconAlt="Book now"
           iconClassName="cta-store-icon"
           iconWidth={66}
           iconHeight={56}
-          title="Find a store"
-          subtitle="멜로웨이 전국 지점 안내 바로가기"
+          title="Book now"
+          subtitle="원하는 지점과 시간을 선택해 예약하기"
         />
         <CtaCard
           to={ROUTES.BUSINESS_INFO}
