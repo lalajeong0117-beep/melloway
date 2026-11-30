@@ -238,9 +238,8 @@ export const FranchiseInquiryPage: React.FC = () => {
             <div className="inquiry-form-control inquiry-accordion-wrap">
               <button
                 type="button"
-                className={`inquiry-select-trigger${isTypeOpen ? ' is-open' : ''}${
-                  inquiryType ? ' has-value' : ''
-                }`}
+                className={`inquiry-select-trigger${isTypeOpen ? ' is-open' : ''}${inquiryType ? ' has-value' : ''
+                  }`}
                 aria-expanded={isTypeOpen}
                 onClick={() => {
                   setIsTypeOpen((prev) => !prev);
@@ -277,9 +276,8 @@ export const FranchiseInquiryPage: React.FC = () => {
                           type="button"
                           role="option"
                           aria-selected={inquiryType === option}
-                          className={`inquiry-accordion-option${
-                            inquiryType === option ? ' is-selected' : ''
-                          }`}
+                          className={`inquiry-accordion-option${inquiryType === option ? ' is-selected' : ''
+                            }`}
                           onClick={() => {
                             setInquiryType(option);
                             setIsTypeOpen(false);
@@ -398,9 +396,8 @@ export const FranchiseInquiryPage: React.FC = () => {
             >
               <button
                 type="button"
-                className={`inquiry-select-trigger${isCalendarOpen ? ' is-open' : ''}${
-                  targetDate ? ' has-value' : ''
-                }`}
+                className={`inquiry-select-trigger${isCalendarOpen ? ' is-open' : ''}${targetDate ? ' has-value' : ''
+                  }`}
                 aria-expanded={isCalendarOpen}
                 onClick={() => {
                   setIsCalendarOpen((prev) => !prev);
@@ -472,11 +469,10 @@ export const FranchiseInquiryPage: React.FC = () => {
                         <button
                           key={day}
                           type="button"
-                          className={`inquiry-calendar-day${
-                            targetDate === `2026년 ${calendarMonth + 1}월 ${day}일`
+                          className={`inquiry-calendar-day${targetDate === `2026년 ${calendarMonth + 1}월 ${day}일`
                               ? ' is-selected'
                               : ''
-                          }`}
+                            }`}
                           onClick={() => handleSelectDate(day)}
                         >
                           {day}

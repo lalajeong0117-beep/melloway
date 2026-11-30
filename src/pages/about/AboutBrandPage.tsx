@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -8,6 +8,25 @@ import { ROUTES } from '@/constants/routes';
 gsap.registerPlugin(ScrollTrigger);
 
 type ValueCardId = 'freedom' | 'together' | 'possibility' | null;
+
+interface CustomChatMessage {
+  id: number;
+  sender: 'user' | 'bot';
+  text: string;
+}
+
+const RANDOM_CHAT_REPLIES: string[] = [
+  '🚐 빵빵! 멜로웨이에서 왔어요! 오늘도 즐거운 여행 준비됐나요?',
+  '👀 앗! 저를 발견하셨군요? 멜로웨이의 숨겨진 수다쟁이랍니다!',
+  '🍀 오늘의 행운 도착! 멜로웨이와 함께라면 평범한 하루도 특별한 여행이 돼요!',
+  '💬 잠깐만요! 지금 열심히 답장을 쓰는 척하고 있어요... 사실 자동 답장이에요. 쉿! 🤫',
+  '🚐 여행은 멀리 가야 한다고요? 멜로웨이에선 당일치기도 충분히 특별하답니다!',
+  '🐥 삐약! 저는 멜로웨이의 비밀 상담 요정이에요. 아직 상담은 못 하지만 응원은 잘해요!',
+  '🌈 오늘도 바쁘셨죠? 가끔은 멜로웨이 캠핑카와 함께 잠깐 쉬어 가도 괜찮아요!',
+  '🎁 축하합니다! 멜로웨이의 숨겨진 채팅창을 발견하셨어요! 상품은... 제 귀여운 인사랍니다. 헤헤!',
+  '🧭 어디로 떠날지 고민이라면? 멜로웨이와 함께 나만의 여행길을 만들어 보세요!',
+  '💙 멜로~ 웨이~! 이름을 두 번 부르면 여행이 가고 싶어진다는 소문이 있어요. 제가 방금 만들었어요!',
+];
 
 interface HeritageItem {
   title: string;
@@ -52,9 +71,76 @@ const HERITAGE_ITEMS: HeritageItem[] = [
  */
 export const AboutBrandPage: React.FC = () => {
   const pageRef = useRef<HTMLDivElement>(null);
+  const customChatListRef = useRef<HTMLDivElement>(null);
+  const typingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastReplyIdxRef = useRef<number>(-1);
+
   const [hoveredCard, setHoveredCard] = useState<ValueCardId>(null);
+  const [chatInput, setChatInput] = useState('');
+  const [customMessages, setCustomMessages] = useState<CustomChatMessage[]>([]);
+  const [isTyping, setIsTyping] = useState(false);
 
   const gridHoverClass = hoveredCard ? ` is-hovered-${hoveredCard}` : '';
+
+  useEffect(() => {
+    return () => {
+      if (typingTimerRef.current) {
+        clearTimeout(typingTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (customChatListRef.current) {
+      customChatListRef.current.scrollTop = customChatListRef.current.scrollHeight;
+    }
+  }, [customMessages, isTyping]);
+
+  const handleSendChat = () => {
+    const trimmed = chatInput.trim();
+    if (!trimmed) return;
+
+    const userMsg: CustomChatMessage = {
+      id: Date.now(),
+      sender: 'user',
+      text: trimmed,
+    };
+
+    setCustomMessages((prev) => [...prev, userMsg]);
+    setChatInput('');
+    setIsTyping(true);
+
+    if (typingTimerRef.current) {
+      clearTimeout(typingTimerRef.current);
+    }
+
+    const delayMs = 800 + Math.floor(Math.random() * 700); // 0.8~1.5초 랜덤 대기
+
+    typingTimerRef.current = setTimeout(() => {
+      let nextIdx = Math.floor(Math.random() * RANDOM_CHAT_REPLIES.length);
+      if (RANDOM_CHAT_REPLIES.length > 1 && nextIdx === lastReplyIdxRef.current) {
+        nextIdx = (nextIdx + 1) % RANDOM_CHAT_REPLIES.length;
+      }
+      lastReplyIdxRef.current = nextIdx;
+
+      const botMsg: CustomChatMessage = {
+        id: Date.now() + 1,
+        sender: 'bot',
+        text: RANDOM_CHAT_REPLIES[nextIdx],
+      };
+
+      setIsTyping(false);
+      setCustomMessages((prev) => [...prev, botMsg]);
+    }, delayMs);
+  };
+
+  const handleResetCustomChat = () => {
+    if (typingTimerRef.current) {
+      clearTimeout(typingTimerRef.current);
+    }
+    setIsTyping(false);
+    setCustomMessages([]);
+  };
 
   useGSAP(
     () => {
@@ -496,9 +582,9 @@ export const AboutBrandPage: React.FC = () => {
                   height={155}
                 />
                 <p className="brand-ask-profile-text">
-                  24시간 본사
+                  본사 1:1
                   <br />
-                  상담 가능
+                  맞춤 상담
                 </p>
               </div>
             </div>
@@ -524,7 +610,12 @@ export const AboutBrandPage: React.FC = () => {
           <div className="brand-ask-chat-outer">
             <div className="brand-ask-chat-inner">
               <div className="brand-ask-chat-topbar">
-                <span className="brand-ask-chat-back" aria-hidden="true">
+                <button
+                  type="button"
+                  className="brand-ask-chat-back"
+                  aria-label={customMessages.length > 0 ? 'FAQ 대화로 돌아가기' : '뒤로'}
+                  onClick={handleResetCustomChat}
+                >
                   <svg width="10" height="16" viewBox="0 0 10 16" fill="none">
                     <path
                       d="M8.5 1.5L2 8L8.5 14.5"
@@ -534,12 +625,16 @@ export const AboutBrandPage: React.FC = () => {
                       strokeLinejoin="round"
                     />
                   </svg>
-                </span>
+                </button>
                 <span className="brand-ask-chat-title">MELLOWAY</span>
               </div>
 
               <div className="brand-ask-chat-messages">
-                <div className="brand-ask-chat-page brand-ask-chat-page--1">
+                <div
+                  className={`brand-ask-chat-page brand-ask-chat-page--1${
+                    customMessages.length > 0 ? ' is-hidden-for-custom' : ''
+                  }`}
+                >
                   <div className="brand-ask-chat-pair">
                     <div className="brand-ask-bubble brand-ask-bubble--question">
                       내 지역에서도 창업이 가능할까?
@@ -563,7 +658,11 @@ export const AboutBrandPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="brand-ask-chat-page brand-ask-chat-page--2">
+                <div
+                  className={`brand-ask-chat-page brand-ask-chat-page--2${
+                    customMessages.length > 0 ? ' is-hidden-for-custom' : ''
+                  }`}
+                >
                   <div className="brand-ask-chat-pair">
                     <div className="brand-ask-bubble brand-ask-bubble--question">
                       차량에 문제가 생기면 어떡하지?
@@ -588,9 +687,41 @@ export const AboutBrandPage: React.FC = () => {
                     </div>
                   </div>
                 </div>
+
+                {customMessages.length > 0 && (
+                  <div
+                    ref={customChatListRef}
+                    className="brand-ask-chat-custom"
+                    aria-live="polite"
+                  >
+                    {customMessages.map((msg) => (
+                      <div
+                        key={msg.id}
+                        className={`brand-ask-bubble brand-ask-bubble--custom ${
+                          msg.sender === 'user'
+                            ? 'brand-ask-bubble--question'
+                            : 'brand-ask-bubble--answer'
+                        }`}
+                      >
+                        {msg.text}
+                      </div>
+                    ))}
+                    {isTyping && (
+                      <div className="brand-ask-bubble brand-ask-bubble--answer brand-ask-bubble--typing">
+                        입력 중...
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
 
-              <div className="brand-ask-chat-footer">
+              <form
+                className="brand-ask-chat-footer"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleSendChat();
+                }}
+              >
                 <div className="brand-ask-chat-mic" aria-hidden="true">
                   <img
                     src="/assets/images/icon/brand-intro-speaker-icon.svg"
@@ -603,10 +734,13 @@ export const AboutBrandPage: React.FC = () => {
                   <input
                     type="text"
                     className="brand-ask-chat-input"
+                    placeholder="메시지를 입력하고 Enter를 눌러보세요"
                     aria-label="메시지 입력"
+                    value={chatInput}
+                    onChange={(e) => setChatInput(e.target.value)}
                   />
                   <button
-                    type="button"
+                    type="submit"
                     className="brand-ask-chat-send"
                     aria-label="메시지 전송"
                   >
@@ -621,7 +755,7 @@ export const AboutBrandPage: React.FC = () => {
                     </svg>
                   </button>
                 </div>
-              </div>
+              </form>
             </div>
           </div>
         </div>

@@ -80,7 +80,11 @@ export const FranchiseInfoPage: React.FC = () => {
                   <div className="business-why-card-body">
                     <div className="business-why-card-texts">
                       <h3 className="business-why-card-title">{card.title}</h3>
-                      <p className="business-why-card-desc">{card.description}</p>
+                      <p className="business-why-card-desc">
+                        {card.descriptionLines[0]}
+                        <br />
+                        {card.descriptionLines[1]}
+                      </p>
                     </div>
 
                     <img
@@ -118,7 +122,12 @@ export const FranchiseInfoPage: React.FC = () => {
               </div>
 
               <div className="business-number-texts">
-                <h3 className="h2-title business-number-value">{item.value}</h3>
+                <h3
+                  className="h2-title business-number-value"
+                  data-target-value={item.value}
+                >
+                  {item.value}
+                </h3>
                 <p className="business-number-label">{item.label}</p>
               </div>
             </div>

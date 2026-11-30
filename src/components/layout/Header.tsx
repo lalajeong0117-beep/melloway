@@ -11,12 +11,44 @@ import { Button, Logo, Menu } from '@/components/common';
  */
 export const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isHeaderHidden, setIsHeaderHidden] = useState(false);
   const naviRef = useRef<HTMLDivElement>(null);
+  const lastScrollYRef = useRef(0);
   const { pathname } = useLocation();
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
+    setIsHeaderHidden(false);
+    lastScrollYRef.current = 0;
   }, [pathname]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY || window.pageYOffset || 0;
+
+      if (isMobileMenuOpen || currentY <= 80) {
+        setIsHeaderHidden(false);
+        lastScrollYRef.current = currentY;
+        return;
+      }
+
+      const diff = currentY - lastScrollYRef.current;
+      if (Math.abs(diff) < 8) return;
+
+      if (diff > 0) {
+        setIsHeaderHidden(true);
+      } else {
+        setIsHeaderHidden(false);
+      }
+
+      lastScrollYRef.current = currentY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, [isMobileMenuOpen]);
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;
@@ -44,7 +76,7 @@ export const Header: React.FC = () => {
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${isHeaderHidden ? ' is-hidden' : ''}`}>
       <div
         ref={naviRef}
         className={`navi d-flex${isMobileMenuOpen ? ' is-mobile-open' : ''}`}

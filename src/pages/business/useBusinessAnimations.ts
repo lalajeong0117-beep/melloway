@@ -177,37 +177,25 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
         const whyMm = gsap.matchMedia();
 
         whyMm.add('(min-width: 769px)', () => {
-          const firstCard = cards[0] as HTMLElement;
-          const lastCard = cards[cards.length - 1] as HTMLElement;
-
-          const getStartX = () =>
-            viewport.offsetWidth / 2 - (firstCard.offsetLeft + firstCard.offsetWidth / 2);
-
           const getEndX = () =>
-            viewport.offsetWidth / 2 - (lastCard.offsetLeft + lastCard.offsetWidth / 2);
+            Math.min(0, viewport.offsetWidth - track.scrollWidth - 48);
 
           const scrollTl = gsap.timeline({
             scrollTrigger: {
               trigger: whySection,
               start: 'top 110px',
-              end: () => `+=${Math.max(1800, (cards.length - 1) * 480)}`,
+              end: () => `+=${Math.max(900, Math.abs(getEndX()) * 1.8)}`,
               pin: true,
               pinSpacing: true,
-              scrub: 0.5,
+              scrub: 0.6,
               anticipatePin: 1,
               invalidateOnRefresh: true,
-              snap: {
-                snapTo: 1 / (cards.length - 1),
-                duration: { min: 0.2, max: 0.45 },
-                delay: 0.05,
-                ease: 'power2.out',
-              },
             },
           });
 
           scrollTl.fromTo(
             track,
-            { x: () => getStartX() },
+            { x: 0 },
             {
               x: () => getEndX(),
               ease: 'none',
@@ -237,7 +225,7 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
         });
       }
 
-      // 3) 숫자로 보는 MELLOWAY 섹션: 6개 지표 아이템 순차 등장
+      // 3) 숫자로 보는 MELLOWAY 섹션: 섹션이 화면에 완전히 도달 시 Pin 고정 + 자동 카운트업(왼쪽->오른쪽 순차 정지) 후 핀 해제
       const numbersSection = pageRef.current?.querySelector(
         '.business-numbers-section'
       ) as HTMLElement | null;
@@ -254,51 +242,131 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
             ease: 'power2.out',
             scrollTrigger: {
               trigger: numbersSection,
-              start: 'top 78%',
+              start: 'top 82%',
               toggleActions: 'play none none reverse',
             },
           }
         );
+
+        const numberValueEls = gsap.utils.toArray<HTMLElement>(
+          '.business-number-value',
+          numbersSection
+        );
+
+        if (numberValueEls.length > 0) {
+          const parsedTargets = numberValueEls.map((el) => {
+            const rawText = (
+              el.getAttribute('data-target-value') ||
+              el.textContent ||
+              ''
+            ).trim();
+            const match = rawText.match(/^(\d+)(.*)$/);
+            const targetNum = match ? parseInt(match[1], 10) : 0;
+            const suffix = match ? match[2] || '' : '';
+            el.textContent = `0${suffix}`;
+            return { el, targetNum, suffix };
+          });
+
+          let activeCountTl: gsap.core.Timeline | null = null;
+
+          const playCountUp = () => {
+            if (activeCountTl) activeCountTl.kill();
+            activeCountTl = gsap.timeline();
+
+            parsedTargets.forEach(({ el, targetNum, suffix }, idx) => {
+              const counter = { val: 0 };
+              el.textContent = `0${suffix}`;
+
+              activeCountTl!.fromTo(
+                counter,
+                { val: 0 },
+                {
+                  val: targetNum,
+                  duration: 0.85 + idx * 0.25,
+                  ease: 'expo.out',
+                  onUpdate: () => {
+                    el.textContent = `${Math.round(counter.val)}${suffix}`;
+                  },
+                  onComplete: () => {
+                    el.textContent = `${targetNum}${suffix}`;
+                  },
+                },
+                0
+              );
+            });
+          };
+
+          const resetCountUp = () => {
+            if (activeCountTl) {
+              activeCountTl.kill();
+              activeCountTl = null;
+            }
+            parsedTargets.forEach(({ el, suffix }) => {
+              el.textContent = `0${suffix}`;
+            });
+          };
+
+          ScrollTrigger.create({
+            trigger: numbersSection,
+            start: 'center center',
+            end: '+=650',
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onEnter: playCountUp,
+            onLeaveBack: resetCountUp,
+          });
+        }
       }
 
-      // 4) How MELLOWAY Begins 섹션: 타이틀 그룹 등장
+      // 4) How MELLOWAY Begins 섹션: 섹션 도달 전까지 전체 비노출, 도달 시 순차 등장
       const beginsSection = pageRef.current?.querySelector(
         '.business-begins-section'
       ) as HTMLElement | null;
 
       if (beginsSection) {
-        gsap.fromTo(
-          '.business-begins-title-wrap',
-          { y: 35, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.85,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: beginsSection,
-              start: 'top 80%',
-              toggleActions: 'play none none reverse',
-            },
-          }
+        const beginsTitleWrap = beginsSection.querySelector(
+          '.business-begins-title-wrap'
+        ) as HTMLElement | null;
+        const beginsSteps = gsap.utils.toArray<HTMLElement>(
+          '.business-begins-step',
+          beginsSection
         );
 
-        gsap.fromTo(
-          '.business-begins-step',
-          { y: 30, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.7,
-            stagger: 0.08,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: beginsSection,
-              start: 'top 78%',
-              toggleActions: 'play none none reverse',
-            },
-          }
-        );
+        if (beginsTitleWrap && beginsSteps.length > 0) {
+          gsap.set(beginsTitleWrap, { y: 35, opacity: 0 });
+          gsap.set(beginsSteps, { y: 30, opacity: 0 });
+
+          const beginsTl = gsap.timeline({ paused: true });
+
+          beginsTl
+            .to(beginsTitleWrap, {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power2.out',
+            })
+            .to(
+              beginsSteps,
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.65,
+                stagger: 0.1,
+                ease: 'power2.out',
+              },
+              '-=0.35'
+            );
+
+          ScrollTrigger.create({
+            trigger: beginsSection,
+            start: 'top 22%',
+            invalidateOnRefresh: true,
+            onEnter: () => beginsTl.play(),
+            onLeaveBack: () => beginsTl.reverse(),
+          });
+        }
       }
 
       // 5) 맞춤형 창업 플랜 섹션: 타이틀 그룹 등장
@@ -317,8 +385,9 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
             ease: 'power2.out',
             scrollTrigger: {
               trigger: plansSection,
-              start: 'top 80%',
+              start: 'top 120px',
               toggleActions: 'play none none reverse',
+              invalidateOnRefresh: true,
             },
           }
         );
@@ -338,9 +407,9 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
 
             const doorTl = gsap.timeline({
               scrollTrigger: {
-                trigger: compareWrap,
-                start: 'top 80%',
-                once: true,
+                trigger: plansSection,
+                start: 'top 120px',
+                toggleActions: 'play none none reverse',
                 invalidateOnRefresh: true,
               },
             });
@@ -353,7 +422,6 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
                   x: 0,
                   duration: 0.95,
                   ease: 'power3.out',
-                  clearProps: 'transform',
                 },
                 0
               )
@@ -364,7 +432,6 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
                   x: 0,
                   duration: 0.95,
                   ease: 'power3.out',
-                  clearProps: 'transform',
                 },
                 0
               )
@@ -376,7 +443,6 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
                   scale: 1,
                   duration: 0.7,
                   ease: 'power2.out',
-                  clearProps: 'transform',
                 },
                 0.22
               );
@@ -392,16 +458,24 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
                 duration: 0.75,
                 stagger: 0.12,
                 ease: 'power2.out',
-                clearProps: 'transform',
                 scrollTrigger: {
-                  trigger: compareWrap,
-                  start: 'top 82%',
-                  once: true,
+                  trigger: plansSection,
+                  start: 'top 120px',
+                  toggleActions: 'play none none reverse',
+                  invalidateOnRefresh: true,
                 },
               }
             );
           });
         }
+      }
+
+      // 모든 핀(pin) 및 폰트/이미지 레이아웃 반영을 위해 ScrollTrigger 좌표 재계산
+      ScrollTrigger.refresh();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          ScrollTrigger.refresh();
+        });
       }
     },
     { scope: pageRef }
