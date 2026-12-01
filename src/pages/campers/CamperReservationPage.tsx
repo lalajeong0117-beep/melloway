@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
 import { ReservationHeader } from './ReservationHeader';
 import './CamperReservationPage.css';
@@ -25,6 +25,8 @@ interface ReservationCamperItem {
   id: string;
   name: string;
   spec: string;
+  maxPassengers: number;
+  maxStock: number;
   image: string;
   imageWidth: number;
   imageHeight: number;
@@ -36,7 +38,9 @@ const RESERVATION_CAMPERS: ReservationCamperItem[] = [
   {
     id: 'urban-escape',
     name: 'URBAN ESCAPE',
-    spec: '4인승 · 취침 2인',
+    spec: '2인승 · 취침 2인',
+    maxPassengers: 2,
+    maxStock: 4,
     image: '/assets/images/Urbanescape-side.png',
     imageWidth: 586,
     imageHeight: 293,
@@ -46,7 +50,9 @@ const RESERVATION_CAMPERS: ReservationCamperItem[] = [
   {
     id: 'adventure-van',
     name: 'ADVENTURE VAN',
-    spec: '6인승 · 취침 3인 · 무시동 냉난방',
+    spec: '5인승 · 취침 3인 · 무시동 냉난방',
+    maxPassengers: 5,
+    maxStock: 3,
     image: '/assets/images/Adventure-van-side.png',
     imageWidth: 586,
     imageHeight: 274,
@@ -57,6 +63,8 @@ const RESERVATION_CAMPERS: ReservationCamperItem[] = [
     id: 'retro-home',
     name: 'RETRO HOME',
     spec: '4인승 · 취침 4인 · 무시동 냉난방',
+    maxPassengers: 4,
+    maxStock: 3,
     image: '/assets/images/Retro-home-side.png',
     imageWidth: 586,
     imageHeight: 268,
@@ -67,6 +75,8 @@ const RESERVATION_CAMPERS: ReservationCamperItem[] = [
     id: 'grand-cruiser',
     name: 'GRAND CRUISER',
     spec: '6인승 · 취침 6인 · 무시동 냉난방',
+    maxPassengers: 6,
+    maxStock: 2,
     image: '/assets/images/Grand-cruiser-side.png',
     imageWidth: 586,
     imageHeight: 273,
@@ -74,6 +84,13 @@ const RESERVATION_CAMPERS: ReservationCamperItem[] = [
     priceUnit: '1박 기준',
   },
 ];
+
+interface AppliedSearchCriteria {
+  branch: string;
+  dateLabel: string;
+  count: number;
+  passengers: number;
+}
 
 const WEEKDAYS: readonly string[] = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -84,8 +101,11 @@ interface ReservationDropdownProps {
   listLabel: string;
   options: readonly string[];
   value: string;
+  placeholder?: string;
   isOpen: boolean;
+  hasError?: boolean;
   wrapRef: React.RefObject<HTMLDivElement | null>;
+  buttonRef?: React.RefObject<HTMLButtonElement | null>;
   wrapClassName?: string;
   onToggle: () => void;
   onSelect: (option: string) => void;
@@ -99,67 +119,84 @@ const ReservationDropdown: React.FC<ReservationDropdownProps> = ({
   listLabel,
   options,
   value,
+  placeholder = '',
   isOpen,
+  hasError = false,
   wrapRef,
+  buttonRef,
   wrapClassName = '',
   onToggle,
   onSelect,
-}) => (
-  <div className="camper-reservation-field">
-    <span className="camper-reservation-field-label">{label}</span>
-    <div
-      ref={wrapRef}
-      className={`camper-reservation-select-wrap${wrapClassName ? ` ${wrapClassName}` : ''}${
-        isOpen ? ' is-open' : ''
-        }`}
-    >
-      <button
-        type="button"
-        className="camper-reservation-select-btn"
-        aria-haspopup="listbox"
-        aria-expanded={isOpen}
-        aria-label={`${label} 선택: ${value}`}
-        onClick={onToggle}
-      >
-        <span className="camper-reservation-select-value">{value}</span>
-        <img
-          src="/assets/images/icon/drop-down.svg"
-          alt=""
-          className="camper-reservation-select-icon"
-          width={12}
-          height={7}
-          aria-hidden="true"
-        />
-      </button>
+}) => {
+  const displayValue = value || placeholder;
+  const isPlaceholder = !value && Boolean(placeholder);
 
-      {isOpen && (
-        <ul
-          className="camper-reservation-dropdown"
-          role="listbox"
-          aria-label={listLabel}
+  return (
+    <div className="camper-reservation-field">
+      <span className="camper-reservation-field-label">{label}</span>
+      <div
+        ref={wrapRef}
+        className={`camper-reservation-select-wrap${wrapClassName ? ` ${wrapClassName}` : ''}${
+          isOpen ? ' is-open' : ''
+        }${hasError ? ' is-error' : ''}`}
+      >
+        <button
+          ref={buttonRef}
+          type="button"
+          className="camper-reservation-select-btn"
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
+          aria-invalid={hasError || undefined}
+          aria-label={value ? `${label} 선택: ${value}` : `${label} 선택`}
+          onClick={onToggle}
         >
-          {options.map((option) => {
-            const isSelected = option === value;
-            return (
-              <li key={option} role="presentation">
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={isSelected}
-                  className={`camper-reservation-dropdown-item${isSelected ? ' is-selected' : ''
+          <span
+            className={`camper-reservation-select-value${
+              isPlaceholder ? ' is-placeholder' : ''
+            }`}
+          >
+            {displayValue}
+          </span>
+          <img
+            src="/assets/images/icon/drop-down.svg"
+            alt=""
+            className="camper-reservation-select-icon"
+            width={12}
+            height={7}
+            aria-hidden="true"
+          />
+        </button>
+
+        {isOpen && (
+          <ul
+            className="camper-reservation-dropdown"
+            role="listbox"
+            aria-label={listLabel}
+          >
+            {options.map((option) => {
+              const isSelected = option === value;
+              return (
+                <li key={option} role="presentation">
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    className={`camper-reservation-dropdown-item${
+                      isSelected ? ' is-selected' : ''
                     }`}
-                  onClick={() => onSelect(option)}
-                >
-                  {option}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+                    onClick={() => onSelect(option)}
+                  >
+                    {option}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 const normalizeDate = (date: Date): Date =>
   new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -199,12 +236,11 @@ export const CamperReservationPage: React.FC = () => {
     previewStartDate.getDate() + 2
   );
 
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const branchParam = searchParams.get('branch');
   const initialBranch =
-    branchParam && BRANCH_OPTIONS.includes(branchParam)
-      ? branchParam
-      : BRANCH_OPTIONS[0];
+    branchParam && BRANCH_OPTIONS.includes(branchParam) ? branchParam : '';
 
   const [openPopover, setOpenPopover] = useState<ReservationPopover>(null);
   const [selectedBranch, setSelectedBranch] = useState<string>(initialBranch);
@@ -212,9 +248,16 @@ export const CamperReservationPage: React.FC = () => {
   const [selectedPassengers, setSelectedPassengers] = useState<string>(
     PASSENGER_COUNT_OPTIONS[0]
   );
+  const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState<boolean>(false);
+  const [appliedSearch, setAppliedSearch] =
+    useState<AppliedSearchCriteria | null>(null);
 
+  const reservationBoxRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const branchWrapRef = useRef<HTMLDivElement>(null);
+  const branchBtnRef = useRef<HTMLButtonElement>(null);
   const dateWrapRef = useRef<HTMLDivElement>(null);
+  const dateBtnRef = useRef<HTMLButtonElement>(null);
   const countWrapRef = useRef<HTMLDivElement>(null);
   const passengersWrapRef = useRef<HTMLDivElement>(null);
 
@@ -277,6 +320,84 @@ export const CamperReservationPage: React.FC = () => {
   };
 
   const isDateOpen = openPopover === 'date';
+  const showBranchError = hasAttemptedSubmit && !selectedBranch;
+  const showDateError = hasAttemptedSubmit && !startDate;
+
+  const validationMessage =
+    showBranchError && showDateError
+      ? '대여지점과 날짜를 모두 선택해 주세요.'
+      : showBranchError
+        ? '대여지점을 선택해 주세요.'
+        : showDateError
+          ? '예약 날짜를 선택해 주세요.'
+          : '';
+
+  const validateRequiredSelections = (): boolean => {
+    setHasAttemptedSubmit(true);
+
+    if (!selectedBranch || !startDate) {
+      setOpenPopover(null);
+      reservationBoxRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+
+      if (!selectedBranch) {
+        branchBtnRef.current?.focus({ preventScroll: true });
+      } else {
+        dateBtnRef.current?.focus({ preventScroll: true });
+      }
+      return false;
+    }
+
+    return true;
+  };
+
+  const handleSearchClick = () => {
+    if (!validateRequiredSelections() || !startDate) return;
+    setOpenPopover(null);
+
+    const vehicleCount = Number(selectedCount.replace(/[^0-9]/g, '')) || 1;
+    const passengerCount = Number(selectedPassengers.replace(/[^0-9]/g, '')) || 1;
+
+    setAppliedSearch({
+      branch: selectedBranch,
+      dateLabel:
+        !endDate || isSameDay(startDate, endDate)
+          ? formatFullDate(startDate)
+          : `${formatFullDate(startDate)} - ${formatFullDate(endDate)}`,
+      count: vehicleCount,
+      passengers: passengerCount,
+    });
+
+    listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleResetSearch = () => {
+    setAppliedSearch(null);
+  };
+
+  const displayedCampers = appliedSearch
+    ? RESERVATION_CAMPERS.filter(
+        (camper) =>
+          camper.maxStock >= appliedSearch.count &&
+          camper.maxPassengers * appliedSearch.count >= appliedSearch.passengers
+      )
+    : RESERVATION_CAMPERS;
+
+  const handleReserveCamper = (camperId: string) => {
+    if (!validateRequiredSelections() || !startDate) return;
+
+    const query =
+      `car=${camperId}` +
+      `&branch=${encodeURIComponent(selectedBranch)}` +
+      `&passengers=${encodeURIComponent(selectedPassengers.replace(/[^0-9]/g, ''))}` +
+      `&count=${encodeURIComponent(selectedCount.replace(/[^0-9]/g, ''))}` +
+      `&start=${formatFullDate(startDate)}` +
+      `${endDate ? `&end=${formatFullDate(endDate)}` : ''}`;
+
+    navigate(`${ROUTES.CAMPERS_RESERVATION_OPTIONS}?${query}`);
+  };
 
   const dateDisplayText = (() => {
     if (!startDate) return 'YYYY.MM.DD';
@@ -296,14 +417,17 @@ export const CamperReservationPage: React.FC = () => {
       <section className="camper-reservation-section" aria-label="캠핑카 예약">
         <ReservationHeader currentStep={1} />
 
-        <div className="camper-reservation-box">
+        <div ref={reservationBoxRef} className="camper-reservation-box">
           <ReservationDropdown
             label="대여지점"
             listLabel="대여지점 목록"
             options={BRANCH_OPTIONS}
             value={selectedBranch}
+            placeholder="지점 선택"
             isOpen={openPopover === 'branch'}
+            hasError={showBranchError}
             wrapRef={branchWrapRef}
+            buttonRef={branchBtnRef}
             onToggle={() => togglePopover('branch')}
             onSelect={(branch) => {
               setSelectedBranch(branch);
@@ -315,18 +439,27 @@ export const CamperReservationPage: React.FC = () => {
             <span className="camper-reservation-field-label">일정 선택</span>
             <div
               ref={dateWrapRef}
-              className={`camper-reservation-select-wrap camper-reservation-select-wrap--date${isDateOpen ? ' is-open' : ''
-                }`}
+              className={`camper-reservation-select-wrap camper-reservation-select-wrap--date${
+                isDateOpen ? ' is-open' : ''
+              }${showDateError ? ' is-error' : ''}`}
             >
               <button
+                ref={dateBtnRef}
                 type="button"
                 className="camper-reservation-select-btn"
                 aria-haspopup="dialog"
                 aria-expanded={isDateOpen}
-                aria-label={`일정 선택: ${dateDisplayText}`}
+                aria-invalid={showDateError || undefined}
+                aria-label={startDate ? `일정 선택: ${dateDisplayText}` : '일정 선택'}
                 onClick={() => togglePopover('date')}
               >
-                <span className="camper-reservation-select-value">{dateDisplayText}</span>
+                <span
+                  className={`camper-reservation-select-value${
+                    !startDate ? ' is-placeholder' : ''
+                  }`}
+                >
+                  {dateDisplayText}
+                </span>
                 <img
                   src="/assets/images/icon/calender-icon.svg"
                   alt=""
@@ -462,64 +595,105 @@ export const CamperReservationPage: React.FC = () => {
             }}
           />
 
-          <button type="button" className="camper-reservation-search-btn">
+          <button
+            type="button"
+            className="camper-reservation-search-btn"
+            onClick={handleSearchClick}
+          >
             차량 검색
           </button>
         </div>
 
-        <div className="camper-reservation-list" aria-label="예약 가능 차량 목록">
+        {validationMessage && (
+          <p className="camper-reservation-error" role="alert">
+            {validationMessage}
+          </p>
+        )}
+
+        <div
+          ref={listRef}
+          className="camper-reservation-list"
+          aria-label="예약 가능 차량 목록"
+        >
+          {appliedSearch && (
+            <div className="camper-reservation-result-bar" role="status" aria-live="polite">
+              <p className="camper-reservation-result-summary">
+                <strong>{appliedSearch.branch}</strong> · {appliedSearch.dateLabel} · 차량{' '}
+                {appliedSearch.count}대 · 탑승 {appliedSearch.passengers}명 기준 검색 결과 (
+                <strong>{displayedCampers.length}</strong>종)
+              </p>
+              <button
+                type="button"
+                className="camper-reservation-result-reset"
+                onClick={handleResetSearch}
+              >
+                전체 차량 보기
+              </button>
+            </div>
+          )}
+
           <div className="camper-reservation-divider" aria-hidden="true" />
 
-          {RESERVATION_CAMPERS.map((camper) => (
-            <React.Fragment key={camper.id}>
-              <article className="camper-reservation-item">
-                <div className="camper-reservation-item-image-wrap">
-                  <img
-                    src={camper.image}
-                    alt={camper.name}
-                    className="camper-reservation-item-image"
-                    width={camper.imageWidth}
-                    height={camper.imageHeight}
-                  />
-                </div>
-
-                <div className="camper-reservation-item-info">
-                  <h2 className="camper-reservation-item-name">{camper.name}</h2>
-                  <p className="camper-reservation-item-spec">{camper.spec}</p>
-                  <Link
-                    to={`${ROUTES.CAMPERS_MELLOWAY}?car=${camper.id}`}
-                    className="camper-reservation-item-detail-link"
-                  >
-                    자세히 보기 →
-                  </Link>
-
-                  <div className="camper-reservation-item-bottom">
-                    <div className="camper-reservation-item-price-group">
-                      <p className="camper-reservation-item-price">{camper.price}</p>
-                      <span className="camper-reservation-item-unit">
-                        {camper.priceUnit}
-                      </span>
-                    </div>
-
-                    <Link
-                      to={`${ROUTES.CAMPERS_RESERVATION_OPTIONS}?car=${camper.id}&branch=${encodeURIComponent(
-                        selectedBranch
-                      )}&passengers=${encodeURIComponent(
-                        selectedPassengers.replace(/[^0-9]/g, '')
-                      )}&count=${encodeURIComponent(selectedCount.replace(/[^0-9]/g, ''))}${
-                        startDate ? `&start=${formatFullDate(startDate)}` : ''
-                      }${endDate ? `&end=${formatFullDate(endDate)}` : ''}`}
-                      className="camper-reservation-item-reserve-btn"
-                    >
-                      예약하기
-                    </Link>
+          {displayedCampers.length > 0 ? (
+            displayedCampers.map((camper) => (
+              <React.Fragment key={camper.id}>
+                <article className="camper-reservation-item">
+                  <div className="camper-reservation-item-image-wrap">
+                    <img
+                      src={camper.image}
+                      alt={camper.name}
+                      className="camper-reservation-item-image"
+                      width={camper.imageWidth}
+                      height={camper.imageHeight}
+                    />
                   </div>
-                </div>
-              </article>
 
-              <div className="camper-reservation-divider" aria-hidden="true" />
-            </React.Fragment>
-          ))}
+                  <div className="camper-reservation-item-info">
+                    <h2 className="camper-reservation-item-name">{camper.name}</h2>
+                    <p className="camper-reservation-item-spec">{camper.spec}</p>
+                    <Link
+                      to={`${ROUTES.CAMPERS_MELLOWAY}?car=${camper.id}`}
+                      className="camper-reservation-item-detail-link"
+                    >
+                      자세히 보기 →
+                    </Link>
+
+                    <div className="camper-reservation-item-bottom">
+                      <div className="camper-reservation-item-price-group">
+                        <p className="camper-reservation-item-price">{camper.price}</p>
+                        <span className="camper-reservation-item-unit">
+                          {camper.priceUnit}
+                        </span>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="camper-reservation-item-reserve-btn"
+                        onClick={() => handleReserveCamper(camper.id)}
+                      >
+                        예약하기
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <div className="camper-reservation-divider" aria-hidden="true" />
+              </React.Fragment>
+            ))
+          ) : (
+            <div className="camper-reservation-empty">
+              <p className="camper-reservation-empty-text">
+                선택하신 조건에 맞는 예약 가능 차량이 없습니다.
+              </p>
+              <button
+                type="button"
+                className="camper-reservation-result-reset"
+                onClick={handleResetSearch}
+              >
+                전체 차량 보기
+              </button>
+            </div>
+          )}
         </div>
       </section>
     </div>

@@ -174,6 +174,26 @@
     white-space: nowrap;
 }
 
+.camper-reservation-select-value.is-placeholder {
+    color: #8D8D8D;
+}
+
+.camper-reservation-select-wrap.is-error .camper-reservation-select-btn {
+    box-shadow: 0 0 0 1.5px #FF6969;
+}
+
+.camper-reservation-error {
+    margin: 16px 0 0;
+    max-width: 1440px;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #FF6969;
+    text-align: left;
+    word-break: keep-all;
+}
+
 .camper-reservation-select-icon {
     width: 12px;
     height: 7px;
@@ -421,6 +441,7 @@
 
 .camper-reservation-search-btn {
     margin-left: 122px;
+    border-radius: 100px;
 }
 
 .camper-reservation-item-reserve-btn {
@@ -451,6 +472,71 @@
     width: 100%;
     height: 1px;
     background-color: var(--main-font-color, #22252A);
+}
+
+.camper-reservation-result-bar {
+    width: 100%;
+    margin-bottom: -48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.camper-reservation-result-summary {
+    margin: 0;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--sub-font-color, #3E434C);
+    word-break: keep-all;
+}
+
+.camper-reservation-result-summary strong {
+    font-weight: 700;
+    color: var(--main-font-color, #22252A);
+}
+
+.camper-reservation-result-reset {
+    padding: 8px 18px;
+    border: 1px solid #85C9F9;
+    border-radius: 50px;
+    background-color: transparent;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--main-font-color, #22252A);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+}
+
+.camper-reservation-result-reset:hover,
+.camper-reservation-result-reset:focus-visible {
+    background-color: #C2E4FC;
+}
+
+.camper-reservation-empty {
+    padding: 64px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.camper-reservation-empty-text {
+    margin: 0;
+    font-family: 'Pretendard', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--sub-font-color, #3E434C);
+    word-break: keep-all;
 }
 
 .camper-reservation-item {
@@ -747,6 +833,19 @@
         height: 54px;
         padding: 14px 24px;
         font-size: 20px;
+    }
+
+    .camper-reservation-error {
+        margin-top: 12px;
+        font-size: 14px;
+    }
+
+    .camper-reservation-result-bar {
+        margin-bottom: -32px;
+    }
+
+    .camper-reservation-result-summary {
+        font-size: 15px;
     }
 
     .camper-reservation-item-bottom {

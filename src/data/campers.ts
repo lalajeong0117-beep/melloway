@@ -22,7 +22,7 @@ export const CAMPER_LIST: CamperItem[] = [
   {
     id: 'adventure-van',
     name: 'ADVENTURE VAN',
-    info: '4인승 · 취침 4인 · 무시동 냉난방',
+    info: '5인승 · 취침 4인 · 무시동 냉난방',
     image: '/assets/images/Adventure-van-side.png',
     width: 785,
     height: 367,

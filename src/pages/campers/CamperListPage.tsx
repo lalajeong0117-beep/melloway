@@ -29,7 +29,7 @@ const LINEUP_ITEMS: LineupCardItem[] = [
   {
     id: 'adventure-van',
     name: 'ADVENTURE VAN',
-    spec: '4인승 · 취침 4인 · 무시동 냉난방',
+    spec: '5인승 · 취침 4인 · 무시동 냉난방',
     image: '/assets/images/Adventure-van-side.png',
     imageWidth: 586,
     imageHeight: 274,
