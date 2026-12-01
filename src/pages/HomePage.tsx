@@ -28,21 +28,10 @@ export const HomePage: React.FC = () => {
       const vanShowcase = document.querySelector('.van-showcase') as HTMLElement | null;
       if (!heroSection || !camperWrap) return;
 
-      // 1) 아래 캠핑카 쇼케이스 섹션이 상단에 도달하면 한 번 핀 고정 후 다음 스크롤에서 해제
-      ScrollTrigger.create({
-        trigger: camperWrap,
-        start: 'top top',
-        end: '+=500',
-        pin: true,
-        pinSpacing: true,
-        anticipatePin: 1,
-        refreshPriority: 1,
-      });
-
-      // 2) 상단 라운드 코너가 화면 위로 완전히 올라간 뒤 히어로 섹션 숨김 처리
+      // 상단 라운드 코너가 화면 위로 완전히 올라간 뒤 히어로 섹션 숨김 처리
+      // (camper-panel-wrap과 franchise-section이 빈틈없이 밀착되어 스크롤되도록 pinSpacing 분리 방지)
       ScrollTrigger.create({
         trigger: vanShowcase ?? camperWrap,
-        pinnedContainer: vanShowcase ? camperWrap : undefined,
         start: 'top top',
         end: 'bottom top',
         onEnter: () => {
@@ -61,12 +50,14 @@ export const HomePage: React.FC = () => {
   return (
     <div ref={pageRef} className="home-page">
       <HeroSection />
-      <CamperSection />
-      <FranchiseSection />
-      <WhyMellowaySection />
-      <BenefitSection />
-      <JourneyCtaSection />
-      <EarthSection />
+      <div className="home-content-layer">
+        <CamperSection />
+        <FranchiseSection />
+        <WhyMellowaySection />
+        <BenefitSection />
+        <JourneyCtaSection />
+        <EarthSection />
+      </div>
     </div>
   );
 };
