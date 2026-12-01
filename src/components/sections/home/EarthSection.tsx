@@ -234,6 +234,25 @@ export const EarthSection: React.FC = () => {
           </g>
         </svg>
 
+        <div className="earth-mobile-marquee" aria-hidden="true">
+          <div className="earth-mobile-marquee-track">
+            <div className="earth-mobile-marquee-group">
+              {EARTH_PHRASES.slice(0, 3).map((phrase, idx) => (
+                <span key={`m-a-${idx}`} className="earth-mobile-marquee-text">
+                  {phrase}
+                </span>
+              ))}
+            </div>
+            <div className="earth-mobile-marquee-group">
+              {EARTH_PHRASES.slice(0, 3).map((phrase, idx) => (
+                <span key={`m-b-${idx}`} className="earth-mobile-marquee-text">
+                  {phrase}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
         <div className="sr-only">
           <p>일상을 잠시 멈추고, 새로운 내일을 향해 달려요</p>
           <p>여행의 길이 넓어질수록, 가능성도 커지니까</p>

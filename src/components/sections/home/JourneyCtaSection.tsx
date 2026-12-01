@@ -72,7 +72,8 @@ export const JourneyCtaSection: React.FC = () => {
     <section ref={sectionRef} className="journey-cta-section">
       <div className="journey-title-wrap">
         <h2 className="h1-title journey-main-title">
-          설레는 여정의 시작부터 새로운 도약의 순간까지
+          설레는 여정의 시작부터 <br className="mobile-only-br" />
+          새로운 도약의 순간까지
         </h2>
         <p className="journey-sub-title">
           여행자를 위한 간편한 예약과 예비 파트너를 위한 맞춤 상담을 한곳에서 시작하세요.

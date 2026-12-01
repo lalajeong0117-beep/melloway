@@ -210,7 +210,7 @@ export const CamperSection: React.FC = () => {
             onClick={() => goToSlide(currentIndexRef.current - 1)}
           >
             <img
-              src="/assets/images/left-icon.svg"
+              src="/assets/images/icon/left-white-icon.svg"
               alt="이전"
               width={29}
               height={50}
@@ -245,7 +245,7 @@ export const CamperSection: React.FC = () => {
             onClick={() => goToSlide(currentIndexRef.current + 1)}
           >
             <img
-              src="/assets/images/right-icon.svg"
+              src="/assets/images/icon/right-white-icon.svg"
               alt="다음"
               width={29}
               height={50}
