@@ -44,6 +44,7 @@ export const useContactForm = () => {
 
   const [form, setForm] = useState<ContactFormState>(INITIAL_FORM_STATE);
   const [openDropdown, setOpenDropdown] = useState<'phone' | 'type' | null>(null);
+  const [completeMessage, setCompleteMessage] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<{
     type: 'error' | 'success';
     text: string;
@@ -68,6 +69,7 @@ export const useContactForm = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpenDropdown(null);
+        setCompleteMessage(null);
       }
     };
 
@@ -157,19 +159,24 @@ export const useContactForm = () => {
         return;
       }
 
-      setStatusMessage({
-        type: 'success',
-        text: '1:1 문의가 정상적으로 접수되었습니다. 확인 후 빠르게 답변드리겠습니다.',
-      });
+      setStatusMessage(null);
+      setCompleteMessage(
+        '1:1 문의가 정상적으로 접수되었습니다.\n확인 후 빠르게 답변드리겠습니다.'
+      );
       setForm(INITIAL_FORM_STATE);
     },
     [form]
   );
 
+  const closeCompleteModal = useCallback(() => {
+    setCompleteMessage(null);
+  }, []);
+
   return {
     form,
     openDropdown,
     statusMessage,
+    completeMessage,
     phoneDropdownRef,
     typeDropdownRef,
     updateField,
@@ -178,6 +185,7 @@ export const useContactForm = () => {
     selectPhonePrefix,
     selectInquiryType,
     toggleAgreement,
+    closeCompleteModal,
     handleSubmit,
   };
 };

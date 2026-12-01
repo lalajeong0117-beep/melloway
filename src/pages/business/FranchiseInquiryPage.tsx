@@ -34,6 +34,7 @@ export const FranchiseInquiryPage: React.FC = () => {
   const [notes, setNotes] = useState('');
   const [agreedPrivacy, setAgreedPrivacy] = useState(false);
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
+  const [completeMessage, setCompleteMessage] = useState<string | null>(null);
   const [submitMessage, setSubmitMessage] = useState<{
     type: 'success' | 'error';
     text: string;
@@ -70,6 +71,7 @@ export const FranchiseInquiryPage: React.FC = () => {
       if (event.key === 'Escape') {
         setIsCalendarOpen(false);
         setIsTypeOpen(false);
+        setCompleteMessage(null);
       }
     };
 
@@ -112,10 +114,10 @@ export const FranchiseInquiryPage: React.FC = () => {
       return;
     }
 
-    setSubmitMessage({
-      type: 'success',
-      text: `${name.trim()}님의 가맹·제휴 문의가 정상적으로 접수되었습니다. 담당자가 빠르게 연락드리겠습니다.`,
-    });
+    setSubmitMessage(null);
+    setCompleteMessage(
+      `${name.trim()}님의 가맹·제휴 문의가 정상적으로 접수되었습니다.\n담당자가 빠르게 연락드리겠습니다.`
+    );
   };
 
   return (
@@ -561,6 +563,38 @@ export const FranchiseInquiryPage: React.FC = () => {
         document={isPrivacyModalOpen ? CONSENT_MODAL_CONTENT.privacy : null}
         onClose={() => setIsPrivacyModalOpen(false)}
       />
+
+      {completeMessage && (
+        <div
+          className="inquiry-complete-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="가맹·제휴 문의 접수 완료"
+          onClick={() => setCompleteMessage(null)}
+        >
+          <div
+            className="inquiry-complete-modal-card"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h3 className="inquiry-complete-modal-title">문의가 접수되었습니다</h3>
+            <p className="inquiry-complete-modal-desc">
+              {completeMessage.split('\n').map((line, index, lines) => (
+                <React.Fragment key={line}>
+                  {line}
+                  {index < lines.length - 1 && <br />}
+                </React.Fragment>
+              ))}
+            </p>
+            <button
+              type="button"
+              className="inquiry-complete-modal-btn"
+              onClick={() => setCompleteMessage(null)}
+            >
+              확인
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

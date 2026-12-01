@@ -24,6 +24,7 @@ export const ContactPage: React.FC = () => {
     form,
     openDropdown,
     statusMessage,
+    completeMessage,
     phoneDropdownRef,
     typeDropdownRef,
     updateField,
@@ -32,6 +33,7 @@ export const ContactPage: React.FC = () => {
     selectPhonePrefix,
     selectInquiryType,
     toggleAgreement,
+    closeCompleteModal,
     handleSubmit,
   } = useContactForm();
 
@@ -311,6 +313,40 @@ export const ContactPage: React.FC = () => {
         document={isPrivacyModalOpen ? CONSENT_MODAL_CONTENT.privacy : null}
         onClose={() => setIsPrivacyModalOpen(false)}
       />
+
+      {completeMessage && (
+        <div
+          className="support-contact-complete-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="1:1 문의 접수 완료"
+          onClick={closeCompleteModal}
+        >
+          <div
+            className="support-contact-complete-modal-card"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h3 className="support-contact-complete-modal-title">
+              문의가 접수되었습니다
+            </h3>
+            <p className="support-contact-complete-modal-desc">
+              {completeMessage.split('\n').map((line, index, lines) => (
+                <React.Fragment key={line}>
+                  {line}
+                  {index < lines.length - 1 && <br />}
+                </React.Fragment>
+              ))}
+            </p>
+            <button
+              type="button"
+              className="support-contact-complete-modal-btn"
+              onClick={closeCompleteModal}
+            >
+              확인
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
