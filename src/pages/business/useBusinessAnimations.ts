@@ -184,24 +184,28 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
             scrollTrigger: {
               trigger: whySection,
               start: 'top 110px',
-              end: () => `+=${Math.max(900, Math.abs(getEndX()) * 1.8)}`,
+              end: () => `+=${Math.max(1300, Math.abs(getEndX()) * 2.4)}`,
               pin: true,
               pinSpacing: true,
-              scrub: 0.6,
+              scrub: 0.9,
               anticipatePin: 1,
               invalidateOnRefresh: true,
             },
           });
 
-          scrollTl.fromTo(
-            track,
-            { x: 0 },
-            {
-              x: () => getEndX(),
-              ease: 'none',
-              duration: 1,
-            }
-          );
+          scrollTl
+            .to({}, { duration: 0.04 })
+            .fromTo(
+              track,
+              { x: 0 },
+              {
+                x: () => getEndX(),
+                ease: 'power1.inOut',
+                duration: 1,
+              }
+            )
+            // 가로 슬라이드 완료 후 한 박자 핀 유지 뒤 아래 섹션으로 자연스럽게 이동
+            .to({}, { duration: 0.34 });
         });
 
         whyMm.add('(max-width: 768px)', () => {
@@ -225,7 +229,7 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
         });
       }
 
-      // 3) 숫자로 보는 MELLOWAY 섹션: 섹션이 화면에 완전히 도달 시 Pin 고정 + 자동 카운트업(왼쪽->오른쪽 순차 정지) 후 핀 해제
+      // 3) 숫자로 보는 MELLOWAY 섹션: Pin 고정 없이 자연스럽게 진입하며 순차 등장 + 자동 카운트업(왼쪽->오른쪽 순차 정지)
       const numbersSection = pageRef.current?.querySelector(
         '.business-numbers-section'
       ) as HTMLElement | null;
@@ -233,17 +237,18 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
       if (numbersSection) {
         gsap.fromTo(
           '.business-number-item',
-          { y: 35, opacity: 0 },
+          { y: 28, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.75,
-            stagger: 0.1,
-            ease: 'power2.out',
+            duration: 0.8,
+            stagger: 0.08,
+            ease: 'power3.out',
             scrollTrigger: {
               trigger: numbersSection,
-              start: 'top 82%',
+              start: 'top 80%',
               toggleActions: 'play none none reverse',
+              invalidateOnRefresh: true,
             },
           }
         );
@@ -308,11 +313,7 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
 
           ScrollTrigger.create({
             trigger: numbersSection,
-            start: 'center center',
-            end: '+=650',
-            pin: true,
-            pinSpacing: true,
-            anticipatePin: 1,
+            start: 'top 78%',
             invalidateOnRefresh: true,
             onEnter: playCountUp,
             onLeaveBack: resetCountUp,
@@ -369,36 +370,55 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
         }
       }
 
-      // 5) 맞춤형 창업 플랜 섹션: 타이틀 그룹 등장
+      // 5) 맞춤형 창업 플랜 섹션:
+      //    - 1차(top 65%): 빈 화면에서 타이틀/서브타이틀 먼저 등장 -> 뒤이어 탭 버튼과 닫힌 비교안 카드가 천천히 함께 떠오름
+      //    - 2차(top 150px): 조금 더 스크롤 시 좌우 카드가 열리며 중앙 비교 목록(VS) 등장 (기존 비교안 애니메이션 유지)
       const plansSection = pageRef.current?.querySelector(
         '.business-plans-section'
       ) as HTMLElement | null;
 
       if (plansSection) {
-        gsap.fromTo(
-          ['.business-plans-header', '.business-plans-tabs'],
-          { y: 35, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.85,
-            stagger: 0.1,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: plansSection,
-              start: 'top 120px',
-              toggleActions: 'play none none reverse',
-              invalidateOnRefresh: true,
-            },
-          }
-        );
-
+        const plansHeader = plansSection.querySelector(
+          '.business-plans-header'
+        ) as HTMLElement | null;
+        const plansTabs = plansSection.querySelector(
+          '.business-plans-tabs'
+        ) as HTMLElement | null;
         const compareWrap = plansSection.querySelector(
           '.business-plans-compare-wrap'
         ) as HTMLElement | null;
         const vsCol = plansSection.querySelector(
           '.business-plan-vs-col'
         ) as HTMLElement | null;
+
+        if (plansHeader && plansTabs && compareWrap) {
+          const introTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: plansSection,
+              start: 'top 65%',
+              toggleActions: 'play none none reverse',
+              invalidateOnRefresh: true,
+            },
+          });
+
+          introTl
+            .fromTo(
+              plansHeader,
+              { y: 44, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.85, ease: 'power3.out' }
+            )
+            .fromTo(
+              [plansTabs, compareWrap],
+              { y: 40, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 1.05,
+                ease: 'power2.out',
+              },
+              '+=0.08'
+            );
+        }
 
         if (compareWrap) {
           const mm = gsap.matchMedia();
@@ -409,7 +429,7 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
             const doorTl = gsap.timeline({
               scrollTrigger: {
                 trigger: plansSection,
-                start: 'top 120px',
+                start: 'top 150px',
                 toggleActions: 'play none none reverse',
                 invalidateOnRefresh: true,
               },
@@ -417,7 +437,11 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
 
             doorTl
               .fromTo(
-                ['.business-plan-card--melloway', '.business-plan-total-pill--melloway'],
+                [
+                  '.business-plans-tabs',
+                  '.business-plan-card--melloway',
+                  '.business-plan-total-pill--melloway',
+                ],
                 { x: () => getHalfGap() },
                 {
                   x: 0,
@@ -451,8 +475,8 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
 
           mm.add('(max-width: 1200px)', () => {
             gsap.fromTo(
-              ['.business-plan-card', '.business-plan-total-pill'],
-              { y: 30, opacity: 0 },
+              ['.business-plan-rows-box', '.business-plans-total-row'],
+              { y: 24, opacity: 0 },
               {
                 y: 0,
                 opacity: 1,
@@ -461,7 +485,7 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
                 ease: 'power2.out',
                 scrollTrigger: {
                   trigger: plansSection,
-                  start: 'top 120px',
+                  start: 'top 35%',
                   toggleActions: 'play none none reverse',
                   invalidateOnRefresh: true,
                 },
