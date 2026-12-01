@@ -33,7 +33,7 @@ export const SupportPageHeader: React.FC<SupportPageHeaderProps> = ({
             alt={kvAlt}
             className="support-kv-img"
             width={1920}
-            height={850}
+            height={720}
           />
           <div className="support-kv-overlay" aria-hidden="true" />
         </>

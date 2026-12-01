@@ -19,7 +19,7 @@
     position: relative;
     width: 100%;
     max-width: 1920px;
-    height: 850px;
+    height: 720px;
     margin: 0 auto;
     overflow: hidden;
 }
@@ -60,7 +60,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 16px;
     text-align: center;
 }
 
@@ -78,8 +78,8 @@
 .support-kv-subtitle {
     margin: 0;
     font-family: 'Pretendard', sans-serif;
-    font-size: 36px;
-    font-weight: 700;
+    font-size: 24px;
+    font-weight: 400;
     color: #F7F8FC;
     line-height: 1.3;
     letter-spacing: 0;
@@ -108,7 +108,7 @@
     }
 
     .support-kv-subtitle {
-        font-size: 28px;
+        font-size: 22px;
     }
 
     .support-content {
