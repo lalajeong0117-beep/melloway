@@ -131,7 +131,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 24px;
-    row-gap: 80px;
+    row-gap: 40px;
 }
 
 .about-branches-card {
@@ -155,15 +155,12 @@
 
 .about-branches-card-info {
     margin-top: 40px;
-    text-align: left;
-}
-
-.about-branches-card-head {
-    margin: 0 0 20px;
+    flex: 1;
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    text-align: left;
 }
 
 .about-branches-card-name {
@@ -177,6 +174,7 @@
 }
 
 .about-branches-reserve-btn {
+    margin-top: auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -203,6 +201,7 @@
 }
 
 .about-branches-card-details {
+    width: 100%;
     margin: 0;
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
@@ -314,15 +313,11 @@
         margin-top: 56px;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 20px;
-        row-gap: 56px;
+        row-gap: 40px;
     }
 
     .about-branches-card-info {
         margin-top: 28px;
-    }
-
-    .about-branches-card-head {
-        margin-bottom: 16px;
     }
 
     .about-branches-card-name {
@@ -414,15 +409,11 @@
     .about-branches-grid {
         margin-top: 40px;
         column-gap: 16px;
-        row-gap: 48px;
+        row-gap: 40px;
     }
 
     .about-branches-card-info {
         margin-top: 24px;
-    }
-
-    .about-branches-card-head {
-        margin-bottom: 14px;
     }
 
     .about-branches-card-name {
