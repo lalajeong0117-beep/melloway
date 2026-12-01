@@ -379,6 +379,10 @@
     border-radius: 0;
 }
 
+.camper-datepicker-day.is-end {
+    color: var(--bg-color, #F7F8FC);
+}
+
 .camper-datepicker-day.is-start::after,
 .camper-datepicker-day.is-end::after {
     content: '';
@@ -387,6 +391,10 @@
     border-radius: 8px;
     background-color: #85C9F9;
     z-index: -1;
+}
+
+.camper-datepicker-day.is-end::after {
+    background-color: #2B8CE6;
 }
 
 .camper-datepicker-day.is-start.has-range::before,
