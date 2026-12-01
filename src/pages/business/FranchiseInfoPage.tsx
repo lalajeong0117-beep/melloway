@@ -272,8 +272,8 @@ export const FranchiseInfoPage: React.FC = () => {
             <Link to={ROUTES.BUSINESS_INQUIRY} className="business-plans-cta-btn">
               <span>창업 문의하기</span>
               <svg
-                width="24"
-                height="20"
+                width="20"
+                height="16"
                 viewBox="0 0 33 27"
                 fill="none"
                 aria-hidden="true"

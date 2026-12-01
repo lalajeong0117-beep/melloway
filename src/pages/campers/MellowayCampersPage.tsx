@@ -327,7 +327,15 @@ export const MellowayCampersPage: React.FC = () => {
                 to={ROUTES.CAMPERS_RESERVATION}
                 className="camper-detail-reserve-btn"
               >
-                예약하기 →
+                <span>예약하기</span>
+                <img
+                  src="/assets/images/icon/right-side-icon.svg"
+                  alt=""
+                  className="camper-detail-reserve-icon"
+                  width={20}
+                  height={16}
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </div>

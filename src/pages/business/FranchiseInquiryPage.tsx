@@ -548,8 +548,8 @@ export const FranchiseInquiryPage: React.FC = () => {
                 src="/assets/images/icon/right-side-icon.svg"
                 alt=""
                 className="inquiry-form-submit-icon"
-                width={33}
-                height={27}
+                width={20}
+                height={16}
                 aria-hidden="true"
               />
             </button>

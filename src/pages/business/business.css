@@ -1409,8 +1409,8 @@
 }
 
 .inquiry-form-submit-icon {
-    width: 33px;
-    height: 27px;
+    width: 20px;
+    height: 16px;
     display: block;
     flex-shrink: 0;
     transition: transform 0.25s ease;

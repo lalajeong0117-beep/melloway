@@ -293,7 +293,15 @@ export const ContactPage: React.FC = () => {
           {/* 문의하기 버튼 */}
           <div className="support-contact-submit-wrap">
             <button type="submit" className="support-contact-submit-btn">
-              문의하기
+              <span>문의하기</span>
+              <img
+                src="/assets/images/icon/right-side-icon.svg"
+                alt=""
+                className="support-contact-submit-icon"
+                width={20}
+                height={16}
+                aria-hidden="true"
+              />
             </button>
           </div>
         </form>

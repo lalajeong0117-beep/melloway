@@ -783,8 +783,8 @@ export const AboutBrandPage: React.FC = () => {
               src="/assets/images/icon/right-arrow.icon.svg"
               alt=""
               className="brand-cta-btn-arrow"
-              width={33}
-              height={27}
+              width={20}
+              height={16}
               aria-hidden="true"
             />
           </Link>

@@ -2668,8 +2668,8 @@ html.scroll-up .road-badge.badge-right {
 }
 
 .brand-cta-btn-arrow {
-    width: 33px;
-    height: 27px;
+    width: 20px;
+    height: 16px;
     display: block;
     flex-shrink: 0;
     transition: transform 0.25s ease;
@@ -3829,11 +3829,6 @@ html.scroll-up .road-badge.badge-right {
 
     .brand-cta-btn-label {
         font-size: 18px;
-    }
-
-    .brand-cta-btn-arrow {
-        width: 24px;
-        height: 20px;
     }
 }
 
