@@ -405,7 +405,7 @@ export const AboutBrandPage: React.FC = () => {
           alt="멜로웨이 브랜드 소개 메인 비주얼"
           className="brand-intro-kv-img"
           width={1920}
-          height={850}
+          height={720}
         />
         <div className="brand-intro-kv-overlay" aria-hidden="true" />
         <div className="brand-intro-kv-content-wrap">

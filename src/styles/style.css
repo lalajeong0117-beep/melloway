@@ -1809,7 +1809,7 @@ html.scroll-up .road-badge.badge-right {
     position: relative;
     width: 100%;
     max-width: 1920px;
-    height: 850px;
+    height: 720px;
     margin: 0 auto;
     overflow: hidden;
 }
@@ -1849,7 +1849,7 @@ html.scroll-up .road-badge.badge-right {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 40px;
+    gap: 16px;
     text-align: center;
 }
 
@@ -1860,6 +1860,11 @@ html.scroll-up .road-badge.badge-right {
     color: #F7F8FC;
     margin: 0;
     word-break: keep-all;
+}
+
+.brand-intro-kv-subtitle {
+    font-size: 24px;
+    font-weight: 400;
 }
 
 /* ==========================================

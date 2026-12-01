@@ -28,7 +28,7 @@ export const BranchesPage: React.FC = () => {
           alt={BRANCHES_KV_DATA.alt}
           className="about-branches-kv-img"
           width={1920}
-          height={850}
+          height={720}
         />
         <div className="about-branches-kv-overlay" aria-hidden="true" />
         <div className="about-branches-kv-content-wrap">
