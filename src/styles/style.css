@@ -1769,7 +1769,15 @@ html.scroll-up .road-badge.badge-right {
     }
 
     .footer-nav {
-        gap: 30px 40px;
+        width: 100%;
+        max-width: 400px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px 40px;
+    }
+
+    .footer-menu-col {
+        gap: 20px;
     }
 }
 
@@ -2555,6 +2563,7 @@ html.scroll-up .road-badge.badge-right {
 
 .brand-ask-chat-input-wrap {
     flex: 1;
+    min-width: 0;
     height: 40px;
     padding: 0 6px 0 16px;
     border-radius: 999px;
@@ -2568,6 +2577,7 @@ html.scroll-up .road-badge.badge-right {
 
 .brand-ask-chat-input {
     flex: 1;
+    width: 100%;
     min-width: 0;
     border: none;
     background: transparent;
@@ -3805,6 +3815,21 @@ html.scroll-up .road-badge.badge-right {
         max-width: 88%;
     }
 
+    .brand-ask-chat-footer {
+        height: 60px;
+        padding: 0 14px;
+        gap: 10px;
+    }
+
+    .brand-ask-chat-input-wrap {
+        padding: 0 5px 0 12px;
+        gap: 6px;
+    }
+
+    .brand-ask-chat-input {
+        font-size: 13px;
+    }
+
     .brand-cta-section {
         padding: 56px 20px;
     }
@@ -3873,5 +3898,24 @@ html.scroll-up .road-badge.badge-right {
 
     .brand-values-subtitle {
         font-size: 17px;
+    }
+
+    .brand-ask-chat-footer {
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .brand-ask-chat-mic {
+        width: 28px;
+        height: 28px;
+    }
+
+    .brand-ask-chat-input-wrap {
+        height: 38px;
+        padding: 0 4px 0 10px;
+    }
+
+    .brand-ask-chat-input {
+        font-size: 12px;
     }
 }

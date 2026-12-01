@@ -94,6 +94,7 @@
     margin: 0 0 80px 0;
     text-align: center;
     color: var(--main-font-color, #22252A);
+    white-space: nowrap;
 }
 
 /* 5종 카드 스크롤 슬라이드 뷰포트 & 트랙 */
@@ -1511,7 +1512,8 @@
     .business-why-section {
         height: auto;
         margin-top: 90px;
-        padding: 40px 40px;
+        padding: 40px 0 40px 40px;
+        overflow: hidden;
     }
 
     .h1-title.business-why-title,
@@ -1523,7 +1525,9 @@
     }
 
     .h1-title.business-why-title {
+        padding-right: 40px;
         margin-bottom: 52px;
+        white-space: nowrap;
     }
 
     .business-numbers-section {
@@ -1587,8 +1591,8 @@
     .business-why-section {
         height: auto;
         margin-top: 64px;
-        padding: 24px 20px;
-        overflow: visible;
+        padding: 24px 0 24px 20px;
+        overflow: hidden;
     }
 
     .h1-title.business-why-title,
@@ -1599,27 +1603,29 @@
     }
 
     .h1-title.business-why-title {
+        padding-right: 20px;
         margin-bottom: 32px;
+        white-space: nowrap;
     }
 
     .business-why-marquee-viewport {
-        overflow: visible;
+        width: 100%;
+        overflow: hidden;
     }
 
     .business-why-marquee-track {
-        width: 100%;
+        width: max-content;
     }
 
     .business-why-marquee-group {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 16px;
     }
 
     .business-why-card {
-        width: 100%;
-        height: auto;
+        width: 264px;
+        height: 376px;
         border-radius: 16px;
     }
 
@@ -1631,28 +1637,28 @@
     }
 
     .business-why-card-body {
-        padding: 18px 12px 20px;
-        gap: 14px;
+        padding: 24px 16px 24px;
+        gap: 16px;
     }
 
     .business-why-card-texts {
-        gap: 10px;
+        gap: 16px;
     }
 
     .business-why-card-title {
-        font-size: 16px;
+        font-size: 18px;
         word-break: keep-all;
     }
 
     .business-why-card-desc {
-        font-size: 14px;
+        font-size: 13px;
         line-height: 1.45;
         word-break: keep-all;
     }
 
     .business-why-card-icon {
-        width: 34px;
-        height: 17px;
+        width: 38px;
+        height: 19px;
     }
 
     .business-numbers-section {
@@ -1906,15 +1912,25 @@
     }
 
     .business-why-marquee-group {
-        gap: 10px;
+        gap: 12px;
+    }
+
+    .business-why-card {
+        width: 240px;
+        height: 348px;
     }
 
     .business-why-card-body {
-        padding: 14px 10px 16px;
+        padding: 20px 14px 22px;
+        gap: 14px;
+    }
+
+    .business-why-card-texts {
+        gap: 12px;
     }
 
     .business-why-card-title {
-        font-size: 15px;
+        font-size: 17px;
     }
 
     .business-why-card-desc {

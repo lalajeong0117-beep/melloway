@@ -165,7 +165,9 @@ export const FranchiseInfoPage: React.FC = () => {
       <section className="business-plans-section">
         <div className="business-plans-header">
           <h2 className="h1-title business-plans-main-title">
-            내 예산과 부지에 맞춘 가장 합리적인 시작
+            내 예산과 부지에 맞춘
+            <br />
+            가장 합리적인 시작
           </h2>
           <p className="h3-title business-plans-sub-title">
             불필요한 고정 비용 없이 최적의 규모로 시작하는 MELLOWAY만의 맞춤형 창업 플랜을 확인하세요.
