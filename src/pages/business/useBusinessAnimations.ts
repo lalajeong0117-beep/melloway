@@ -174,6 +174,29 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
       const cards = pageRef.current?.querySelectorAll('.business-why-card');
 
       if (whySection && viewport && track && cards && cards.length > 0) {
+        const whyTitle = whySection.querySelector(
+          '.business-why-title'
+        ) as HTMLElement | null;
+        const whyRevealTargets = whyTitle ? [whyTitle, viewport] : [viewport];
+
+        gsap.fromTo(
+          whyRevealTargets,
+          { y: 35, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.12,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: whySection,
+              start: 'top 82%',
+              toggleActions: 'play none none reverse',
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+
         gsap.set(track, { x: 0 });
 
         const getEndX = () => {
@@ -220,6 +243,29 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
       ) as HTMLElement | null;
 
       if (numbersSection) {
+        const numbersTitle = numbersSection.querySelector(
+          '.business-numbers-title'
+        ) as HTMLElement | null;
+
+        if (numbersTitle) {
+          gsap.fromTo(
+            numbersTitle,
+            { y: 35, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: numbersSection,
+                start: 'top 84%',
+                toggleActions: 'play none none reverse',
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+        }
+
         gsap.fromTo(
           '.business-number-item',
           { y: 28, opacity: 0 },
@@ -227,6 +273,7 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
             y: 0,
             opacity: 1,
             duration: 0.8,
+            delay: 0.1,
             stagger: 0.08,
             ease: 'power3.out',
             scrollTrigger: {

@@ -165,8 +165,8 @@ export const FranchiseInfoPage: React.FC = () => {
       <section className="business-plans-section">
         <div className="business-plans-header">
           <h2 className="h1-title business-plans-main-title">
-            내 예산과 부지에 맞춘
-            <br />
+            내 예산과 부지에 맞춘{' '}
+            <br className="business-plans-mobile-break" />
             가장 합리적인 시작
           </h2>
           <p className="h3-title business-plans-sub-title">

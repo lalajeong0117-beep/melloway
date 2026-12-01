@@ -8,12 +8,12 @@
     background-color: var(--bg-color, #F7F8FC);
 }
 
-/* 메인 KV 섹션 (1920 * 850) */
+/* 메인 KV 섹션 (1920 * 720) */
 .business-kv-section {
     position: relative;
     width: 100%;
     max-width: 1920px;
-    height: 850px;
+    height: 720px;
     margin: 0 auto;
     overflow: hidden;
     display: flex;
@@ -33,7 +33,7 @@
     z-index: 0;
 }
 
-/* 22252A 색상 opacity 40% 오버레이 박스 (1920 * 850) */
+/* 22252A 색상 opacity 40% 오버레이 박스 (1920 * 720) */
 .business-kv-overlay {
     position: absolute;
     inset: 0;
@@ -52,7 +52,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 20px;
+    gap: 16px;
     padding: 0 24px;
     box-sizing: border-box;
 }
@@ -65,6 +65,8 @@
 
 /* 서브 타이틀: H2 + --bg-color (#F7F8FC) */
 .h2-title.business-kv-sub-title {
+    font-size: 24px;
+    font-weight: 400;
     color: var(--bg-color, #F7F8FC);
     margin: 0;
 }
@@ -316,7 +318,7 @@
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
-    gap: 40px;
+    gap: 20px;
 }
 
 .h1-title.business-begins-main-title {
@@ -447,13 +449,17 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 40px;
+    gap: 20px;
 }
 
 .h1-title.business-plans-main-title {
     margin: 0;
     color: var(--main-font-color, #22252A);
     word-break: keep-all;
+}
+
+.business-plans-mobile-break {
+    display: none;
 }
 
 .h3-title.business-plans-sub-title {
@@ -1823,6 +1829,10 @@
 
     .business-plans-header {
         gap: 16px;
+    }
+
+    .business-plans-mobile-break {
+        display: inline;
     }
 
     .h3-title.business-plans-sub-title {
