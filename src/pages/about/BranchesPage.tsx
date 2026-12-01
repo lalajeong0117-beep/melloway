@@ -86,7 +86,15 @@ export const BranchesPage: React.FC = () => {
                       </dd>
                       <dt className="about-branches-card-label">연락처</dt>
                       <dd className="about-branches-card-value">
-                        {branch.phone}
+                        {branch.phone && (
+                          <a
+                            href={`tel:${branch.phone.replace(/[^0-9+]/g, '')}`}
+                            className="about-branches-phone-link"
+                            aria-label={`${branch.name} 전화 걸기 (${branch.phone})`}
+                          >
+                            {branch.phone}
+                          </a>
+                        )}
                       </dd>
                       <dt className="about-branches-card-label">운영시간</dt>
                       <dd className="about-branches-card-value">

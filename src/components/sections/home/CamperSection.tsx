@@ -19,10 +19,16 @@ interface SlideItem {
  * - 4종 캠핑카 센터형 무한 루프 캐러셀 (양옆 클론 포함 8슬라이드)
  * - 좌우 버튼 / 포인터 드래그 / 리사이즈 대응
  */
+const PIN_STEP_PROGRESS = [0.05, 0.35, 0.62, 0.88] as const;
+
 export const CamperSection: React.FC = () => {
+  const panelWrapRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const pinTriggerRef = useRef<ScrollTrigger | null>(null);
+  const isProgrammaticScrollRef = useRef<boolean>(false);
+  const scrollTweenRef = useRef<gsap.core.Tween | null>(null);
 
   const [currentIndex, setCurrentIndex] = useState<number>(2);
   const currentIndexRef = useRef<number>(2);
@@ -61,7 +67,10 @@ export const CamperSection: React.FC = () => {
       const track = trackRef.current;
       if (!track) return;
 
-      if (isAnimatingRef.current && !immediate) return;
+      if (isAnimatingRef.current && !immediate) {
+        if (nextIndex === currentIndexRef.current) return;
+        gsap.killTweensOf(track);
+      }
 
       currentIndexRef.current = nextIndex;
       setCurrentIndex(nextIndex);
@@ -69,6 +78,7 @@ export const CamperSection: React.FC = () => {
       const targetX = getTargetX(nextIndex);
 
       if (immediate) {
+        gsap.killTweensOf(track);
         gsap.set(track, { x: targetX });
         isAnimatingRef.current = false;
         return;
@@ -98,6 +108,68 @@ export const CamperSection: React.FC = () => {
     },
     [getTargetX]
   );
+
+  const smoothScrollTo = useCallback((targetY: number) => {
+    scrollTweenRef.current?.kill();
+    isProgrammaticScrollRef.current = true;
+    const scrollProxy = { y: window.scrollY };
+    scrollTweenRef.current = gsap.to(scrollProxy, {
+      y: targetY,
+      duration: 0.55,
+      ease: 'power2.out',
+      onUpdate: () => {
+        window.scrollTo(0, scrollProxy.y);
+      },
+      onComplete: () => {
+        isProgrammaticScrollRef.current = false;
+        scrollTweenRef.current = null;
+      },
+      onInterrupt: () => {
+        isProgrammaticScrollRef.current = false;
+        scrollTweenRef.current = null;
+      },
+    });
+  }, []);
+
+  const syncScrollToCarIndex = useCallback(
+    (carIndex: number) => {
+      const st = pinTriggerRef.current;
+      if (!st) return;
+
+      // 아직 섹션에 진입하지 않았거나 핀 구간 내에 있을 때만 스크롤 위치 동기화
+      if (window.scrollY <= st.end) {
+        const ratio = PIN_STEP_PROGRESS[carIndex] ?? 0;
+        const targetY = st.start + (st.end - st.start) * ratio;
+        smoothScrollTo(targetY);
+      }
+    },
+    [smoothScrollTo]
+  );
+
+  const handleNextClick = useCallback(() => {
+    const realIndex = ((currentIndexRef.current - 2) % 4 + 4) % 4;
+    const st = pinTriggerRef.current;
+
+    // GRAND CRUISER(마지막 차량, index 3)에 도달한 상태에서 다음 버튼 클릭 시 다음 섹션으로 이동
+    if (realIndex === 3 && st && window.scrollY <= st.end) {
+      const panelHeight = panelWrapRef.current?.offsetHeight ?? 901;
+      const targetY = st.end + Math.min(panelHeight * 0.75, window.innerHeight * 0.75);
+      smoothScrollTo(targetY);
+      return;
+    }
+
+    const nextIndex = currentIndexRef.current + 1;
+    const nextRealIndex = ((nextIndex - 2) % 4 + 4) % 4;
+    goToSlide(nextIndex);
+    syncScrollToCarIndex(nextRealIndex);
+  }, [goToSlide, smoothScrollTo, syncScrollToCarIndex]);
+
+  const handlePrevClick = useCallback(() => {
+    const prevIndex = currentIndexRef.current - 1;
+    const prevRealIndex = ((prevIndex - 2) % 4 + 4) % 4;
+    goToSlide(prevIndex);
+    syncScrollToCarIndex(prevRealIndex);
+  }, [goToSlide, syncScrollToCarIndex]);
 
   // 초기 위치 잡기 및 리사이즈 대응
   useEffect(() => {
@@ -153,9 +225,29 @@ export const CamperSection: React.FC = () => {
     };
   }, [goToSlide]);
 
-  // ScrollTrigger 섹션 타이틀 및 정보 등장 애니메이션
+  // ScrollTrigger 섹션 핀 고정 + 타이틀 및 정보 등장 애니메이션
   useGSAP(
     () => {
+      if (panelWrapRef.current) {
+        pinTriggerRef.current = ScrollTrigger.create({
+          trigger: panelWrapRef.current,
+          start: 'top top',
+          end: '+=1800',
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            if (isProgrammaticScrollRef.current) return;
+            const targetCarIndex = Math.min(3, Math.floor(self.progress * 4));
+            const currentRealIndex = ((currentIndexRef.current - 2) % 4 + 4) % 4;
+            if (targetCarIndex !== currentRealIndex) {
+              goToSlide(targetCarIndex + 2);
+            }
+          },
+        });
+      }
+
       const prefersReducedMotion =
         window.matchMedia &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -194,11 +286,11 @@ export const CamperSection: React.FC = () => {
         }
       );
     },
-    { scope: sectionRef }
+    { scope: panelWrapRef }
   );
 
   return (
-    <div className="camper-panel-wrap">
+    <div ref={panelWrapRef} className="camper-panel-wrap">
       <section ref={sectionRef} className="camper-section">
         <h2 className="h1-title section-title">어디로는 떠날 준비가 되었다면</h2>
 
@@ -207,7 +299,7 @@ export const CamperSection: React.FC = () => {
             variant="slide-nav"
             className="prev-btn"
             ariaLabel="이전 캠핑카"
-            onClick={() => goToSlide(currentIndexRef.current - 1)}
+            onClick={handlePrevClick}
           >
             <img
               src="/assets/images/icon/left-white-icon.svg"
@@ -242,7 +334,7 @@ export const CamperSection: React.FC = () => {
             variant="slide-nav"
             className="next-btn"
             ariaLabel="다음 캠핑카"
-            onClick={() => goToSlide(currentIndexRef.current + 1)}
+            onClick={handleNextClick}
           >
             <img
               src="/assets/images/icon/right-white-icon.svg"
