@@ -79,11 +79,35 @@
         margin-top: 72px;
     }
 
-    .camper-complete-title {
-        font-size: 32px;
+    .h1-title.camper-complete-title {
+        font-size: 30px;
     }
 
     .camper-complete-desc {
-        font-size: 18px;
+        font-size: 17px;
+    }
+
+    .camper-complete-home-btn {
+        width: 148px;
+        height: 58px;
+        padding: 16px 32px;
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .h1-title.camper-complete-title {
+        font-size: 24px;
+    }
+
+    .camper-complete-desc {
+        font-size: 15px;
+    }
+
+    .camper-complete-home-btn {
+        width: 132px;
+        height: 50px;
+        padding: 14px 24px;
+        font-size: 16px;
     }
 }

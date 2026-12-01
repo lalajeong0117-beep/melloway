@@ -696,6 +696,11 @@
         margin-top: 56px;
     }
 
+    .h2-title.camper-options-section-title,
+    .h2-title.camper-receipt-car-name {
+        font-size: 28px;
+    }
+
     .camper-options-item {
         flex-direction: column;
         align-items: flex-start;
@@ -709,11 +714,13 @@
 
     .camper-options-item-name,
     .camper-options-item-price {
-        font-size: 20px;
+        font-size: 18px;
     }
 
     .camper-receipt-reserve-btn {
-        padding: 15px 24px;
+        height: 54px;
+        padding: 14px 24px;
+        font-size: 20px;
     }
 
     .camper-receipt-top {
@@ -721,7 +728,7 @@
     }
 
     .camper-receipt-date-text {
-        font-size: 17px;
+        font-size: 16px;
     }
 
     .camper-receipt-body {
@@ -738,6 +745,16 @@
         gap: 10px;
     }
 
+    .camper-receipt-base-label {
+        font-size: 17px;
+    }
+
+    .camper-receipt-base-price,
+    .camper-receipt-total-label,
+    .camper-receipt-total-price {
+        font-size: 20px;
+    }
+
     .camper-package-modal-close-btn {
         top: 24px;
         right: 24px;
@@ -748,10 +765,85 @@
         height: auto;
     }
 
+    .h2-title.camper-package-modal-en {
+        font-size: 28px;
+    }
+
+    .camper-package-modal-ko {
+        font-size: 17px;
+    }
+
     .camper-package-modal-body {
         width: 100%;
         height: auto;
         min-height: 280px;
         padding: 28px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .h2-title.camper-options-section-title,
+    .h2-title.camper-receipt-car-name {
+        font-size: 22px;
+    }
+
+    .camper-options-detail-btn,
+    .camper-options-item-desc,
+    .camper-options-notice-text,
+    .camper-receipt-car-label,
+    .camper-receipt-meta-item,
+    .camper-receipt-option-heading,
+    .camper-receipt-option-name,
+    .camper-receipt-option-price,
+    .camper-receipt-option-empty,
+    .camper-receipt-tax-label,
+    .camper-receipt-tax-price,
+    .camper-package-modal-spec-label,
+    .camper-package-modal-spec-value {
+        font-size: 14px;
+    }
+
+    .camper-options-item-name,
+    .camper-options-item-price {
+        font-size: 16px;
+    }
+
+    .camper-options-stepper-btn {
+        width: 36px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    .camper-options-stepper-value {
+        min-width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .camper-receipt-date-text {
+        font-size: 14px;
+    }
+
+    .camper-receipt-base-label {
+        font-size: 15px;
+    }
+
+    .camper-receipt-base-price,
+    .camper-receipt-total-label,
+    .camper-receipt-total-price {
+        font-size: 18px;
+    }
+
+    .camper-receipt-reserve-btn {
+        height: 50px;
+        font-size: 16px;
+    }
+
+    .h2-title.camper-package-modal-en {
+        font-size: 24px;
+    }
+
+    .camper-package-modal-ko {
+        font-size: 15px;
     }
 }
