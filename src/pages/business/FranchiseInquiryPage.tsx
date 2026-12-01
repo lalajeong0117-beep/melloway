@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ConsentDetailModal } from '@/components/common';
+import { CONSENT_MODAL_CONTENT } from '@/data/policies';
 import './business.css';
 import {
   CALENDAR_WEEKDAYS,
@@ -31,6 +33,7 @@ export const FranchiseInquiryPage: React.FC = () => {
   const [calendarMonth, setCalendarMonth] = useState(0); // 0 = 2026년 1월
   const [notes, setNotes] = useState('');
   const [agreedPrivacy, setAgreedPrivacy] = useState(false);
+  const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
   const [submitMessage, setSubmitMessage] = useState<{
     type: 'success' | 'error';
     text: string;
@@ -506,17 +509,28 @@ export const FranchiseInquiryPage: React.FC = () => {
             </div>
           </div>
 
-          <label className="inquiry-privacy-row">
-            <input
-              type="checkbox"
-              className="inquiry-privacy-checkbox"
-              checked={agreedPrivacy}
-              onChange={(e) => setAgreedPrivacy(e.target.checked)}
-            />
-            <span className="inquiry-privacy-text">
-              개인정보취급방침을 읽었으며 이에 동의합니다.
-            </span>
-          </label>
+          <div className="inquiry-privacy-row">
+            <label className="inquiry-privacy-check">
+              <input
+                type="checkbox"
+                className="inquiry-privacy-checkbox"
+                checked={agreedPrivacy}
+                onChange={(e) => setAgreedPrivacy(e.target.checked)}
+              />
+              <span className="inquiry-privacy-text">
+                개인정보취급방침을 읽었으며 이에 동의합니다.
+              </span>
+            </label>
+
+            <button
+              type="button"
+              className="consent-detail-btn"
+              aria-label="개인정보처리방침 자세히 보기"
+              onClick={() => setIsPrivacyModalOpen(true)}
+            >
+              자세히
+            </button>
+          </div>
 
           {submitMessage && (
             <p
@@ -542,6 +556,11 @@ export const FranchiseInquiryPage: React.FC = () => {
           </div>
         </form>
       </section>
+
+      <ConsentDetailModal
+        document={isPrivacyModalOpen ? CONSENT_MODAL_CONTENT.privacy : null}
+        onClose={() => setIsPrivacyModalOpen(false)}
+      />
     </div>
   );
 };

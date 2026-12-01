@@ -130,8 +130,9 @@
     transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.support-notice-detail-list-btn:hover {
-    opacity: 0.88;
+.support-notice-detail-list-btn:hover,
+.support-notice-detail-list-btn:focus-visible {
+    background-color: #2B8CE6;
     transform: translateY(-1px);
 }
 

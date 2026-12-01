@@ -340,7 +340,9 @@
     transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.events-modal-close:hover {
+.events-modal-close:hover,
+.events-modal-close:focus-visible {
+    background-color: #2B8CE6;
     transform: scale(1.06);
 }
 

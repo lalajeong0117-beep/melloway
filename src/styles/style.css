@@ -138,6 +138,14 @@
     white-space: nowrap;
     flex-shrink: 0;
     cursor: pointer;
+    transition: none;
+}
+
+.btn button:hover,
+.btn button:focus-visible,
+.btn .melloway-nav-cta-btn:hover,
+.btn .melloway-nav-cta-btn:focus-visible {
+    background-color: #2B8CE6;
 }
 
 .hero-kv-main-title {
@@ -448,6 +456,12 @@
         color: #f7f8fc;
         text-decoration: none;
         cursor: pointer;
+        transition: none;
+    }
+
+    .mobile-nav-actions .melloway-nav-cta-btn:hover,
+    .mobile-nav-actions .melloway-nav-cta-btn:focus-visible {
+        background-color: #2B8CE6;
     }
 }
 

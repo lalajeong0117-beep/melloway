@@ -277,9 +277,12 @@
 /* 개인정보 동의 */
 .support-contact-agree-wrap {
     margin-top: 40px;
+    width: 100%;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: flex-start;
+    gap: 12px 40px;
 }
 
 .support-contact-agree-btn {
@@ -289,6 +292,7 @@
     display: inline-flex;
     align-items: center;
     gap: 20px;
+    min-width: 0;
     cursor: pointer;
     text-align: left;
 }
@@ -367,8 +371,9 @@
     transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.support-contact-submit-btn:hover {
-    opacity: 0.88;
+.support-contact-submit-btn:hover,
+.support-contact-submit-btn:focus-visible {
+    background-color: #2B8CE6;
     transform: translateY(-1px);
 }
 

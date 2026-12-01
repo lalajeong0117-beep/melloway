@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { ConsentDetailModal } from '@/components/common';
+import { CONSENT_MODAL_CONTENT } from '@/data/policies';
 import { SupportPageHeader } from './SupportPageHeader';
 import {
   CONTACT_DOWN_CHEVRON_ICON,
@@ -17,6 +19,7 @@ import './contact.css';
  *   로직(./scripts/contact.ts)을 분리하여 관리합니다.
  */
 export const ContactPage: React.FC = () => {
+  const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
   const {
     form,
     openDropdown,
@@ -267,6 +270,15 @@ export const ContactPage: React.FC = () => {
                 개인정보취급방침을 읽었으며 이에 동의합니다.
               </span>
             </button>
+
+            <button
+              type="button"
+              className="consent-detail-btn"
+              aria-label="개인정보처리방침 자세히 보기"
+              onClick={() => setIsPrivacyModalOpen(true)}
+            >
+              자세히
+            </button>
           </div>
 
           {statusMessage && (
@@ -286,6 +298,11 @@ export const ContactPage: React.FC = () => {
           </div>
         </form>
       </div>
+
+      <ConsentDetailModal
+        document={isPrivacyModalOpen ? CONSENT_MODAL_CONTENT.privacy : null}
+        onClose={() => setIsPrivacyModalOpen(false)}
+      />
     </section>
   );
 };

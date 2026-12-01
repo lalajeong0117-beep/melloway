@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
+import { CONSENT_MODAL_CONTENT, ConsentDetailKey } from '@/data/policies';
+import { ConsentDetailModal } from '@/components/common';
 import checkCircleIcon from '../../../assets/images/icon/check-circle.png';
-import closeBtnIcon from '../../../assets/images/icon/close-btn.svg';
 import { ReservationHeader } from './ReservationHeader';
 import {
   CAR_INFO_MAP,
@@ -37,128 +38,6 @@ const CANCELLATION_NOTICES: readonly string[] = [
   '성수기 및 프로모션 특가 상품은 별도의 취소 규정이 적용됩니다.',
   '픽업 24시간 이내 취소 및 노쇼(No-show) 발생 시 환불이 불가합니다.',
 ];
-
-type ConsentDetailKey = 'privacy' | 'cancellation';
-
-interface ConsentModalSection {
-  title: string;
-  subtitle?: string;
-  bodyLines?: readonly string[];
-}
-
-interface ConsentModalDocument {
-  title: string;
-  subtitle: string;
-  sections: readonly ConsentModalSection[];
-}
-
-const CONSENT_MODAL_CONTENT: Record<ConsentDetailKey, ConsentModalDocument> = {
-  privacy: {
-    title: '개인정보처리방침',
-    subtitle:
-      "주식회사 MELLOWAY(이하 '회사')는 「개인정보 보호법」 제30조에 따라 정보주체의 개인정보를 보호하고 관련 고충을 신속하고 원활하게 처리하기 위하여 다음과 같이 개인정보처리방침을 수립·공개합니다.",
-    sections: [
-      {
-        title: '1. 수집하는 개인정보 항목',
-        subtitle:
-          '회사는 서비스 이용 및 상담을 위해 아래와 같은 개인정보를 수집할 수 있습니다.',
-        bodyLines: [
-          '· 이름',
-          '· 연락처',
-          '· 이메일 주소',
-          '· 운전면허 정보(캠핑카 예약 시)',
-          '· 희망 지점 및 문의 내용',
-          '· 접속 로그, 위치 및 쿠키 정보(AI 정박지 추천 시)',
-        ],
-      },
-      {
-        title: '2. 개인정보 수집 및 이용 목적',
-        subtitle: '회사는 수집한 개인정보를 다음 목적을 위해 활용합니다.',
-        bodyLines: [
-          '· 캠핑카 및 장비 패키지 예약·대여 관리',
-          '· 가맹 창업 문의 상담 및 안내',
-          '· 고객 문의 응대 및 고충 정리',
-          '· 공지사항 전달 및 서비스 운영·개선',
-        ],
-      },
-      {
-        title: '3. 개인정보 보유 및 이용 기간',
-        subtitle:
-          '원칙적으로 개인정보 수집 및 이용 목적이 달성된 후에는 해당 정보를 지체 없이 파기합니다. 단, 관계 법령에 따라 보존할 필요가 있는 경우 일정 기간 보관합니다.',
-        bodyLines: [
-          '· 계약 및 대금결제 기록 : 5년',
-          '· 소비자 불만 및 분쟁처리 기록 : 3년',
-          '· 가맹 상담 문의 기록 : 1년',
-        ],
-      },
-      {
-        title: '4. 개인정보의 제3자 제공',
-        subtitle:
-          '회사는 원활한 캠핑카 대여 및 보험 처리를 위해 필요한 최소한의 범위 내에서 제휴 손해보험사 및 MELLOWAY 전국 가맹지점에 예약자 정보를 제공할 수 있으며, 그 외의 경우 이용자의 동의 없이 외부에 제공하지 않습니다.',
-      },
-      {
-        title: '5. 이용자의 권리 행사 방법',
-        subtitle:
-          '이용자는 언제든지 자신의 개인정보를 조회하거나 수정·삭제를 요청할 수 있으며, 아래 개인정보 보호담당자를 통해 문의하실 수 있습니다.',
-        bodyLines: [
-          '담당부서 : MELLOWAY 고객지원팀',
-          '이메일 : support@melloway.com',
-          '연락처 : 1588-0000',
-        ],
-      },
-    ],
-  },
-  cancellation: {
-    title: '예약 변경 및 취소 규정',
-    subtitle:
-      "주식회사 MELLOWAY(이하 '회사')는 투명하고 공정한 캠핑카 및 장비 대여 서비스 운영을 위해 「전자상거래법」 및 관계 법령에 따라 다음과 같이 예약 변경 및 취소·환불 규정을 수립·안내합니다.",
-    sections: [
-      {
-        title: '1. 예약 변경 안내',
-        subtitle:
-          '예약 일정, 차종, 캠핑 장비 패키지 및 픽업·반납 지점 변경은 이용 시작일 3일 전까지 고객센터 또는 마이페이지를 통해 가능합니다.',
-        bodyLines: [
-          '· 이용일 3일 전까지 변경 시: 별도 수수료 없이 1회 무료 변경 가능 (단, 성수기·주말 차액 발생 시 추가 결제 필요)',
-          '· 이용일 2일 전 ~ 당일 변경 시: 차량 배차 및 장비 세팅 완료로 인해 일정·지점 변경 불가 (취소 후 재예약 진행)',
-        ],
-      },
-      {
-        title: '2. 예약 취소 및 환불 규정',
-        subtitle:
-          '예약 취소 시점에 따라 아래의 위약금(취소 수수료)이 부과되며, 차액을 환불해 드립니다.',
-        bodyLines: [
-          '· 이용일 7일 전까지 취소: 결제 금액의 100% 환불 (수수료 없음)',
-          '· 이용일 6일 ~ 4일 전 취소: 결제 금액의 80% 환불 (위약금 20%)',
-          '· 이용일 3일 ~ 2일 전 취소: 결제 금액의 50% 환불 (위약금 50%)',
-          '· 이용일 1일 전 취소: 결제 금액의 20% 환불 (위약금 80%)',
-          '· 이용 당일 취소 및 노쇼(No-Show): 환불 불가',
-        ],
-      },
-      {
-        title: '3. 천재지변 및 불가항력 사유',
-        subtitle:
-          '기상청의 태풍·폭설·호우 경보 발령 등 천재지변으로 인해 정상적인 차량 운행 및 캠핑이 불가능하다고 회사가 판단하는 경우, 증빙 확인 후 수수료 없이 전액 환불 또는 일정 연기가 가능합니다. (단순 우천 및 개인 변심은 일반 취소 규정이 적용됩니다.)',
-      },
-      {
-        title: '4. 현장 인수 거부 및 이용 제한',
-        subtitle:
-          '차량 인수 현장에서 아래 사유가 발생할 경우 당일 취소로 간주되어 대여가 제한되며, 결제 금액은 환불되지 않습니다.',
-        bodyLines: [
-          '· 실물 운전면허증 미지참 또는 면허 유효기간 만료·정지 상태인 경우',
-          '· 만 26세 미만 및 운전 경력 1년 미만 등 대여 자격 기준에 미달하는 경우',
-          '· 음주 상태이거나 예약자 본인이 아닌 대리인이 인수를 시도하는 경우',
-        ],
-      },
-      {
-        title: '5. 조기 반납 및 연장 안내',
-        bodyLines: [
-          '· 고객 사정으로 예정된 반납 시간보다 조기 반납하는 경우, 미사용 잔여 시간에 대한 요금은 환불되지 않습니다.',
-          '· 대여 기간 연장을 희망하실 경우 반납 예정 시간 최소 6시간 전까지 지점에 사전 승인 및 추가 결제를 완료해야 하며, 사전 협의 없는 지연 반납 시 시간당 초과 요금 및 페널티가 부과됩니다.',
-        ],
-      },
-    ],
-  },
-};
 
 interface NoticeListProps {
   items: readonly string[];
@@ -229,18 +108,17 @@ export const CamperReservationInfoPage: React.FC = () => {
   }, [location.key]);
 
   useEffect(() => {
-    if (!isConfirmModalOpen && !activeConsentModal) return;
+    if (!isConfirmModalOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsConfirmModalOpen(false);
-        setActiveConsentModal(null);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isConfirmModalOpen, activeConsentModal]);
+  }, [isConfirmModalOpen]);
 
   const lastNameRef = useRef<HTMLInputElement>(null);
   const firstNameRef = useRef<HTMLInputElement>(null);
@@ -761,67 +639,10 @@ export const CamperReservationInfoPage: React.FC = () => {
         </div>
       )}
 
-      {activeConsentModal && (
-        <div
-          className="camper-consent-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={CONSENT_MODAL_CONTENT[activeConsentModal].title}
-          onClick={() => setActiveConsentModal(null)}
-        >
-          <div
-            className="camper-consent-modal-wrap"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="camper-consent-modal-close-btn"
-              aria-label="약관 전문 팝업 닫기"
-              onClick={() => setActiveConsentModal(null)}
-            >
-              <img
-                src={closeBtnIcon}
-                alt=""
-                className="camper-consent-modal-close-icon"
-                width={20}
-                height={20}
-                aria-hidden="true"
-              />
-            </button>
-
-            <div className="camper-consent-modal-card">
-              <div className="camper-consent-modal-content">
-                <div className="camper-consent-modal-textbox">
-                  <h2 className="camper-consent-modal-title">
-                    {CONSENT_MODAL_CONTENT[activeConsentModal].title}
-                  </h2>
-                  <p className="camper-consent-modal-subtitle">
-                    {CONSENT_MODAL_CONTENT[activeConsentModal].subtitle}
-                  </p>
-                </div>
-
-                {CONSENT_MODAL_CONTENT[activeConsentModal].sections.map((section) => (
-                  <div key={section.title} className="camper-consent-modal-textbox">
-                    <h3 className="camper-consent-modal-title">{section.title}</h3>
-                    {section.subtitle && (
-                      <p className="camper-consent-modal-subtitle">{section.subtitle}</p>
-                    )}
-                    {section.bodyLines && section.bodyLines.length > 0 && (
-                      <div className="camper-consent-modal-body-list">
-                        {section.bodyLines.map((line) => (
-                          <p key={line} className="camper-consent-modal-body">
-                            {line}
-                          </p>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConsentDetailModal
+        document={activeConsentModal ? CONSENT_MODAL_CONTENT[activeConsentModal] : null}
+        onClose={() => setActiveConsentModal(null)}
+      />
     </div>
   );
 };

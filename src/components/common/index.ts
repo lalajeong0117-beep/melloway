@@ -15,3 +15,6 @@ export type { CtaCardProps } from './CtaCard';
 
 export { RoadBadge } from './RoadBadge';
 export type { RoadBadgeProps } from './RoadBadge';
+
+export { ConsentDetailModal } from './ConsentDetailModal';
+export type { ConsentDetailModalProps } from './ConsentDetailModal';

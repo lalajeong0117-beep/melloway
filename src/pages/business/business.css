@@ -751,7 +751,9 @@
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.business-plans-cta-btn:hover {
+.business-plans-cta-btn:hover,
+.business-plans-cta-btn:focus-visible {
+    background-color: #2B8CE6;
     transform: translateY(-2px);
     box-shadow: 0 10px 24px rgba(34, 37, 42, 0.2);
 }
@@ -1299,11 +1301,24 @@
 /* 개인정보취급방침 동의 */
 .inquiry-privacy-row {
     margin-top: 24px;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px 40px;
+}
+
+.inquiry-privacy-row .consent-detail-btn {
+    font-size: 14px;
+}
+
+.inquiry-privacy-check {
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
     cursor: pointer;
-    align-self: flex-start;
 }
 
 .inquiry-privacy-checkbox {
@@ -1386,7 +1401,9 @@
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.inquiry-form-submit-btn:hover {
+.inquiry-form-submit-btn:hover,
+.inquiry-form-submit-btn:focus-visible {
+    background-color: #2B8CE6;
     transform: translateY(-2px);
     box-shadow: 0 10px 24px rgba(34, 37, 42, 0.2);
 }
