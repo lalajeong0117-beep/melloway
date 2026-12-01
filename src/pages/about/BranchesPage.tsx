@@ -1,4 +1,6 @@
 import React, { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { ROUTES } from '@/constants/routes';
 import {
   BRANCH_LIST,
   BRANCHES_HEADER_DATA,
@@ -78,7 +80,15 @@ export const BranchesPage: React.FC = () => {
 
                 {branch.name && (
                   <div className="about-branches-card-info">
-                    <h3 className="about-branches-card-name">{branch.name}</h3>
+                    <div className="about-branches-card-head">
+                      <h3 className="about-branches-card-name">{branch.name}</h3>
+                      <Link
+                        to={`${ROUTES.CAMPERS_RESERVATION}?branch=${encodeURIComponent(branch.name)}`}
+                        className="about-branches-reserve-btn"
+                      >
+                        온라인 예약 →
+                      </Link>
+                    </div>
                     <dl className="about-branches-card-details">
                       <dt className="about-branches-card-label">주소</dt>
                       <dd className="about-branches-card-value">

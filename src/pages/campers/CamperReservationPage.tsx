@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
 import { ReservationHeader } from './ReservationHeader';
 import './CamperReservationPage.css';
@@ -199,8 +199,15 @@ export const CamperReservationPage: React.FC = () => {
     previewStartDate.getDate() + 2
   );
 
+  const [searchParams] = useSearchParams();
+  const branchParam = searchParams.get('branch');
+  const initialBranch =
+    branchParam && BRANCH_OPTIONS.includes(branchParam)
+      ? branchParam
+      : BRANCH_OPTIONS[0];
+
   const [openPopover, setOpenPopover] = useState<ReservationPopover>(null);
-  const [selectedBranch, setSelectedBranch] = useState<string>(BRANCH_OPTIONS[0]);
+  const [selectedBranch, setSelectedBranch] = useState<string>(initialBranch);
   const [selectedCount, setSelectedCount] = useState<string>(VEHICLE_COUNT_OPTIONS[0]);
   const [selectedPassengers, setSelectedPassengers] = useState<string>(
     PASSENGER_COUNT_OPTIONS[0]
