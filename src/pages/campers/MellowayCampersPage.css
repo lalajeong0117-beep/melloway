@@ -580,6 +580,31 @@
         gap: 24px 16px;
     }
 
+    .camper-detail-feature-item {
+        gap: 10px;
+    }
+
+    .camper-detail-feature-icon-wrap {
+        width: 22px;
+        height: 22px;
+    }
+
+    .camper-detail-feature-icon {
+        width: auto;
+        height: auto;
+        transform: scale(0.84);
+        transform-origin: center bottom;
+    }
+
+    .camper-detail-feature-text {
+        gap: 8px;
+    }
+
+    .camper-detail-feature-label,
+    .camper-detail-feature-value {
+        font-size: 14px;
+    }
+
     .camper-detail-gallery {
         margin-top: 40px;
     }
@@ -619,7 +644,17 @@
     }
 
     .camper-detail-features-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 12px;
+    }
+
+    .camper-detail-feature-icon-wrap {
+        width: 20px;
+        height: 20px;
+    }
+
+    .camper-detail-feature-icon {
+        transform: scale(0.78);
     }
 
     .camper-detail-slider-viewport {
