@@ -16,6 +16,7 @@ export const NOTICE_RIGHT_ICON = rightArrowIcon;
 export interface NoticeItem {
   id: number;
   title: string;
+  detailTitleLines?: string[];
   date: string;
   paragraphs?: string[][];
 }
@@ -42,6 +43,7 @@ export const NOTICE_ITEMS: NoticeItem[] = [
   {
     id: 9,
     title: '안전한 캠핑 여행을 위한 차량 사용·안전 수칙 안내',
+    detailTitleLines: ['안전한 캠핑 여행을 위한', '차량 사용·안전 수칙 안내'],
     date: '2026.11.25',
     paragraphs: [
       [
@@ -58,6 +60,7 @@ export const NOTICE_ITEMS: NoticeItem[] = [
   {
     id: 8,
     title: '캠핑카 예약 변경 및 취소·환불 기준 안내',
+    detailTitleLines: ['캠핑카 예약 변경 및', '취소·환불 기준 안내'],
     date: '2026.11.25',
     paragraphs: [
       [
@@ -89,6 +92,7 @@ export const NOTICE_ITEMS: NoticeItem[] = [
   {
     id: 6,
     title: '전국 가맹점 운영시간 및 차량 픽업 장소 안내',
+    detailTitleLines: ['전국 가맹점 운영시간 및 차량 픽업', '장소 안내'],
     date: '2026.11.25',
     paragraphs: [
       [
@@ -102,6 +106,7 @@ export const NOTICE_ITEMS: NoticeItem[] = [
   {
     id: 5,
     title: '반려동물 동반 탑승 규정 및 전용 케어 서비스 안내',
+    detailTitleLines: ['반려동물 동반 탑승 규정 및', '전용 케어 서비스 안내'],
     date: '2026.11.25',
     paragraphs: [
       [
@@ -118,6 +123,7 @@ export const NOTICE_ITEMS: NoticeItem[] = [
   {
     id: 4,
     title: '운전면허 자격 요건 및 추가 운전자 등록 기준 안내',
+    detailTitleLines: ['운전면허 자격 요건 및 추가 운전자', '등록 기준 안내'],
     date: '2026.11.25',
     paragraphs: [
       [
@@ -132,6 +138,7 @@ export const NOTICE_ITEMS: NoticeItem[] = [
   {
     id: 3,
     title: '동절기 캠핑카 동파 예방 및 무시동 히터 사용 안내',
+    detailTitleLines: ['동절기 캠핑카 동파 예방 및', '무시동 히터 사용 안내'],
     date: '2026.11.25',
     paragraphs: [
       [

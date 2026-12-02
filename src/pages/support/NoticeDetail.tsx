@@ -23,12 +23,20 @@ export const NoticeDetail: React.FC<NoticeDetailProps> = ({
   onSelectNotice,
   onBackToList,
 }) => {
+  const titleLines = notice.detailTitleLines ?? [notice.title];
   const paragraphs = notice.paragraphs ?? [['본문 내용이 준비 중입니다.']];
 
   return (
     <article className="support-notice-detail" aria-label={notice.title}>
       <p className="support-notice-detail-category">공지사항</p>
-      <h1 className="support-notice-detail-title">{notice.title}</h1>
+      <h1 className="support-notice-detail-title">
+        {titleLines.map((line, idx) => (
+          <React.Fragment key={idx}>
+            {line}
+            {idx < titleLines.length - 1 && <br />}
+          </React.Fragment>
+        ))}
+      </h1>
       <p className="support-notice-detail-date">{notice.date}</p>
 
       <div className="support-notice-detail-body">

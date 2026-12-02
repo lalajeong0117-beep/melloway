@@ -161,7 +161,7 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
         );
       }
 
-      // 2) WHY CHOOSE US 섹션: PC/태블릿/모바일 공통 Pin 고정 + 스크롤 시 카드 가로 슬라이드 후 한 박자 정지
+      // 2) WHY CHOOSE US 섹션: PC/태블릿(>=769px) Pin 고정 + 가로 슬라이드, 모바일(<=768px) Pin 없이 스크롤 연동 가로 슬라이드만 유지
       const whySection = pageRef.current?.querySelector(
         '.business-why-section'
       ) as HTMLElement | null;
@@ -197,44 +197,62 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
           }
         );
 
-        gsap.set(track, { x: 0 });
+        const whyMm = gsap.matchMedia();
 
-        const getEndX = () => {
-          const endPadding = window.innerWidth <= 768 ? 20 : 48;
-          return Math.min(0, viewport.offsetWidth - track.scrollWidth - endPadding);
-        };
+        whyMm.add('(min-width: 769px)', () => {
+          const getEndX = () =>
+            Math.min(0, viewport.offsetWidth - track.scrollWidth - 48);
 
-        const scrollTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: whySection,
-            start: () => (window.innerWidth <= 768 ? 'top 96px' : 'top 110px'),
-            end: () => {
-              const distance = Math.abs(getEndX());
-              return window.innerWidth <= 768
-                ? `+=${Math.max(1100, distance * 1.7)}`
-                : `+=${Math.max(1300, distance * 2.4)}`;
+          gsap.set(track, { x: 0 });
+
+          const scrollTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: whySection,
+              start: 'top 110px',
+              end: () => `+=${Math.max(1300, Math.abs(getEndX()) * 2.4)}`,
+              pin: true,
+              pinSpacing: true,
+              scrub: 0.9,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
             },
-            pin: true,
-            pinSpacing: true,
-            scrub: 0.9,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
+          });
+
+          scrollTl
+            .to({}, { duration: 0.04 })
+            .fromTo(
+              track,
+              { x: 0 },
+              {
+                x: () => getEndX(),
+                ease: 'power1.inOut',
+                duration: 1,
+              }
+            )
+            // 가로 슬라이드 완료 후 한 박자 핀 유지 뒤 아래 섹션으로 자연스럽게 이동
+            .to({}, { duration: 0.34 });
         });
 
-        scrollTl
-          .to({}, { duration: 0.04 })
-          .fromTo(
+        whyMm.add('(max-width: 768px)', () => {
+          const getEndX = () =>
+            Math.min(0, viewport.offsetWidth - track.scrollWidth - 20);
+
+          gsap.fromTo(
             track,
             { x: 0 },
             {
               x: () => getEndX(),
-              ease: 'power1.inOut',
-              duration: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: whySection,
+                start: 'top 85%',
+                end: 'bottom 15%',
+                scrub: 0.8,
+                invalidateOnRefresh: true,
+              },
             }
-          )
-          // 가로 슬라이드 완료 후 한 박자 핀 유지 뒤 아래 섹션으로 자연스럽게 이동
-          .to({}, { duration: 0.34 });
+          );
+        });
       }
 
       // 3) 숫자로 보는 MELLOWAY 섹션: Pin 고정 없이 자연스럽게 진입하며 순차 등장 + 자동 카운트업(왼쪽->오른쪽 순차 정지)

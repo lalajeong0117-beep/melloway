@@ -533,11 +533,22 @@
         width: auto;
         margin-right: 0;
         padding-top: 0;
-        font-size: 18px;
+        font-size: 16px;
     }
 
     .support-contact-field {
         width: 100%;
+    }
+
+    .support-contact-input,
+    .support-contact-phone-input,
+    .support-contact-select-btn,
+    .support-contact-select-option,
+    .support-contact-textarea,
+    .support-contact-input::placeholder,
+    .support-contact-phone-input::placeholder,
+    .support-contact-textarea::placeholder {
+        font-size: 14px;
     }
 
     .support-contact-select-wrap--prefix {
@@ -578,20 +589,6 @@
     .support-contact-section-title {
         margin-bottom: 24px;
         font-size: 18px;
-    }
-
-    .support-contact-label {
-        font-size: 16px;
-    }
-
-    .support-contact-input,
-    .support-contact-phone-input,
-    .support-contact-select-btn,
-    .support-contact-textarea,
-    .support-contact-input::placeholder,
-    .support-contact-phone-input::placeholder,
-    .support-contact-textarea::placeholder {
-        font-size: 14px;
     }
 
     .support-contact-phone-group {
