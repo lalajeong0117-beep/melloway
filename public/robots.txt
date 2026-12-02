@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /campers/reservation/options
+Disallow: /campers/reservation/info
+Disallow: /campers/reservation/complete
+
+Sitemap: https://melloway-theta.vercel.app/sitemap.xml
