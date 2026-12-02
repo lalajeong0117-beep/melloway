@@ -2140,51 +2140,55 @@ html.scroll-up .road-badge.badge-right {
 }
 
 /* ==========================================
-   FREEDOM 박스 (기본 586*380, 호버 시 색상만 변경)
+   FREEDOM / TOGETHER 박스 (기본 586*380, 호버 시 색상만 변경)
    ========================================== */
-.brand-value-card--freedom {
-    width: calc(50% - 12px);
-    height: 100%;
-    flex-shrink: 0;
-}
-
-.brand-value-icon--freedom {
-    top: 46%;
-    left: 50%;
-    width: 220px;
-    height: auto;
-    transform: translate(-50%, -50%);
-}
-
-.brand-value-desc--freedom {
-    bottom: 28px;
-    left: calc(100% - 36px);
-    transform: translateX(-100%);
-    text-align: right;
-}
-
-/* ==========================================
-   TOGETHER 박스 (기본 586*380, 호버 시 색상만 변경)
-   ========================================== */
+.brand-value-card--freedom,
 .brand-value-card--together {
     width: calc(50% - 12px);
     height: 100%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
     flex-shrink: 0;
 }
 
-.brand-value-icon--together {
-    top: 46%;
-    left: 50%;
-    width: 186px;
-    height: auto;
-    transform: translate(-50%, -50%);
+.brand-value-card--freedom .brand-value-head,
+.brand-value-card--together .brand-value-head {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 1;
 }
 
+.brand-value-icon--freedom,
+.brand-value-icon--together {
+    top: auto;
+    left: auto;
+    right: 40px;
+    bottom: 40px;
+    height: auto;
+    transform: none;
+    z-index: 0;
+}
+
+.brand-value-icon--freedom {
+    width: 200px;
+}
+
+.brand-value-icon--together {
+    width: 186px;
+}
+
+.brand-value-desc--freedom,
 .brand-value-desc--together {
-    bottom: 28px;
-    left: calc(100% - 36px);
-    transform: translateX(-100%);
-    text-align: right;
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    text-align: left;
+    z-index: 1;
 }
 
 /* ==========================================
@@ -2252,6 +2256,12 @@ html.scroll-up .road-badge.badge-right {
 
     .brand-value-icon {
         align-self: center;
+    }
+
+    .brand-value-icon--freedom,
+    .brand-value-icon--together {
+        align-self: flex-end;
+        height: auto;
     }
 
     .brand-value-desc {

@@ -482,13 +482,6 @@ export const AboutBrandPage: React.FC = () => {
                 <h3 className="brand-value-title">FREEDOM</h3>
                 <p className="brand-value-subtitle">자유로운 여행</p>
               </div>
-              <img
-                src="/assets/images/brand-intro-freedom-icon.png"
-                alt="자유로운 여행 3D 아이콘"
-                className="brand-value-icon brand-value-icon--freedom"
-                width={295}
-                height={213}
-              />
               <p className="brand-value-desc brand-value-desc--freedom">
                 <strong>정해진 일정과 장소에 얽매이지 않고</strong>
                 <br />
@@ -496,6 +489,13 @@ export const AboutBrandPage: React.FC = () => {
                 <br />
                 가장 가볍고 자유로운 여정을 만듭니다.
               </p>
+              <img
+                src="/assets/images/brand-intro-freedom-icon.png"
+                alt="자유로운 여행 3D 아이콘"
+                className="brand-value-icon brand-value-icon--freedom"
+                width={200}
+                height={144}
+              />
             </article>
 
             <article
@@ -510,13 +510,6 @@ export const AboutBrandPage: React.FC = () => {
                 <h3 className="brand-value-title">TOGETHER</h3>
                 <p className="brand-value-subtitle">함께하는 성장</p>
               </div>
-              <img
-                src="/assets/images/brand-intro-together-icon.png"
-                alt="함께하는 성장 3D 아이콘"
-                className="brand-value-icon brand-value-icon--together"
-                width={186}
-                height={131}
-              />
               <p className="brand-value-desc brand-value-desc--together">
                 고객의 소중한 추억은 물론 <strong>파트너와</strong>
                 <br />
@@ -524,6 +517,13 @@ export const AboutBrandPage: React.FC = () => {
                 <br />
                 건강한 캠핑 생태계를 만들어 갑니다.
               </p>
+              <img
+                src="/assets/images/brand-intro-together-icon.png"
+                alt="함께하는 성장 3D 아이콘"
+                className="brand-value-icon brand-value-icon--together"
+                width={186}
+                height={131}
+              />
             </article>
           </div>
 
