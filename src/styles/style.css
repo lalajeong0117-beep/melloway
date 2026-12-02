@@ -2259,7 +2259,8 @@ html.scroll-up .road-badge.badge-right {
     }
 
     .brand-value-icon--freedom,
-    .brand-value-icon--together {
+    .brand-value-icon--together,
+    .brand-value-icon--possibility {
         align-self: flex-end;
         height: auto;
     }
@@ -2267,18 +2268,6 @@ html.scroll-up .road-badge.badge-right {
     .brand-value-desc {
         white-space: normal;
         word-break: keep-all;
-    }
-
-    .brand-value-card--possibility .brand-value-head {
-        order: 1;
-    }
-
-    .brand-value-card--possibility .brand-value-icon--possibility {
-        order: 2;
-    }
-
-    .brand-value-card--possibility .brand-value-desc--possibility {
-        order: 3;
     }
 }
 
