@@ -414,7 +414,9 @@ export const AboutBrandPage: React.FC = () => {
               새로운 길 위에서, 함께 성장하다
             </h1>
             <p className="h2-title brand-intro-kv-subtitle">
-              멜로웨이는 더 자유로운 여행과 새로운 가능성을 향해 함께 나아갑니다.
+              멜로웨이는 더 자유로운 여행과 새로운 가능성을 향해{' '}
+              <br className="brand-intro-kv-mobile-break" />
+              함께 나아갑니다.
             </p>
           </div>
         </div>

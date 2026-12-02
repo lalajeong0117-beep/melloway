@@ -62,7 +62,13 @@ export const NoticeEventPage: React.FC = () => {
     >
       <SupportPageHeader
         title="Notice"
-        subtitle="더 안전한 캠핑 여정을 위한 멜로웨이의 공식 안내를 확인하세요."
+        subtitle={
+          <>
+            더 안전한 캠핑 여정을 위한 멜로웨이의{' '}
+            <br className="support-kv-mobile-break" />
+            공식 안내를 확인하세요.
+          </>
+        }
         kvImage={SUPPORT_KV_IMAGE}
         kvAlt="멜로웨이 공지 사항 메인 비주얼"
         ariaLabel="공지 사항 메인 비주얼"

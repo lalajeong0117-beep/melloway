@@ -86,6 +86,10 @@
     word-break: keep-all;
 }
 
+.support-kv-mobile-break {
+    display: none;
+}
+
 .support-content {
     width: 100%;
     max-width: 1488px;
@@ -139,6 +143,10 @@
 
     .support-kv-subtitle {
         font-size: 20px;
+    }
+
+    .support-kv-mobile-break {
+        display: inline;
     }
 
     .support-content {

@@ -75,6 +75,10 @@
     word-break: keep-all;
 }
 
+.camper-list-kv-mobile-break {
+    display: none;
+}
+
 /* ==========================================
    2. 캠핑카 둘러보기 섹션 (차량 라인업 2x2 그리드)
    ========================================== */
@@ -754,6 +758,10 @@
         font-size: 24px;
     }
 
+    .camper-list-kv-mobile-break {
+        display: inline;
+    }
+
     .camper-lineup-section {
         padding: 64px 20px 0;
     }
@@ -907,12 +915,17 @@
 }
 
 @media (max-width: 480px) {
+    .camper-list-kv {
+        height: 360px;
+        min-height: 360px;
+    }
+
     .camper-list-kv-title {
         font-size: 26px;
     }
 
     .camper-list-kv-subtitle {
-        font-size: 20px;
+        font-size: 16px;
     }
 
     .camper-lineup-title {

@@ -3,7 +3,7 @@ import { useSupportKvAnimation } from './supportKv';
 
 export interface SupportPageHeaderProps {
   title: string;
-  subtitle: string;
+  subtitle: React.ReactNode;
   kvImage?: string;
   kvAlt?: string;
   ariaLabel?: string;
@@ -22,7 +22,7 @@ export const SupportPageHeader: React.FC<SupportPageHeaderProps> = ({
 }) => {
   const kvRef = useRef<HTMLElement>(null);
 
-  useSupportKvAnimation(kvRef, `${title}-${subtitle}`);
+  useSupportKvAnimation(kvRef, title);
 
   return (
     <section ref={kvRef} className="support-kv" aria-label={ariaLabel}>

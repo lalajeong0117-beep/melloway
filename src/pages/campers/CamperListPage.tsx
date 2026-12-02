@@ -154,7 +154,9 @@ export const CamperListPage: React.FC = () => {
             당신의 여행을 완성할 완벽한 파트너
           </h1>
           <p className="camper-list-kv-subtitle">
-            가벼운 차박부터 온 가족 캠핑까지, 딱 맞는 캠핑카를 찾아보세요.
+            가벼운 차박부터 온 가족 캠핑까지,{' '}
+            <br className="camper-list-kv-mobile-break" />
+            딱 맞는 캠핑카를 찾아보세요.
           </p>
         </div>
       </section>

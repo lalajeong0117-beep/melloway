@@ -1884,6 +1884,10 @@ html.scroll-up .road-badge.badge-right {
     word-break: keep-all;
 }
 
+.brand-intro-kv-mobile-break {
+    display: none;
+}
+
 .brand-intro-kv-subtitle {
     font-size: 24px;
     font-weight: 400;
@@ -3621,6 +3625,10 @@ html.scroll-up .road-badge.badge-right {
         font-size: 18px;
     }
 
+    .brand-intro-kv-mobile-break {
+        display: inline;
+    }
+
     .brand-heritage-section {
         padding-top: 64px;
         padding-bottom: 64px;
@@ -3863,15 +3871,15 @@ html.scroll-up .road-badge.badge-right {
 
 @media (max-width: 480px) {
     .brand-intro-kv {
-        height: 440px;
+        height: 360px;
     }
 
     .brand-intro-kv-title {
-        font-size: 25px;
+        font-size: 26px;
     }
 
     .brand-intro-kv-subtitle {
-        font-size: 15px;
+        font-size: 16px;
     }
 
     .brand-heritage-title,
