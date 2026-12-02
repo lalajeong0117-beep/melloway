@@ -979,6 +979,10 @@
     word-break: keep-all;
 }
 
+.inquiry-mobile-br {
+    display: none;
+}
+
 .inquiry-form {
     width: 100%;
     max-width: 1040px;
@@ -1690,11 +1694,21 @@
 
     .business-why-marquee-viewport {
         width: 100%;
-        overflow: hidden;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        touch-action: pan-x pan-y;
+    }
+
+    .business-why-marquee-viewport::-webkit-scrollbar {
+        display: none;
     }
 
     .business-why-marquee-track {
         width: max-content;
+        padding-right: 20px;
     }
 
     .business-why-marquee-group {
@@ -1707,6 +1721,7 @@
         width: 264px;
         height: 376px;
         border-radius: 16px;
+        scroll-snap-align: start;
     }
 
     .business-why-card-img-wrap {
@@ -1911,7 +1926,7 @@
     }
 
     .h3-title.inquiry-collab-title {
-        font-size: 20px;
+        font-size: 16px;
     }
 
     .inquiry-collab-logos {
@@ -1932,11 +1947,11 @@
     }
 
     .h1-title.inquiry-how-main-title {
-        font-size: 32px;
+        font-size: 24px;
     }
 
     .h2-title.inquiry-how-sub-title {
-        font-size: 28px;
+        font-size: 20px;
     }
 
     .inquiry-how-grid {
@@ -1954,12 +1969,27 @@
     }
 
     .h1-title.inquiry-form-title {
-        font-size: 32px;
+        font-size: 24px;
+    }
+
+    .inquiry-mobile-br {
+        display: block;
     }
 
     .inquiry-form-grid {
         grid-template-columns: 1fr;
         row-gap: 12px;
+    }
+
+    .inquiry-form-label {
+        font-size: 18px;
+    }
+
+    .inquiry-input,
+    .inquiry-select-trigger,
+    .inquiry-phone-select,
+    .inquiry-textarea {
+        font-size: 16px;
     }
 
     .inquiry-grid-spacer {

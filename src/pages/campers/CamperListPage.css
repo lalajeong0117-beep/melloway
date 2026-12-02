@@ -873,7 +873,16 @@
     }
 
     .camper-lineup-title {
-        font-size: 32px;
+        font-size: 24px;
+    }
+
+    .camper-lineup-card-name {
+        font-size: 16px;
+    }
+
+    .camper-lineup-card-spec,
+    .camper-lineup-action-btn {
+        font-size: 14px;
     }
 
     .camper-lineup-grid {
@@ -907,7 +916,7 @@
     }
 
     .camper-lineup-title {
-        font-size: 28px;
+        font-size: 24px;
     }
 
     .camper-package-subtitle {

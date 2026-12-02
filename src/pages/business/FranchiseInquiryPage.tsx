@@ -208,7 +208,8 @@ export const FranchiseInquiryPage: React.FC = () => {
       {/* 문의하기 폼 섹션 (이전 섹션 아래 40px) */}
       <section className="inquiry-form-section" aria-label="가맹·제휴 문의 입력 폼">
         <h2 className="h1-title inquiry-form-title">
-          지금 MELLOWAY 와 함께 시작하세요!
+          지금 MELLOWAY 와 <br className="inquiry-mobile-br" />
+          함께 시작하세요!
         </h2>
 
         <form className="inquiry-form" onSubmit={handleSubmit} noValidate>

@@ -234,24 +234,7 @@ export const useBusinessAnimations = (pageRef: RefObject<HTMLDivElement | null>)
         });
 
         whyMm.add('(max-width: 768px)', () => {
-          const getEndX = () =>
-            Math.min(0, viewport.offsetWidth - track.scrollWidth - 20);
-
-          gsap.fromTo(
-            track,
-            { x: 0 },
-            {
-              x: () => getEndX(),
-              ease: 'none',
-              scrollTrigger: {
-                trigger: whySection,
-                start: 'top 85%',
-                end: 'bottom 15%',
-                scrub: 0.8,
-                invalidateOnRefresh: true,
-              },
-            }
-          );
+          gsap.set(track, { clearProps: 'transform' });
         });
       }
 
