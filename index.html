@@ -20,12 +20,34 @@
     <meta name="naver-site-verification" content="d78926e00944d9e6000c14f4630f36c7a521449d" />
     <!-- 구글 서치 콘솔 -->
     <meta name="google-site-verification" content="RRtpzhihXONf1msRUi1bhpXbRjwD_6-vNjTh4L8oef0" />
+    <!-- 구글 애널리틱스 공식 태그 -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P27F8QMV"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+    </script>
 
 </head>
 
 <body>
+
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+
+    <!-- 네이버 애널리틱스 분석 스크립트 -->
+
+
+    <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+    <script type="text/javascript">
+        if (!wcs_add) var wcs_add = {};
+        wcs_add["wa"] = "8a07aa0c282ba0";
+        if (window.wcs) {
+            wcs_do();
+        }
+    </script>
+
+
 </body>
 
 
