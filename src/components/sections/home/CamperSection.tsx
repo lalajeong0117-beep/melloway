@@ -143,6 +143,24 @@ export const CamperSection: React.FC = () => {
       const st = pinTriggerRef.current;
       if (!st) return;
 
+      const isMobile = window.matchMedia('(max-width: 768px)').matches;
+      if (isMobile) {
+        if (carIndex === 3 && window.scrollY <= st.end + 50) {
+          // 모바일에서 GRAND CRUISER 도달 시 핀 해제 지점으로 이동
+          smoothScrollTo(st.end);
+        } else if (
+          carIndex !== 3 &&
+          window.scrollY >= st.start - 50 &&
+          window.scrollY <= st.end + 50
+        ) {
+          // 모바일에서 GRAND CRUISER 외 차량(URBAN ESCAPE 복귀 등)일 때 핀 유지
+          if (window.scrollY < st.start || window.scrollY >= st.end) {
+            smoothScrollTo(st.start + 10);
+          }
+        }
+        return;
+      }
+
       // 아직 섹션에 진입하지 않았거나 핀 구간 내에 있을 때만 스크롤 위치 동기화
       if (window.scrollY <= st.end + 50) {
         const ratio = PIN_STEP_PROGRESS[carIndex] ?? 0;
@@ -205,9 +223,9 @@ export const CamperSection: React.FC = () => {
       const diff = e.clientX - startX;
       if (Math.abs(diff) > 50) {
         if (diff < 0) {
-          goToSlide(currentIndexRef.current + 1);
+          handleNextClick();
         } else {
-          goToSlide(currentIndexRef.current - 1);
+          handlePrevClick();
         }
       }
     };
@@ -219,7 +237,7 @@ export const CamperSection: React.FC = () => {
       viewport.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointerup', onPointerUp);
     };
-  }, [goToSlide]);
+  }, [handleNextClick, handlePrevClick]);
 
   // ScrollTrigger 섹션 핀 고정 + 타이틀 및 정보 등장 애니메이션
   useGSAP(
@@ -235,6 +253,8 @@ export const CamperSection: React.FC = () => {
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             if (isProgrammaticScrollRef.current) return;
+            // 모바일(<=768px)에서는 스크롤이 아닌 직접 스와이프/버튼으로만 차량 전환
+            if (window.matchMedia('(max-width: 768px)').matches) return;
             const targetCarIndex = getCarIndexFromProgress(self.progress);
             const currentRealIndex = ((currentIndexRef.current - 2) % 4 + 4) % 4;
             if (targetCarIndex !== currentRealIndex) {
@@ -288,7 +308,7 @@ export const CamperSection: React.FC = () => {
   return (
     <div ref={panelWrapRef} className="camper-panel-wrap">
       <section ref={sectionRef} className="camper-section">
-        <h2 className="h1-title section-title">어디로는 떠날 준비가 되었다면</h2>
+        <h2 className="h1-title section-title">어디로든 떠날 준비가 되었다면</h2>
 
         <div className="van-showcase">
           <Button
