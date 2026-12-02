@@ -19,7 +19,14 @@ interface SlideItem {
  * - 4종 캠핑카 센터형 무한 루프 캐러셀 (양옆 클론 포함 8슬라이드)
  * - 좌우 버튼 / 포인터 드래그 / 리사이즈 대응
  */
-const PIN_STEP_PROGRESS = [0.05, 0.35, 0.62, 0.88] as const;
+const PIN_STEP_PROGRESS = [0.05, 0.38, 0.72, 1] as const;
+
+const getCarIndexFromProgress = (progress: number): number => {
+  if (progress < 0.3) return 0;
+  if (progress < 0.62) return 1;
+  if (progress < 0.9) return 2;
+  return 3;
+};
 
 export const CamperSection: React.FC = () => {
   const panelWrapRef = useRef<HTMLDivElement>(null);
@@ -137,7 +144,7 @@ export const CamperSection: React.FC = () => {
       if (!st) return;
 
       // 아직 섹션에 진입하지 않았거나 핀 구간 내에 있을 때만 스크롤 위치 동기화
-      if (window.scrollY <= st.end) {
+      if (window.scrollY <= st.end + 50) {
         const ratio = PIN_STEP_PROGRESS[carIndex] ?? 0;
         const targetY = st.start + (st.end - st.start) * ratio;
         smoothScrollTo(targetY);
@@ -147,22 +154,11 @@ export const CamperSection: React.FC = () => {
   );
 
   const handleNextClick = useCallback(() => {
-    const realIndex = ((currentIndexRef.current - 2) % 4 + 4) % 4;
-    const st = pinTriggerRef.current;
-
-    // GRAND CRUISER(마지막 차량, index 3)에 도달한 상태에서 다음 버튼 클릭 시 다음 섹션으로 이동
-    if (realIndex === 3 && st && window.scrollY <= st.end) {
-      const panelHeight = panelWrapRef.current?.offsetHeight ?? 901;
-      const targetY = st.end + Math.min(panelHeight * 0.75, window.innerHeight * 0.75);
-      smoothScrollTo(targetY);
-      return;
-    }
-
     const nextIndex = currentIndexRef.current + 1;
     const nextRealIndex = ((nextIndex - 2) % 4 + 4) % 4;
     goToSlide(nextIndex);
     syncScrollToCarIndex(nextRealIndex);
-  }, [goToSlide, smoothScrollTo, syncScrollToCarIndex]);
+  }, [goToSlide, syncScrollToCarIndex]);
 
   const handlePrevClick = useCallback(() => {
     const prevIndex = currentIndexRef.current - 1;
@@ -232,14 +228,14 @@ export const CamperSection: React.FC = () => {
         pinTriggerRef.current = ScrollTrigger.create({
           trigger: panelWrapRef.current,
           start: 'top top',
-          end: '+=1800',
+          end: '+=1200',
           pin: true,
           pinSpacing: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             if (isProgrammaticScrollRef.current) return;
-            const targetCarIndex = Math.min(3, Math.floor(self.progress * 4));
+            const targetCarIndex = getCarIndexFromProgress(self.progress);
             const currentRealIndex = ((currentIndexRef.current - 2) % 4 + 4) % 4;
             if (targetCarIndex !== currentRealIndex) {
               goToSlide(targetCarIndex + 2);
@@ -351,7 +347,7 @@ export const CamperSection: React.FC = () => {
             <h3 className="main-car-title">{activeCar.name}</h3>
             <p className="sub-car-info">{activeCar.info}</p>
           </div>
-          <Button variant="more" to={ROUTES.CAMPERS_LIST}>
+          <Button variant="more" to={`${ROUTES.CAMPERS_MELLOWAY}?car=${activeCar.id}`}>
             더보기
           </Button>
         </div>

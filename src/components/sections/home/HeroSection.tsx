@@ -100,6 +100,34 @@ export const HeroSection: React.FC = () => {
 
     let currentIdx = 0;
 
+    const hideSlideText = (slideEl: HTMLDivElement) => {
+      const mainTitle = slideEl.querySelector('.hero-kv-main-title .main-title');
+      const subTitle = slideEl.querySelector('.hero-kv-main-title .sub-title');
+      if (!mainTitle || !subTitle) return;
+
+      gsap.killTweensOf([mainTitle, subTitle]);
+      gsap.set(mainTitle, { y: 40, opacity: 0 });
+      gsap.set(subTitle, { y: 30, opacity: 0 });
+    };
+
+    const animateSlideText = (slideEl: HTMLDivElement) => {
+      const mainTitle = slideEl.querySelector('.hero-kv-main-title .main-title');
+      const subTitle = slideEl.querySelector('.hero-kv-main-title .sub-title');
+      if (!mainTitle || !subTitle) return;
+
+      gsap.killTweensOf([mainTitle, subTitle]);
+      gsap.fromTo(
+        mainTitle,
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1.0, ease: 'power3.out' }
+      );
+      gsap.fromTo(
+        subTitle,
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, delay: 0.3, ease: 'power3.out' }
+      );
+    };
+
     // 초기 상태: 첫 번째 슬라이드만 최상단에 노출
     slides.forEach((slide, idx) => {
       gsap.set(slide, {
@@ -114,6 +142,7 @@ export const HeroSection: React.FC = () => {
       const nextEl = slides[nextIdx];
 
       gsap.killTweensOf([prevEl, nextEl]);
+      hideSlideText(nextEl);
 
       // 이전 슬라이드를 아래에 고정한 채 다음 슬라이드를 위로 부드럽게 디졸브
       gsap.set(prevEl, { autoAlpha: 1, zIndex: 2 });
@@ -126,6 +155,7 @@ export const HeroSection: React.FC = () => {
         onComplete: () => {
           gsap.set(prevEl, { autoAlpha: 0, zIndex: 1 });
           gsap.set(nextEl, { zIndex: 2 });
+          animateSlideText(nextEl);
         },
       });
 
@@ -135,6 +165,10 @@ export const HeroSection: React.FC = () => {
     return () => {
       window.clearInterval(timer);
       gsap.killTweensOf(slides);
+      slides.forEach((slide) => {
+        const texts = slide.querySelectorAll('.hero-kv-main-title .main-title, .hero-kv-main-title .sub-title');
+        gsap.killTweensOf(texts);
+      });
     };
   }, []);
 
