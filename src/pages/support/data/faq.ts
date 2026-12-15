@@ -4,7 +4,9 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useSupportLayoutRefresh } from './supportNav';
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export const FAQ_MAGNIFIER_ICON = '/assets/images/icon/Magnifier.svg';
 export const FAQ_CHEVRON_ICON = '/assets/images/icon/down-chevron.svg';

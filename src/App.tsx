@@ -1,9 +1,15 @@
 import React, { useEffect } from 'react';
+import { BrowserRouter, StaticRouter } from 'react-router-dom';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-import { AppRouter } from '@/routes/AppRouter';
+import { AppRoutes } from '@/routes/AppRouter';
 
-export const App: React.FC = () => {
+export interface AppProps {
+  /** 서버 사전 렌더링 시에만 전달되는 고정 라우트 경로 */
+  location?: string;
+}
+
+export const App: React.FC<AppProps> = ({ location }) => {
   useEffect(() => {
     AOS.init({
       duration: 900,
@@ -14,7 +20,19 @@ export const App: React.FC = () => {
     });
   }, []);
 
-  return <AppRouter />;
+  if (location !== undefined) {
+    return (
+      <StaticRouter location={location}>
+        <AppRoutes />
+      </StaticRouter>
+    );
+  }
+
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  );
 };
 
 export default App;

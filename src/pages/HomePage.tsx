@@ -12,7 +12,9 @@ import {
   EarthSection,
 } from '@/components/sections/home';
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 /**
  * MELLOWAY 메인 랜딩 페이지

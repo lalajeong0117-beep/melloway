@@ -5,7 +5,9 @@ import { useGSAP } from '@gsap/react';
 import { ROUTES } from '@/constants/routes';
 import { CtaCard } from '@/components/common';
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 /**
  * 6. 설레는 여정의 시작 섹션 (Journey CTA Section)

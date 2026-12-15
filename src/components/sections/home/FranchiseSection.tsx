@@ -6,7 +6,9 @@ import { useGSAP } from '@gsap/react';
 import { ROUTES } from '@/constants/routes';
 import { Button, RoadBadge } from '@/components/common';
 
-gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
+}
 
 const FRANCHISE_ROAD_PATH = [
   { x: 61, y: 72 },

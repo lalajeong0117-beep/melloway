@@ -6,7 +6,9 @@ import { CAMPER_LIST, CamperItem } from '@/data/campers';
 import { ROUTES } from '@/constants/routes';
 import { Button } from '@/components/common';
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 interface SlideItem {
   key: string;

@@ -5,7 +5,9 @@ import { useGSAP } from '@gsap/react';
 import { BENEFIT_LIST } from '@/data/benefits';
 import { EventCard } from '@/components/common';
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 /**
  * 5. 여행에 특별한 혜택을 더하다 섹션 (Benefit Section)

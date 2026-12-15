@@ -4,7 +4,9 @@ import AOS from 'aos';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export const NOTICE_MAGNIFIER_ICON = '/assets/images/icon/Magnifier.svg';
 export const NOTICE_LEFT_ICON = '/assets/images/icon/left-ab.svg';
