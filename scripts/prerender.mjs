@@ -100,6 +100,167 @@ const getOutputPathForRoute = (route) => {
   return path.join(DIST_DIR, `${cleanRoute}.html`);
 };
 
+const buildSitemapXml = (urls) => {
+  const urlElements = urls
+    .map((url) => `  <url>\n    <loc>${escapeHtmlText(url)}</loc>\n  </url>`)
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlElements}\n</urlset>\n`;
+};
+
+const RESERVATION_ROUTES = [
+  '/campers/reservation',
+  '/campers/reservation/options',
+  '/campers/reservation/info',
+  '/campers/reservation/complete',
+];
+
+const verifyRobotsAndSitemap = ({
+  siteOrigin,
+  routeList,
+  resolveSeoMeta,
+  notFoundMeta,
+  indexableUrls,
+  excludedUrls,
+}) => {
+  const robotsPath = path.join(DIST_DIR, 'robots.txt');
+  if (!fs.existsSync(robotsPath)) {
+    throw new Error('[seo-verify] dist/robots.txt is missing');
+  }
+  const robotsContent = fs.readFileSync(robotsPath, 'utf8');
+  const expectedSitemapLine = `Sitemap: ${siteOrigin}/sitemap.xml`;
+  if (!robotsContent.includes('User-agent: *') || !robotsContent.includes('Allow: /')) {
+    throw new Error('[seo-verify] dist/robots.txt must allow User-agent: * with Allow: /');
+  }
+  if (/^\s*Disallow\s*:/im.test(robotsContent)) {
+    throw new Error('[seo-verify] dist/robots.txt must not block crawl paths with Disallow');
+  }
+  if (!robotsContent.includes(expectedSitemapLine)) {
+    throw new Error(`[seo-verify] dist/robots.txt missing "${expectedSitemapLine}"`);
+  }
+
+  const sitemapPath = path.join(DIST_DIR, 'sitemap.xml');
+  if (!fs.existsSync(sitemapPath)) {
+    throw new Error('[seo-verify] dist/sitemap.xml is missing');
+  }
+  const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
+  if (
+    !sitemapXml.startsWith('<?xml version="1.0" encoding="UTF-8"?>') ||
+    !sitemapXml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">') ||
+    !sitemapXml.trimEnd().endsWith('</urlset>')
+  ) {
+    throw new Error('[seo-verify] dist/sitemap.xml failed XML structure validation');
+  }
+
+  const urlOpenCount = [...sitemapXml.matchAll(/<url>/g)].length;
+  const urlCloseCount = [...sitemapXml.matchAll(/<\/url>/g)].length;
+  const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (locMatches.length === 0 || urlOpenCount !== urlCloseCount || urlOpenCount !== locMatches.length) {
+    throw new Error('[seo-verify] dist/sitemap.xml has unbalanced <url>/<loc> elements');
+  }
+
+  const uniqueLocs = new Set(locMatches);
+  if (uniqueLocs.size !== locMatches.length) {
+    throw new Error('[seo-verify] dist/sitemap.xml contains duplicate URLs');
+  }
+
+  const expectedIndexableSet = new Set(indexableUrls);
+
+  for (const loc of locMatches) {
+    if (!loc.startsWith(`${siteOrigin}/`)) {
+      throw new Error(`[seo-verify] Sitemap URL must use ${siteOrigin}/: ${loc}`);
+    }
+    if (loc.includes('?')) {
+      throw new Error(`[seo-verify] Sitemap URL must not contain query params: ${loc}`);
+    }
+    if (excludedUrls.has(loc)) {
+      throw new Error(`[seo-verify] Excluded/noindex URL present in sitemap: ${loc}`);
+    }
+    if (!expectedIndexableSet.has(loc)) {
+      throw new Error(`[seo-verify] Unexpected URL in sitemap not present in indexableUrls: ${loc}`);
+    }
+  }
+
+  for (const expectedUrl of expectedIndexableSet) {
+    if (!uniqueLocs.has(expectedUrl)) {
+      throw new Error(`[seo-verify] Indexable URL missing from sitemap: ${expectedUrl}`);
+    }
+  }
+
+  if (uniqueLocs.size !== expectedIndexableSet.size) {
+    throw new Error(
+      `[seo-verify] Sitemap set size mismatch (expected ${expectedIndexableSet.size}, got ${uniqueLocs.size})`
+    );
+  }
+
+  // 모든 라우트(index, follow 및 noindex, follow 포함)의 실제 생성 HTML Robots/Canonical 전수 검증
+  for (const route of routeList) {
+    const meta = resolveSeoMeta(route, '');
+    const htmlPath = getOutputPathForRoute(route);
+    if (!fs.existsSync(htmlPath)) {
+      throw new Error(`[seo-verify] Missing prerendered HTML: ${htmlPath}`);
+    }
+    const html = fs.readFileSync(htmlPath, 'utf8');
+    const htmlRobots = html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i)?.[1];
+    const htmlCanonical = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i)?.[1] ?? null;
+
+    if (!htmlRobots) {
+      throw new Error(`[seo-verify] Missing <meta name="robots"> in HTML for ${route}`);
+    }
+    if (htmlRobots !== meta.robots) {
+      throw new Error(
+        `[seo-verify] HTML robots mismatch for ${route} (expected "${meta.robots}", got "${htmlRobots}")`
+      );
+    }
+
+    if (meta.canonical) {
+      if (htmlCanonical !== meta.canonical) {
+        throw new Error(
+          `[seo-verify] HTML canonical mismatch for ${route} (expected "${meta.canonical}", got "${htmlCanonical}")`
+        );
+      }
+    } else if (htmlCanonical !== null) {
+      throw new Error(`[seo-verify] Unexpected canonical tag for ${route}: ${htmlCanonical}`);
+    }
+
+    if (meta.robots === 'index, follow') {
+      if (!meta.canonical || !uniqueLocs.has(meta.canonical)) {
+        throw new Error(`[seo-verify] Indexable route missing from sitemap: ${route}`);
+      }
+    } else if (meta.canonical && uniqueLocs.has(meta.canonical)) {
+      throw new Error(`[seo-verify] Non-indexable route found in sitemap: ${route}`);
+    }
+  }
+
+  // 예약 4개 페이지의 실제 HTML noindex, follow 유지 및 Sitemap 제외 명시 검증
+  for (const reservationRoute of RESERVATION_ROUTES) {
+    const htmlPath = getOutputPathForRoute(reservationRoute);
+    const html = fs.readFileSync(htmlPath, 'utf8');
+    const htmlRobots = html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i)?.[1];
+    if (htmlRobots !== 'noindex, follow') {
+      throw new Error(
+        `[seo-verify] Reservation route must remain "noindex, follow": ${reservationRoute} (got "${htmlRobots}")`
+      );
+    }
+  }
+
+  // 404.html 검증
+  const notFoundPath = path.join(DIST_DIR, '404.html');
+  if (!fs.existsSync(notFoundPath)) {
+    throw new Error('[seo-verify] dist/404.html is missing');
+  }
+  const notFoundHtml = fs.readFileSync(notFoundPath, 'utf8');
+  const notFoundRobots = notFoundHtml.match(/<meta\s+name="robots"\s+content="([^"]*)"/i)?.[1];
+  const notFoundCanonical = notFoundHtml.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i)?.[1] ?? null;
+  if (notFoundRobots !== notFoundMeta.robots || notFoundCanonical !== null) {
+    throw new Error('[seo-verify] dist/404.html failed robots/canonical validation');
+  }
+
+  console.log(
+    `[seo-verify] Verified robots.txt, sitemap.xml (${locMatches.length} indexable URLs), and ${routeList.length} routes + 404.html`
+  );
+};
+
 export const prerender = async () => {
   if (!fs.existsSync(TEMPLATE_PATH)) {
     throw new Error(`Build template not found at ${TEMPLATE_PATH}. Run "vite build" first.`);
@@ -149,6 +310,8 @@ export const prerender = async () => {
     };
 
     const routeList = Object.values(ROUTES);
+    const indexableUrlSet = new Set();
+    const excludedUrlSet = new Set();
 
     for (const route of routeList) {
       const appHtml = render(route);
@@ -160,6 +323,12 @@ export const prerender = async () => {
       fs.mkdirSync(path.dirname(outputPath), { recursive: true });
       fs.writeFileSync(outputPath, finalHtml, 'utf8');
       console.log(`[prerender] ${route} -> ${path.relative(ROOT_DIR, outputPath)}`);
+
+      if (seoMeta.robots === 'index, follow' && seoMeta.canonical) {
+        indexableUrlSet.add(seoMeta.canonical);
+      } else if (seoMeta.canonical) {
+        excludedUrlSet.add(seoMeta.canonical);
+      }
     }
 
     // 전용 404.html 생성 (Vercel이 미등록 경로에 HTTP 404 상태코드와 함께 반환)
@@ -176,6 +345,21 @@ export const prerender = async () => {
     const notFoundOutputPath = path.join(DIST_DIR, '404.html');
     fs.writeFileSync(notFoundOutputPath, notFoundFinalHtml, 'utf8');
     console.log(`[prerender] 404 -> ${path.relative(ROOT_DIR, notFoundOutputPath)}`);
+
+    // seo.ts 및 ROUTES 기반 sitemap.xml 자동 생성
+    const indexableUrls = [...indexableUrlSet];
+    const sitemapXml = buildSitemapXml(indexableUrls);
+    fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
+    console.log(`[sitemap] Generated dist/sitemap.xml (${indexableUrls.length} URLs)`);
+
+    verifyRobotsAndSitemap({
+      siteOrigin: SITE_ORIGIN,
+      routeList,
+      resolveSeoMeta,
+      notFoundMeta: NOT_FOUND_SEO_META,
+      indexableUrls,
+      excludedUrls: excludedUrlSet,
+    });
   } finally {
     fs.rmSync(SSR_OUT_DIR, { recursive: true, force: true });
   }
