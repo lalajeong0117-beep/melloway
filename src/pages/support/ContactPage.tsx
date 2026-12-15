@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
 import { ConsentDetailModal } from '@/components/common';
 import { CONSENT_MODAL_CONTENT } from '@/data/policies';
-import { SupportPageHeader } from './SupportPageHeader';
+import { SupportPageHeader } from './components/SupportPageHeader';
 import {
   CONTACT_DOWN_CHEVRON_ICON,
   CONTACT_RADIO_ICON,
   INQUIRY_TYPE_OPTIONS,
   PHONE_PREFIX_OPTIONS,
   useContactForm,
-} from './contact';
-import { SUPPORT_KV_IMAGE } from './supportNav';
-import './support-common.css';
-import './contact.css';
+} from './data/contact';
+import { SUPPORT_KV_IMAGE } from './data/supportNav';
+import './styles/support-common.css';
+import './styles/contact.css';
 
 /**
  * [담당 영역: Support] 1:1 문의하기 페이지

@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
-import './business.css';
+import './styles/business.css';
 import {
   BEGINS_STEPS,
   COMPETITOR_PLAN,
@@ -10,8 +10,8 @@ import {
   PLAN_ROW_LABELS,
   PlanTabId,
   WHY_CHOOSE_CARDS,
-} from './businessData';
-import { useBusinessAnimations } from './useBusinessAnimations';
+} from './data/businessData';
+import { useBusinessAnimations } from './hooks/useBusinessAnimations';
 
 const PLAN_TABS: PlanTabId[] = ['A', 'B', 'C'];
 

@@ -1,9 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import heroKv01 from '../../../../assets/images/hero-main-kv01.jpg';
-import heroKv02 from '../../../../assets/images/hero-main-kv02.jpg';
-import heroKv03 from '../../../../assets/images/hero-main-kv03.jpg';
 
 interface HeroSlideData {
   id: string;
@@ -15,7 +12,7 @@ interface HeroSlideData {
 const HERO_SLIDES: HeroSlideData[] = [
   {
     id: 'kv-01',
-    image: heroKv01,
+    image: '/assets/images/hero-main-kv01.jpg',
     titleLines: ['길 위에서 시작되는', '우리 가족의 특별한 여행'],
     subtitleLines: [
       '누구나 꿈꾸는 자유로운 캠핑카 라이프, 멜로웨이와 함께라면',
@@ -25,7 +22,7 @@ const HERO_SLIDES: HeroSlideData[] = [
   },
   {
     id: 'kv-02',
-    image: heroKv02,
+    image: '/assets/images/hero-main-kv02.jpg',
     titleLines: ['자연 속에서 누리는', '가장 여유로운 휴식'],
     subtitleLines: [
       '사랑하는 사람들과 함께, 자연이 주는 온전한',
@@ -35,7 +32,7 @@ const HERO_SLIDES: HeroSlideData[] = [
   },
   {
     id: 'kv-03',
-    image: heroKv03,
+    image: '/assets/images/hero-main-kv03.jpg',
     titleLines: ['집보다 더 아늑한 길 위의', '우리 집, MELLOWAY'],
     subtitleLines: [
       '지친 일상에서 벗어나 사랑하는 가족, 반려동물과 함께하는',

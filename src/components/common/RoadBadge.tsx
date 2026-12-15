@@ -26,7 +26,7 @@ export const RoadBadge: React.FC<RoadBadgeProps> = ({
       data-aos-duration="800"
     >
       <img
-        src="/assets/images/check-icon.svg"
+        src="/assets/images/icon/check-icon.svg"
         className="check-icon"
         alt="체크 아이콘"
         width={15}

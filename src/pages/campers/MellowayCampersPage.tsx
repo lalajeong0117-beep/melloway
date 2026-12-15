@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
-import { useMellowayCampersAnimations } from './useMellowayCampersAnimations';
-import './MellowayCampersPage.css';
+import { useMellowayCampersAnimations } from './hooks/useMellowayCampersAnimations';
+import './styles/melloway-campers.css';
 
 interface CamperFeatureItem {
   id: string;

@@ -1,8 +1,8 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
-import { useCamperListAnimations } from './useCamperListAnimations';
-import './CamperListPage.css';
+import { useCamperListAnimations } from './hooks/useCamperListAnimations';
+import './styles/camper-list.css';
 
 interface LineupCardItem {
   id: string;

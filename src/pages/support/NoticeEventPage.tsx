@@ -1,18 +1,18 @@
 import React from 'react';
-import { NoticeDetail } from './NoticeDetail';
-import { SupportBanner } from './SupportBanner';
-import { SupportPageHeader } from './SupportPageHeader';
+import { NoticeDetail } from './components/NoticeDetail';
+import { SupportBanner } from './components/SupportBanner';
+import { SupportPageHeader } from './components/SupportPageHeader';
 import {
   NOTICE_LEFT_ICON,
   NOTICE_MAGNIFIER_ICON,
   NOTICE_RIGHT_ICON,
   useNoticeBoard,
-} from './notice';
-import { SUPPORT_KV_IMAGE } from './supportNav';
-import './support-common.css';
-import './support-banner.css';
-import './notice.css';
-import './notice-detail.css';
+} from './data/notice';
+import { SUPPORT_KV_IMAGE } from './data/supportNav';
+import './styles/support-common.css';
+import './styles/support-banner.css';
+import './styles/notice.css';
+import './styles/notice-detail.css';
 
 /**
  * [담당 영역: Support] 1단계 - 공지 사항 페이지

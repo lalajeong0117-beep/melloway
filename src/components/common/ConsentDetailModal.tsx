@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import closeBtnIcon from '../../../assets/images/icon/close-btn.svg';
 import type { ConsentModalDocument } from '@/data/policies';
 
 export interface ConsentDetailModalProps {
@@ -48,7 +47,7 @@ export const ConsentDetailModal: React.FC<ConsentDetailModalProps> = ({
           onClick={onClose}
         >
           <img
-            src={closeBtnIcon}
+            src="/assets/images/icon/close-btn.svg"
             alt=""
             className="camper-consent-modal-close-icon"
             width={20}

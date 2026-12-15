@@ -46,7 +46,7 @@ export const CtaCard: React.FC<CtaCardProps> = ({
         </div>
       </div>
       <img
-        src="/assets/images/right-icon.svg"
+        src="/assets/images/icon/right-icon.svg"
         alt="바로가기"
         className="cta-arrow-icon"
         width={15}

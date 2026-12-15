@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
-import { ReservationHeader } from './ReservationHeader';
+import { ReservationHeader } from './components/ReservationHeader';
 import {
   CAR_INFO_MAP,
   ReceiptSelectedOption,
   ReservationReceipt,
-} from './ReservationReceipt';
-import './CamperReservationPage.css';
-import './CamperReservationOptionsPage.css';
+} from './components/ReservationReceipt';
+import './styles/camper-reservation.css';
+import './styles/camper-reservation-options.css';
 
 interface OptionItem {
   id: string;

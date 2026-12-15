@@ -3,16 +3,15 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
 import { CONSENT_MODAL_CONTENT, ConsentDetailKey } from '@/data/policies';
 import { ConsentDetailModal } from '@/components/common';
-import checkCircleIcon from '../../../assets/images/icon/check-circle.png';
-import { ReservationHeader } from './ReservationHeader';
+import { ReservationHeader } from './components/ReservationHeader';
 import {
   CAR_INFO_MAP,
   ReservationReceipt,
   ReservationReceiptState,
-} from './ReservationReceipt';
-import './CamperReservationPage.css';
-import './CamperReservationOptionsPage.css';
-import './CamperReservationInfoPage.css';
+} from './components/ReservationReceipt';
+import './styles/camper-reservation.css';
+import './styles/camper-reservation-options.css';
+import './styles/camper-reservation-info.css';
 
 const INFO_NOTICES: readonly string[] = [
   '예약 확인 및 안내를 위해 정확한 정보를 입력해주시기 바랍니다.',
@@ -547,7 +546,7 @@ export const CamperReservationInfoPage: React.FC = () => {
                         aria-hidden="true"
                       >
                         <img
-                          src={checkCircleIcon}
+                          src="/assets/images/icon/check-circle.png"
                           alt=""
                           className="camper-info-radio-icon"
                           width={16}

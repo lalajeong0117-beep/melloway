@@ -29,7 +29,7 @@ export const Footer: React.FC = () => {
             <div className="footer-information">
               <div className="info-item">
                 <img
-                  src="/assets/images/message-icon.svg"
+                  src="/assets/images/icon/message-icon.svg"
                   alt="이메일"
                   className="info-icon"
                   width={15}
@@ -41,7 +41,7 @@ export const Footer: React.FC = () => {
               </div>
               <div className="info-item">
                 <img
-                  src="/assets/images/positon.svg"
+                  src="/assets/images/icon/position-icon.svg"
                   alt="위치"
                   className="info-icon"
                   width={12}
@@ -51,7 +51,7 @@ export const Footer: React.FC = () => {
               </div>
               <div className="info-item">
                 <img
-                  src="/assets/images/tell-icon.svg"
+                  src="/assets/images/icon/tell-icon.svg"
                   alt="전화번호"
                   className="info-icon"
                   width={15}

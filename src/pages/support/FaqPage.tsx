@@ -1,6 +1,6 @@
 import React from 'react';
-import { SupportBanner } from './SupportBanner';
-import { SupportPageHeader } from './SupportPageHeader';
+import { SupportBanner } from './components/SupportBanner';
+import { SupportPageHeader } from './components/SupportPageHeader';
 import {
   FAQ_CATEGORIES,
   FAQ_CHEVRON_ICON,
@@ -8,11 +8,11 @@ import {
   FAQ_MAGNIFIER_ICON,
   FAQ_RIGHT_ICON,
   useFaqBoard,
-} from './faq';
-import { SUPPORT_KV_IMAGE } from './supportNav';
-import './support-common.css';
-import './support-banner.css';
-import './faq.css';
+} from './data/faq';
+import { SUPPORT_KV_IMAGE } from './data/supportNav';
+import './styles/support-common.css';
+import './styles/support-banner.css';
+import './styles/faq.css';
 
 /**
  * [담당 영역: Support] 2단계 - 자주 묻는 질문 (FAQ) 페이지

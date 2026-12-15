@@ -1,15 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ConsentDetailModal } from '@/components/common';
 import { CONSENT_MODAL_CONTENT } from '@/data/policies';
-import './business.css';
+import './styles/business.css';
 import {
   CALENDAR_WEEKDAYS,
   COLLAB_BRAND_LOGOS,
   INQUIRY_HOW_STEPS,
   INQUIRY_TYPE_OPTIONS,
   PHONE_PREFIX_OPTIONS,
-} from './businessData';
-import { useBusinessAnimations } from './useBusinessAnimations';
+} from './data/businessData';
+import { useBusinessAnimations } from './hooks/useBusinessAnimations';
 
 /**
  * [담당 영역: Business] 가맹·제휴 문의 페이지

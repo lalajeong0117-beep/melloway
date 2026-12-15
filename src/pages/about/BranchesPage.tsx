@@ -6,8 +6,8 @@ import {
   BRANCHES_HEADER_DATA,
   BRANCHES_KV_DATA,
   useBranchesPage,
-} from './branches';
-import './branches.css';
+} from './data/branches';
+import './styles/branches.css';
 
 /**
  * [담당 영역: About Us] 전국 지점 안내 페이지

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
-import { ReservationHeader } from './ReservationHeader';
-import './CamperReservationPage.css';
+import { ReservationHeader } from './components/ReservationHeader';
+import './styles/camper-reservation.css';
 
 const BRANCH_OPTIONS: readonly string[] = [
   '파주점',

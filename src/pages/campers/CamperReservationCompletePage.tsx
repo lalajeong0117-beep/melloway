@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
-import { ReservationHeader } from './ReservationHeader';
-import './CamperReservationPage.css';
-import './CamperReservationCompletePage.css';
+import { ReservationHeader } from './components/ReservationHeader';
+import './styles/camper-reservation.css';
+import './styles/camper-reservation-complete.css';
 
 /**
  * [담당 영역: Campers] 캠핑카 예약 4단계 - 예약 완료 페이지
