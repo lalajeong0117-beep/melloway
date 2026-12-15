@@ -100,7 +100,7 @@ const getOutputPathForRoute = (route) => {
   return path.join(DIST_DIR, `${cleanRoute}.html`);
 };
 
-const run = async () => {
+export const prerender = async () => {
   if (!fs.existsSync(TEMPLATE_PATH)) {
     throw new Error(`Build template not found at ${TEMPLATE_PATH}. Run "vite build" first.`);
   }
@@ -181,7 +181,12 @@ const run = async () => {
   }
 };
 
-run().catch((error) => {
-  console.error('[prerender] Failed:', error);
-  process.exit(1);
-});
+const isDirectExecution =
+  process.argv[1] && path.resolve(process.argv[1]) === __filename;
+
+if (isDirectExecution) {
+  prerender().catch((error) => {
+    console.error('[prerender] Failed:', error);
+    process.exit(1);
+  });
+}
