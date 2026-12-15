@@ -51,6 +51,14 @@ export const BranchesPage: React.FC = () => {
           <p className="about-branches-subtitle">
             {BRANCHES_HEADER_DATA.subtitle}
           </p>
+          <div className="seo-inline-links seo-inline-links--compact">
+            <Link to={ROUTES.ABOUT_BRAND} className="seo-inline-link">
+              멜로웨이 브랜드 스토리 보기 →
+            </Link>
+            <Link to={ROUTES.CAMPERS_LIST} className="seo-inline-link">
+              캠핑카 라인업 확인하기 →
+            </Link>
+          </div>
         </div>
 
         <div className="about-branches-grid">

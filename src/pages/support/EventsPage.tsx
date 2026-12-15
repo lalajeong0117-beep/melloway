@@ -40,7 +40,8 @@ export const EventsPage: React.FC = () => {
       aria-label="이벤트 · 혜택"
     >
       <SupportPageHeader
-        title={EVENTS_KV_TITLE}
+        eyebrow={EVENTS_KV_TITLE}
+        title="캠핑카 대여 이벤트 및 혜택"
         subtitle={EVENTS_KV_SUBTITLE}
         kvImage={EVENTS_KV_IMAGE}
         kvAlt="멜로웨이 이벤트 및 프로모션 메인 비주얼"
@@ -100,7 +101,7 @@ export const EventsPage: React.FC = () => {
                       </p>
                     </div>
                   </div>
-                  <h3 className="events-card-title">{item.title}</h3>
+                  <h2 className="events-card-title">{item.title}</h2>
                 </article>
               );
             }
@@ -123,7 +124,7 @@ export const EventsPage: React.FC = () => {
                       draggable={false}
                     />
                   </div>
-                  <h3 className="events-card-title">{item.title}</h3>
+                  <h2 className="events-card-title">{item.title}</h2>
                 </button>
               </article>
             );
@@ -221,9 +222,9 @@ export const EventsPage: React.FC = () => {
               </div>
 
               <div className="events-modal-info">
-                <h3 className="events-modal-title">
+                <h2 className="events-modal-title">
                   {selectedEvent.modalTitle ?? selectedEvent.title}
-                </h3>
+                </h2>
                 {selectedEvent.modalLines && (
                   <p className="events-modal-desc">
                     {selectedEvent.modalLines.map((line, index) => (

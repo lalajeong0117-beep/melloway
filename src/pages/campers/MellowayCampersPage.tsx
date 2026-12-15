@@ -117,7 +117,7 @@ const CAMPER_DETAILS: CamperDetailItem[] = [
   {
     id: 'urban-escape',
     name: 'URBAN ESCAPE',
-    capacity: '2인승',
+    capacity: '2인승 · 소형 캠핑카',
     image: '/assets/images/Urbanescape-side.png',
     descriptionLines: [
       '도심과 자연을 가볍게 오갈 수 있는 소형 캠핑카 입니다.',
@@ -130,7 +130,7 @@ const CAMPER_DETAILS: CamperDetailItem[] = [
   {
     id: 'adventure-van',
     name: 'ADVENTURE VAN',
-    capacity: '5인승',
+    capacity: '5인승 · 중형 밴 캠핑카',
     image: '/assets/images/Adventure-van-side.png',
     descriptionLines: [
       '넉넉한 실내 공간과 주행 안정성을 갖춘 중형 밴 캠핑카입니다.',
@@ -156,7 +156,7 @@ const CAMPER_DETAILS: CamperDetailItem[] = [
   {
     id: 'retro-home',
     name: 'RETRO HOME',
-    capacity: '4인승',
+    capacity: '4인승 · 클래스 C 모터홈',
     image: '/assets/images/Retro-home-side.png',
     descriptionLines: [
       '아늑한 레트로 감성의 인테리어와 넉넉한 실내 주거 공간을 갖춘',
@@ -184,7 +184,7 @@ const CAMPER_DETAILS: CamperDetailItem[] = [
   {
     id: 'grand-cruiser',
     name: 'GRAND CRUISER',
-    capacity: '6인승',
+    capacity: '6인승 · 플래그십 대형 모터홈',
     image: '/assets/images/Grand-cruiser-side.png',
     descriptionLines: [
       '독립된 후면 침실과 호텔급 편의시설을 모두 갖춘 Melloway의',
@@ -326,8 +326,9 @@ export const MellowayCampersPage: React.FC = () => {
               <Link
                 to={ROUTES.CAMPERS_RESERVATION}
                 className="camper-detail-reserve-btn"
+                aria-label={`${selectedCamper.name} 캠핑카 실시간 예약하기`}
               >
-                <span>예약하기</span>
+                <span>캠핑카 예약하기</span>
                 <img
                   src="/assets/images/icon/right-side-icon.svg"
                   alt=""
@@ -336,6 +337,12 @@ export const MellowayCampersPage: React.FC = () => {
                   height={16}
                   aria-hidden="true"
                 />
+              </Link>
+            </div>
+
+            <div className="seo-inline-links seo-inline-links--left">
+              <Link to={ROUTES.CAMPERS_LIST} className="seo-inline-link">
+                전체 캠핑카 라인업 및 요금표 보기 →
               </Link>
             </div>
           </div>
@@ -347,6 +354,9 @@ export const MellowayCampersPage: React.FC = () => {
         aria-label={`${selectedCamper.name} 상세 소개`}
       >
         <div className="camper-detail-showcase-inner">
+          <h2 className="camper-detail-section-title">
+            {selectedCamper.name} 주요 제원 및 실내 구성
+          </h2>
           <div className="camper-detail-features-grid">
             {selectedCamper.features.map((feature) => (
               <div key={feature.id} className="camper-detail-feature-item">

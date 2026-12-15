@@ -42,6 +42,7 @@ export const ContactPage: React.FC = () => {
       <SupportPageHeader
         title="Contact Us"
         subtitle="궁금한 점이나 도움이 필요하시면 언제든 멜로웨이에 문의해 주세요."
+        headingAs="p"
         kvImage={SUPPORT_KV_IMAGE}
         kvAlt="멜로웨이 1:1 문의하기 메인 비주얼"
         ariaLabel="1:1 문의하기 메인 비주얼"
