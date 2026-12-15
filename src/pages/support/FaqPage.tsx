@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { ROUTES } from '@/constants/routes';
 import { SupportBanner } from './components/SupportBanner';
 import { SupportPageHeader } from './components/SupportPageHeader';
 import {
@@ -43,6 +45,7 @@ export const FaqPage: React.FC = () => {
       <SupportPageHeader
         title="Your Questions, Our Answers."
         subtitle="당신의 궁금증에 멜로웨이가 답합니다."
+        headingAs="p"
         kvImage={SUPPORT_KV_IMAGE}
         kvAlt="멜로웨이 자주 묻는 질문 메인 비주얼"
         ariaLabel="자주 묻는 질문 메인 비주얼"
@@ -50,7 +53,7 @@ export const FaqPage: React.FC = () => {
 
       <div className="support-content">
         <div className="support-faq-header">
-          <h2 className="support-faq-heading">자주 묻는 질문</h2>
+          <h1 className="support-faq-heading">캠핑카 대여 자주 묻는 질문</h1>
 
           <div className="support-faq-search">
             <input
@@ -181,6 +184,15 @@ export const FaqPage: React.FC = () => {
             </button>
           </nav>
         )}
+
+        <div className="seo-inline-links" aria-label="관련 고객 지원 안내">
+          <Link to={ROUTES.SUPPORT_NOTICE} className="seo-inline-link">
+            공지사항 및 이용 안내 보기 →
+          </Link>
+          <Link to={ROUTES.SUPPORT_CONTACT} className="seo-inline-link">
+            1:1 고객 문의하기 →
+          </Link>
+        </div>
       </div>
 
       <SupportBanner />

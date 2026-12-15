@@ -13,7 +13,7 @@ export const CamperReservationCompletePage: React.FC = () => {
   return (
     <div className="camper-reservation-page camper-reservation-complete-page">
       <section className="camper-reservation-section" aria-label="예약 완료">
-        <ReservationHeader currentStep={4} />
+        <ReservationHeader currentStep={4} headingAs="p" />
         <div
           className="camper-reservation-divider camper-reservation-complete-divider"
           aria-hidden="true"

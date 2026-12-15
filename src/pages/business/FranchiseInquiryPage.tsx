@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ROUTES } from '@/constants/routes';
 import { ConsentDetailModal } from '@/components/common';
 import { CONSENT_MODAL_CONTENT } from '@/data/policies';
 import './styles/business.css';
@@ -137,9 +139,9 @@ export const FranchiseInquiryPage: React.FC = () => {
           <h1 className="h1-title business-kv-main-title">
             MELLOWAY와 함께 새로운 길을 열어보세요
           </h1>
-          <h2 className="h2-title business-kv-sub-title">
+          <p className="h2-title business-kv-sub-title">
             여행의 즐거움을 새로운 비즈니스의 기회로
-          </h2>
+          </p>
         </div>
       </section>
 
@@ -149,9 +151,9 @@ export const FranchiseInquiryPage: React.FC = () => {
           className="inquiry-collab-section"
           aria-label="POTENTIAL COLLABORATION BRANDS"
         >
-          <h3 className="h3-title inquiry-collab-title">
+          <h2 className="h3-title inquiry-collab-title">
             POTENTIAL COLLABORATION BRANDS
-          </h3>
+          </h2>
 
           <div className="inquiry-collab-logos">
             {COLLAB_BRAND_LOGOS.map((logo) => (
@@ -211,6 +213,12 @@ export const FranchiseInquiryPage: React.FC = () => {
           지금 MELLOWAY 와 <br className="inquiry-mobile-br" />
           함께 시작하세요!
         </h2>
+
+        <div className="seo-inline-links seo-inline-links--center">
+          <Link to={ROUTES.BUSINESS_INFO} className="seo-inline-link">
+            가맹 창업 안내 및 예상 투자비 비교 다시 보기 →
+          </Link>
+        </div>
 
         <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
           <div className="inquiry-form-required-note">

@@ -180,8 +180,9 @@ export const CamperListPage: React.FC = () => {
                   <Link
                     to={`${ROUTES.CAMPERS_MELLOWAY}?car=${item.id}`}
                     className="camper-lineup-action-btn camper-lineup-detail-btn"
+                    aria-label={`${item.name} 캠핑카 상세 제원 보기`}
                   >
-                    자세히 보기 →
+                    상세 제원 보기 →
                   </Link>
                 </div>
               </div>
@@ -318,6 +319,15 @@ export const CamperListPage: React.FC = () => {
               </article>
             );
           })}
+        </div>
+
+        <div className="seo-inline-links seo-inline-links--center">
+          <Link to={ROUTES.CAMPERS_RESERVATION} className="seo-inline-link">
+            캠핑카 실시간 예약하기 →
+          </Link>
+          <Link to={ROUTES.ABOUT_BRANCHES} className="seo-inline-link">
+            전국 캠핑카 대여 지점 보기 →
+          </Link>
         </div>
       </section>
     </div>

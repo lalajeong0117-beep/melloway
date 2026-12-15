@@ -781,17 +781,22 @@ export const AboutBrandPage: React.FC = () => {
             </p>
           </div>
 
-          <Link to={ROUTES.BUSINESS_INFO} className="brand-cta-btn">
-            <span className="brand-cta-btn-label">창업 알아보기</span>
-            <img
-              src="/assets/images/icon/right-arrow.icon.svg"
-              alt=""
-              className="brand-cta-btn-arrow"
-              width={20}
-              height={16}
-              aria-hidden="true"
-            />
-          </Link>
+          <div className="brand-cta-actions">
+            <Link to={ROUTES.BUSINESS_INFO} className="brand-cta-btn">
+              <span className="brand-cta-btn-label">창업 알아보기</span>
+              <img
+                src="/assets/images/icon/right-arrow.icon.svg"
+                alt=""
+                className="brand-cta-btn-arrow"
+                width={20}
+                height={16}
+                aria-hidden="true"
+              />
+            </Link>
+            <Link to={ROUTES.ABOUT_BRANCHES} className="brand-cta-sublink">
+              전국 11개 캠핑카 대여 지점 보기 →
+            </Link>
+          </div>
         </div>
       </section>
     </div>

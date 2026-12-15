@@ -14,6 +14,7 @@ const RESERVATION_STEPS: ReservationStepItem[] = [
 
 interface ReservationHeaderProps {
   currentStep: 1 | 2 | 3 | 4;
+  headingAs?: 'h1' | 'p';
 }
 
 /**
@@ -21,9 +22,13 @@ interface ReservationHeaderProps {
  */
 export const ReservationHeader: React.FC<ReservationHeaderProps> = ({
   currentStep,
-}) => (
-  <div className="camper-reservation-header">
-    <h1 className="h1-title camper-reservation-title">캠핑카 예약</h1>
+  headingAs = 'h1',
+}) => {
+  const HeadingTag = headingAs;
+
+  return (
+    <div className="camper-reservation-header">
+      <HeadingTag className="h1-title camper-reservation-title">캠핑카 예약</HeadingTag>
 
     <div className="camper-reservation-steps" aria-label="예약 단계">
       {RESERVATION_STEPS.map((item, idx) => {
@@ -44,4 +49,5 @@ export const ReservationHeader: React.FC<ReservationHeaderProps> = ({
       })}
     </div>
   </div>
-);
+  );
+};

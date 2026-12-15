@@ -1,4 +1,6 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { ROUTES } from '@/constants/routes';
 import { NoticeDetail } from './components/NoticeDetail';
 import { SupportBanner } from './components/SupportBanner';
 import { SupportPageHeader } from './components/SupportPageHeader';
@@ -69,6 +71,7 @@ export const NoticeEventPage: React.FC = () => {
             공식 안내를 확인하세요.
           </>
         }
+        headingAs="p"
         kvImage={SUPPORT_KV_IMAGE}
         kvAlt="멜로웨이 공지 사항 메인 비주얼"
         ariaLabel="공지 사항 메인 비주얼"
@@ -76,7 +79,7 @@ export const NoticeEventPage: React.FC = () => {
 
       <div ref={listSectionRef} className="support-content">
         <div className="support-notice-header">
-          <h2 className="support-notice-heading">공지사항</h2>
+          <h1 className="support-notice-heading">멜로웨이 캠핑카 공지사항</h1>
 
           <div className="support-notice-search">
             <input
@@ -168,6 +171,15 @@ export const NoticeEventPage: React.FC = () => {
           ) : (
             <p className="support-notice-empty">검색 결과가 없습니다.</p>
           )}
+
+          <div className="seo-inline-links" aria-label="관련 고객 지원 안내">
+            <Link to={ROUTES.SUPPORT_FAQ} className="seo-inline-link">
+              자주 묻는 질문(FAQ) 확인하기 →
+            </Link>
+            <Link to={ROUTES.SUPPORT_CONTACT} className="seo-inline-link">
+              1:1 고객 문의하기 →
+            </Link>
+          </div>
         </div>
       </div>
 

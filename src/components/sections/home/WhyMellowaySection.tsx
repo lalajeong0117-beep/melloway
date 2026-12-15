@@ -138,7 +138,7 @@ export const WhyMellowaySection: React.FC = () => {
 
       <div className="text-content">
         <div className="text-content-left">
-          <h4 className="sub-title">부담을 낮춘 합리적인 시작</h4>
+          <h3 className="sub-title">부담을 낮춘 합리적인 시작</h3>
           <p className="sub-desc">
             큰 초기 자본이나 캠핑카 운영 경험이 없어도 괜찮아요.
             <br />
@@ -149,7 +149,7 @@ export const WhyMellowaySection: React.FC = () => {
         </div>
 
         <div className="text-content-mid">
-          <h4 className="sub-title">준비부터 오픈까지 원스톱 지원</h4>
+          <h3 className="sub-title">준비부터 오픈까지 원스톱 지원</h3>
           <p className="sub-desc">
             차량 세팅부터 인허가 절차까지, 혼자 막막해하지 마세요.
             <br />
@@ -160,7 +160,7 @@ export const WhyMellowaySection: React.FC = () => {
         </div>
 
         <div className="text-content-right">
-          <h4 className="sub-title">초보 점주도 손쉬운 체계적 운영</h4>
+          <h3 className="sub-title">초보 점주도 손쉬운 체계적 운영</h3>
           <p className="sub-desc">
             복잡한 예약 관리부터 차량 유지·보수 가이드까지 멜로웨이만의
             <br />

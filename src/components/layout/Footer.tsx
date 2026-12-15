@@ -69,7 +69,7 @@ export const Footer: React.FC = () => {
         <nav className="footer-nav" aria-label="푸터 내비게이션">
           {FOOTER_MENU.map((group) => (
             <div key={group.id} className="footer-menu-col">
-              <h4 className="footer-menu-title">{group.label}</h4>
+              <p className="footer-menu-title">{group.label}</p>
               <ul className="footer-sub-menu">
                 {group.subItems.map((sub) => (
                   <li key={`${group.id}-${sub.label}`}>
