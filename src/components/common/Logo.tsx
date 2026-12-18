@@ -22,11 +22,11 @@ export const Logo: React.FC<LogoProps> = ({
         aria-label="MELLOWAY 홈"
       >
         <img
-          src="/assets/images/MELLOWAY-logo.svg"
+          src="/assets/images/icon/MELLOWAY-logo2.svg"
           alt="MELLOWAY"
           className="footer-logo"
-          width={126}
-          height={18}
+          width={107}
+          height={15}
         />
       </Link>
     );
@@ -39,10 +39,10 @@ export const Logo: React.FC<LogoProps> = ({
       aria-label="MELLOWAY 홈"
     >
       <img
-        src="/assets/images/MELLOWAY-logo.svg"
+        src="/assets/images/icon/MELLOWAY-logo2.svg"
         alt="MELLOWAY"
-        width={126}
-        height={18}
+        width={107}
+        height={15}
       />
     </Link>
   );
